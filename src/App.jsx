@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react'
 
 // Imported components
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
 
 // Imported CSS style sheets
 import './App.css'
@@ -12,7 +14,8 @@ function App() {
   // What is returned on screen
   return (
     <div>
-      <h1>Subproject 3: Frontend</h1>
+      <Header/>
+      <Footer/>
     </div>
   )
 }
