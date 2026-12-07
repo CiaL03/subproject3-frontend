@@ -2,19 +2,22 @@
 import { useState, useEffect } from 'react'
 
 // Imported components
-import Header from './Header.jsx'
-import Footer from './Footer.jsx'
+import NavBar from './components/NavBar.jsx'
+import Footer from './components/Footer.jsx'
 
 // Imported CSS style sheets
-import './App.css'
+import './css/App.css'
 
 function App() {
   // Variables
 
+  // Functions
+  
   // What is returned on screen
   return (
     <div>
-      <Header/>
+      <NavBar/>
+      <h1>Subproject 3: Frontend</h1>
       <Footer/>
     </div>
   )
