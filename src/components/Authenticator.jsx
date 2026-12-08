@@ -1,6 +1,6 @@
 // Imports
-import { TextField, InputAdornment, IconButton} from "@mui/material";
-import { AccountCircle, Visibility, VisibilityOff }from '@mui/icons-material';
+import { TextField, InputAdornment, IconButton, Button } from "@mui/material";
+import { AccountCircle, Visibility, VisibilityOff, Logout }from '@mui/icons-material';
 import { useState } from 'react';
 
 // npm install @mui/material @emotion/react @emotion/styled
@@ -162,6 +162,16 @@ export function Register() {
 
 }
 // TODO: Add components: Login, Create_user, Logout
+
+export function LogOut({ onLogout }) {
+    return (
+        <div>
+            <Button variant="outlined" startIcon={<Logout />} onClick={{onLogout}}>
+                Sign Out
+            </Button>
+        </div>
+    )
+}
 
 // TODO: Discuss: Do we need component "Authenticator"???
 function Authenticator() {
