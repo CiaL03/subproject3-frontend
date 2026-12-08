@@ -1,7 +1,7 @@
 // Imports
-import { TextField } from "@mui/material";
-import { AccountCircle }from '@mui/icons-material';
-import { use, useState } from 'react';
+import { TextField, InputAdornment, IconButton} from "@mui/material";
+import { AccountCircle, Visibility, VisibilityOff }from '@mui/icons-material';
+import { useState } from 'react';
 
 // npm install @mui/material @emotion/react @emotion/styled
 // npm install @mui/icons-material
@@ -48,6 +48,7 @@ export function LogIn() {
 export function Register() {
     const [user, setUser] = useState({firstName:'', lastName:'', username:'', email:'', password:""});
     const [errors, setErrors] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
 
     function handleClick() {
         const newErrors = {};
@@ -126,14 +127,32 @@ export function Register() {
             <div>
                 <TextField
                     required
-                    id="outlined-required" 
+                    id="register-password" 
                     label="Password"
-                    type="password" 
-                    autoComplete="current-password"
+                    type={showPassword ? 'text' : "password" }
+                    autoComplete="new-password"
                     value={user.password}
                     onChange={ (c) => setUser({...user, password: c.target.value})}
                     error={errors.password !== '' && errors.password !== undefined}
                     helperText={errors.password}
+                    slotProps={{
+                        input: {
+                            endAdornment: (
+                                <InputAdornment position="end">
+                                    <IconButton
+                                    aria-label={
+                                        showPassword ? 'hide the password' : 'display the password'
+                                    }
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    edge="end"
+                                    >
+                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                    </IconButton>
+                                </InputAdornment>
+                    
+                            ),
+                        },
+                    }}
                 />
             </div>
 
