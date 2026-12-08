@@ -1,0 +1,22 @@
+.card {
+    position: relative;
+    color: black;
+    width: 150px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.card-top {
+    height: 200px;
+}
+
+.card-img {
+    height: 100%;
+    width:  100%;;
+    object-fit: contain;
+    display: block;
+}
+
+.card-bottom {
+    padding: 8px;
+}
