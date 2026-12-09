@@ -93,38 +93,53 @@ function PersonsList({persons}) {
 function Persons() {
     //const API_KEY = "";
     //const nconst = "nm2618862";
-    //const URL = `http://localhost:3000/api/persons/`;
+    const API = `http://localhost:3000/api`;
 
-    const [ persons, setPersons ] = useState([]);
-
-    // useEffect(() => {
-    //     async function load() {
-    //         try {
-    //             const res = await fetch(URL);
-    //             if (!res.ok) throw new Error("status = " + res.status);
-
-    //             const data = await res.json();
-    //             //if (data === null) throw new Error("unexpected data");
-
-    //             setPersons(data.results);
-    //         } catch (err) {
-    //             console.log("Error: " + err.message);
-    //         }
-    //     }
-    //     load();
-    // },
-    // []);
+    const [ persons, setPersons ] = useState({
+        url:'',
+        primaryName:'',
+        birthYear:'',
+        deathYear:'',
+        avgNameRating:'',
+        professions:'',
+        roles:'',
+        knownFor:''
+    });
 
     useEffect(() => {
-        fetch(`http://localhost:3000/api/persons/`)
-        .then(res => res.json())
-        .then(data => setPersons(data.resutls));
-        },
-        []
-    );
+        async function load() {
+            try {
+                // const res = await fetch(`${API}/persons`, {
+                //     method: 'GET',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify(persons)
+                // });
+                const res = await fetch(`${API}/persons`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                //if (data === null) throw new Error("unexpected data");
+
+                setPersons(data.results);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    []);
+
+    // useEffect(() => {
+    //     fetch(`http://localhost:3000/api/persons/`)
+    //     .then(res => res.json())
+    //     .then(data => setPersons(data.resutls));
+    //     },
+    //     []
+    // );
     
     return(
         <div>
+            <p>There are {persons.length} persons.</p>
             <PersonsList persons={persons} />
         </div>
     );
