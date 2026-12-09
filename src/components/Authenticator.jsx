@@ -7,7 +7,7 @@ import { useState } from 'react';
 // npm install @mui/icons-material
 // TODO: Add components: Login, Create_user, Logout
 
-export function LogIn() {
+export function LogIn({ onLogin }) {
     const [password, setPassword]           = useState('');
     const [passwordError, setPasswordError] = useState('');
     const [username, setUsername]           = useState('');
@@ -42,6 +42,8 @@ export function LogIn() {
             alert("log in success")
             setPassword("");
             setUsername("");
+            const data = await res.json();
+            onLogin(data.user);
         
         } catch (err) {
             alert('Cannot reach the server', err);
