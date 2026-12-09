@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 // Imported components
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
+import Persons from './components/Persons.jsx'
 
 // Imported CSS style sheets
 import './css/App.css'
@@ -16,9 +17,10 @@ function App() {
   // What is returned on screen
   return (
     <div>
-      <NavBar/>
+      {/* <NavBar/>
       <h1>Subproject 3: Frontend</h1>
-      <Footer/>
+      <Footer/> */}
+      <Persons />
     </div>
   )
 }

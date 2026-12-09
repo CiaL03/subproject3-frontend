@@ -73,40 +73,59 @@ function Person({person}) {
 
     return (
         <div>
-            <Card/>
+            {/* <Card/> */}
+            <p>{person.url}</p>
         </div>
     );
 }
 
 // List of persons
+function PersonsList({persons}) {
+
+    return(
+        <div>
+            {/* <Person /* TODO: Loop them */ /> */}
+            { persons.map((p) => <p><Person person={p}/></p>)}
+        </div>
+    );
+}
+
 function Persons() {
-    const API_KEY = "";
-    const QUERY = "";
-    const URL = "";
+    //const API_KEY = "";
+    //const nconst = "nm2618862";
+    //const URL = `http://localhost:3000/api/persons/`;
 
     const [ persons, setPersons ] = useState([]);
 
+    // useEffect(() => {
+    //     async function load() {
+    //         try {
+    //             const res = await fetch(URL);
+    //             if (!res.ok) throw new Error("status = " + res.status);
+
+    //             const data = await res.json();
+    //             //if (data === null) throw new Error("unexpected data");
+
+    //             setPersons(data.results);
+    //         } catch (err) {
+    //             console.log("Error: " + err.message);
+    //         }
+    //     }
+    //     load();
+    // },
+    // []);
+
     useEffect(() => {
-        async function load() {
-            try {
-                const res = await fetch(URL);
-                if (!res.ok) throw new Error("status = " + res.status);
-
-                const data = await res.json();
-                if (data === null) throw new Error("unexpected data");
-
-                setPersons(data.results);
-            } catch (err) {
-                console.log("Error: " + err.message);
-            }
-        }
-        load();
-    },
-    []);
+        fetch(`http://localhost:3000/api/persons/`)
+        .then(res => res.json())
+        .then(data => setPersons(data.resutls));
+        },
+        []
+    );
     
     return(
         <div>
-            <Person /* TODO: Loop them */ />
+            <PersonsList persons={persons} />
         </div>
     );
 }
