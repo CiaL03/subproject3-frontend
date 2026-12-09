@@ -95,7 +95,8 @@ function Titles() {
 
     return(
         <div>
-            <Title/>
+            {/* <Title/> */}
+            <p>Hello from Titles.jsx</p>
         </div>
     );
 }

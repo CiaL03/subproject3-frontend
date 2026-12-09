@@ -82,7 +82,8 @@ function Persons() {
 
     return(
         <div>
-            <Person /* TODO: Loop them */ />
+            
+            <p>Hello from Persons.jsx</p>
         </div>
     );
 }

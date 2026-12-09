@@ -7,7 +7,7 @@ function Authenticator() {
 
     return(
         <div>
-
+            <p>Hello from Authenticator.jsx</p>
         </div>
     );
 }

@@ -12,16 +12,38 @@ import {
     Button, ButtonGroup, Nav, Navbar, Container, Row, Col
 } from "react-bootstrap";
 
+// What is shown on all pages
 function Page() {
-    return (
+    return <>
         <Navbar expand="md">
+
             <Container>
-                <Navbar></Navbar>
+
+                <Navbar.Brand as={NavLink} to="/">Home</Navbar.Brand>
+
+                <Navbar.Toggle aria-controls="basic-navbar-nav"/>
+
+                <Navbar.Collapse id="basic-navbar-nav">
+
+                    <Nav variant="underline" className="me-auto">
+
+                        <Nav.Link as={NavLink} to="/browse">Browse</Nav.Link>
+                        <Nav.Link as={NavLink} to="/search">Search</Nav.Link>
+                        <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
+
+                    </Nav>
+
+                </Navbar.Collapse>
+
             </Container>
+
         </Navbar>
-    )
+
+        <Container className="my-5"> <Outlet/> </Container>
+    </>
 }
 
+// The legal routes that are accessible
 function NavBar() {
     // Variables
 
@@ -30,10 +52,12 @@ function NavBar() {
     // Screen
     return (
         <BrowserRouter>
+
             <Routes>
+
                 <Route          path="/"            element={<Page/>} >
 
-                    <Route      index               element={<App/>} />
+                    <Route      index               element={<p>Home</p>/*<App/>*/} />
 
                     <Route      path="browse"       element={<Browse/>} >
                         <Route  path="titles"       element={<Titles/>}/>
@@ -48,7 +72,9 @@ function NavBar() {
                     </Route>
 
                 </Route>
+
             </Routes>
+            
         </BrowserRouter>
     );
 }

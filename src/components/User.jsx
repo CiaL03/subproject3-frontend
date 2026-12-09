@@ -1,5 +1,6 @@
 // Imports
 import Card from './Card.jsx';
+import { Outlet } from 'react-router';
 
 /*              User page             */
 
@@ -20,6 +21,7 @@ function UserOverview({user}) {
             </p>
             <BookmarkOverview/>
             <RatingsOverview/>
+            <Outlet/>
         </div>
     );
 }
