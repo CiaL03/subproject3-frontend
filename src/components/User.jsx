@@ -1,6 +1,6 @@
 // Imports
 import Card from './Card.jsx';
-import { Outlet } from 'react-router';
+import { Outlet, useParams } from 'react-router';
 
 /*              User page             */
 
@@ -9,6 +9,8 @@ function UserOverview({user}) {
     // Member since [created_at]
     // No. bookmarks
     // No. ratings
+
+    const { uconst } = useParams();
 
     return(
         <div>

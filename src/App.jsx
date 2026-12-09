@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import {
-    BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation
+    BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams
 } from "react-router";
 
 import {
@@ -11,7 +11,7 @@ import {
 } from "react-bootstrap";
 
 // Imported components
-import Authenticator from './components/Authenticator.jsx'
+import { LogIn, Register } from './components/Authenticator.jsx'
 import Browse from './components/Browse.jsx'
 import Buttons from './components/Buttons.jsx'
 import Card from './components/Card.jsx'
@@ -81,14 +81,14 @@ function App() {
           <Route path="titles" element={<Titles/>} />
           <Route path="persons" element={<Persons/>} />
           <Route path="search" element={<B />} />
-          <Route element={<Authenticator />} >
-            <Route path="login" element={<A/>}/>
-            <Route path="create-user" element={<B/>}/>
-          </Route>
-          <Route path="users/:uconst" element={<UserOverview/>}>
+
+          <Route path="login" element={<LogIn/>} />
+          <Route path="register" element={<Register/>}/>
+
+          {/* <Route path="users/:uconst" element={<UserOverview/>}>
             <Route path="bookmarks" element={<Bookmarks/>} />
             <Route path="ratings" element={<Ratings/>} />
-          </Route>
+          </Route> */}
 
         </Route>
 
@@ -113,11 +113,14 @@ function Page() {
 
                     <Nav variant="underline" className="me-auto">
 
-                        <Nav.Link as={NavLink} to="/browse">Browse</Nav.Link>
+                        {/* <Nav.Link as={NavLink} to="/browse">Browse</Nav.Link> */}
 
-                        <NavDropdown title="Dropdown" id="basix-nav-dropdown">
+                        <NavDropdown title="Browse" id="basix-nav-dropdown">
+
                           <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
+
                           <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
+
                         </NavDropdown>
 
                         <Nav.Link as={NavLink} to="/search">Search</Nav.Link>

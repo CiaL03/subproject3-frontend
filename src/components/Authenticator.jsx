@@ -3,13 +3,22 @@
 // TODO: Add components: Login, Create_user, Logout
 
 // TODO: Discuss: Do we need component "Authenticator"???
-function Authenticator() {
+export function LogIn() {
 
     return(
         <div>
-            <p>Hello from Authenticator.jsx</p>
+            <p>Hello from Authenticator.jsx - LogIn</p>
         </div>
     );
 }
 
-export default Authenticator
+export function Register() {
+
+    return(
+        <div>
+            <p>Hello from Authenticator.jsx - Register</p>
+        </div>
+    );
+}
+
+// export default Authenticator
