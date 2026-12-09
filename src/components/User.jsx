@@ -10,8 +10,6 @@ export function UserOverview({user}) {
     // No. bookmarks
     // No. ratings
 
-
-
     return(
         <div>
             <div>
@@ -87,7 +85,34 @@ function BookmarkOverview({user}) {
 
 // Overview of recent ratings
 function RatingsOverview({user}) {
+    const [ratings, setRatings]   = useState([]);
+    const URL = 'http://localhost:3000/'
 
+    useEffect (() => {
+        async function loadRatings() {
+            try {
+                const res = await fetch(`${URL}/${user.url}/ratings`, {  
+                    credentials:    'include'
+                })
+
+                if (!res.ok) {
+                    return;
+                }
+                const data = await res.json();
+                setRatings(data.items);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        loadRatings();
+    }, [user]);
+    return (
+        <div>
+
+            RATINGS
+            {ratings.length > 0 ? <Ratings ratings={ratings}/> : <p>No ratings yet</p> }
+        </div>
+    );
 }
 
 /*              Bookmarks page             */
@@ -116,7 +141,6 @@ function BookmarkedTitles({ bookmarks }) {
 }
 
 function BookmarkedPersons({ bookmarks }) {
-
     return(
         <div>
             {bookmarks.map((b) => <BookmarkedPerson bookmark={b} />)}
@@ -125,9 +149,19 @@ function BookmarkedPersons({ bookmarks }) {
 }
 
 /*              Ratings page             */
+function Rating( { rating }){
+    return(
+        <p>{JSON.stringify(rating)}</p>
+    );
+}
 
-function Ratings({user}) {
-    // Card with title img, name, user's rating of title
+function Ratings({ ratings }) {
+
+    return(
+        <div>
+            {ratings.map((r) => <Rating rating={r} />)}
+        </div>
+    );
 }
 
 /*              Edit user page/functionality             */
