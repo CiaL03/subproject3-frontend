@@ -1,4 +1,5 @@
 // Imports
+import { useEffect, useState } from 'react';
 import Card from './Card.jsx';
 
 /*              User page             */
@@ -9,17 +10,21 @@ export function UserOverview({user}) {
     // No. bookmarks
     // No. ratings
 
+
+
     return(
         <div>
-            <Card/>
-            <p>
-                Username + EditUser button
-                Member since: [created_at]
-                No. bookmarks
-                No. ratings
-            </p>
-            <BookmarkOverview/>
-            <RatingsOverview/>
+            <div>
+                <img src="/user_icon.png"/>
+            </div>
+            <div>
+                <p>Username: {user.username}</p>
+                <p>Member since: {user.created_at}</p>
+            </div>
+                
+                
+            <BookmarkOverview user={user}/>
+            <RatingsOverview user={user}/>
         </div>
     );
 }
@@ -28,7 +33,56 @@ export function UserOverview({user}) {
 
 // Overview of recent bookmarks
 function BookmarkOverview({user}) {
+    const [bookmarkTitles, setBookmarkTitles]   = useState([]);
+    const [bookmarkPersons, setBookmarkPersons] = useState({});
+    const URL = 'http://localhost:3000/'
 
+    useEffect (() => {
+        async function loadTitles() {
+            try {
+                const res = await fetch(`${URL}/${user.url}/bookmarks/titles`, {  
+                    credentials:    'include'
+                })
+
+                if (!res.ok) {
+                    return;
+                }
+                const data = await res.json();
+                setBookmarkTitles(data.items);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function loadPersons() {
+            try {
+                const res = await fetch(`${URL}/${user.url}/bookmarks/persons`, {  
+                    credentials:    'include'
+                })
+
+                if (!res.ok) {
+                    return;
+                }
+                const data = await res.json();
+                setBookmarkPersons(data.items);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        loadTitles();
+        loadPersons();
+    }, [user]);
+    return (
+        <div>
+            BOOKMARK TITLES
+            {bookmarkTitles.length > 0 ? <BookmarkedTitles bookmarks={bookmarkTitles}/> : <p>No bookmarks yet</p> }
+
+
+            BOOKMARK PERSONS
+            {bookmarkPersons.length > 0 ? <BookmarkedPersons bookmarks={bookmarkPersons}/> : <p>No bookmarks yet</p> }
+        </div>
+    );
 }
 
 // Overview of recent ratings
@@ -39,25 +93,33 @@ function RatingsOverview({user}) {
 /*              Bookmarks page             */
 
 // TODO: Figure out how to display/set up the Bookmarks-page. The page should have 2 views/tabs: 1 for bookmarked titles and 1 for bookmarked persons
-function Bookmarks({user}) {
-    // 2 views: Bookmarked titles & Bookmarked persons
+function BookmarkedPerson({user}) {
+    return(
+        <p>{JSON.stringify(user)}</p>
+    );
+}
+
+function BookmarkedTitle({ bookmark }) {
+    return(
+        <p>{JSON.stringify(bookmark)}</p>
+    );
 }
 
 // TODO: Add BookmarkedTitle and BookmarkedPerson components to Bookmarks component above
-function BookmarkedTitle({user}) {
+function BookmarkedTitles({ bookmarks }) {
     
     return(
         <div>
-            <Card/>
+            {bookmarks.map((b) => <BookmarkedTitle bookmark={b} />)}
         </div>
     );
 }
 
-function BookmarkedPerson({user}) {
+function BookmarkedPersons({ bookmarks }) {
 
     return(
         <div>
-            <Card/>
+            {bookmarks.map((b) => <BookmarkedPerson bookmark={b} />)}
         </div>
     );
 }
