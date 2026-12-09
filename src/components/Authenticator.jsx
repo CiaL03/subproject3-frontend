@@ -10,21 +10,43 @@ import { useState } from 'react';
 export function LogIn() {
     const [password, setPassword]           = useState('');
     const [passwordError, setPasswordError] = useState('');
+    const [username, setUsername]           = useState('');
+    const API = 'http://localhost:3000/api'
 
-    function handleClick() {
+    async function handleClick() {
         if (password.trim() === '') {
             setPasswordError('Password cannot be empty');
             return;
         }
         setPasswordError('');
-        alert("Logging in")
+
+        const res = await fetch(`${API}/auth/token`,
+            {
+                method:     'POST',
+                headers:    {'Content-Type': 'application/json'},
+                body:       JSON.stringify({ username, password})
+            }
+        )
+
+        if (res.status === 401) {
+            setPasswordError('Wrong username or password');
+        } else {
+            alert("log in success")
+            setPassword("");
+            setUsername("");
+        } 
     }
 
     return(
         <div>
             <div>
                 <AccountCircle sx={{ color: 'action.active', mr: 1, my: 0.5}}/>
-                <TextField id="outlined-basic" label="Username" variant="outlined"/>
+                <TextField 
+                    id="outlined-basic" 
+                    label="Username" 
+                    variant="outlined"
+                    value={username}
+                    onChange={(c) => setUsername(c.target.value)}/>
             </div>
 
             <div>
@@ -50,7 +72,9 @@ export function Register() {
     const [errors, setErrors] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
-    function handleClick() {
+    const API = 'http://localhost:3000/api'
+
+    async function handleClick() {
         const newErrors = {};
         if (user.firstName.trim() === ''){
             newErrors.firstName = 'First Name cannot be empty'
@@ -71,6 +95,24 @@ export function Register() {
         setErrors(newErrors);
         if (Object.keys(newErrors).length > 0) {
             return;
+        }
+
+        const res = await fetch(`${API}/users`,
+            {
+                method:     'POST',
+                headers:    {'Content-Type': 'application/json'},
+                body:       JSON.stringify(user)
+            }
+        )
+
+        if (res.status === 201) {
+            alert('Registration successful');
+            setUser({firstName:'', lastName:'', username:'', email:'', password:""})
+        } else if (res.status === 409) {
+            setErrors({username: 'Username or email already taken'});
+        } else {
+            const data = await res.json();
+            alert(data.message)
         }
     }
 
@@ -166,7 +208,7 @@ export function Register() {
 export function LogOut({ onLogout }) {
     return (
         <div>
-            <Button variant="outlined" startIcon={<Logout />} onClick={{onLogout}}>
+            <Button variant="outlined" startIcon={<Logout />} onClick={onLogout}>
                 Sign Out
             </Button>
         </div>
