@@ -11,14 +11,30 @@ export function LogIn({ onLogin }) {
     const [password, setPassword]           = useState('');
     const [passwordError, setPasswordError] = useState('');
     const [username, setUsername]           = useState('');
+    const [usernameError, setUsernameError] = useState('');
+    const [showPassword, setShowPassword]   = useState(false);
     const API = 'http://localhost:3000/api'
 
     async function handleClick() {
+        let hasError = false;
+
         if (password.trim() === '') {
             setPasswordError('Password cannot be empty');
+            hasError = true;
+        } else {
+            setPasswordError('');
+        }
+
+        if (username.trim() === '') {
+            setUsernameError('Username cannot be empty');
+            hasError = true;
+        } else {
+            setUsernameError('');
+        }
+
+        if (hasError) {
             return;
         }
-        setPasswordError('');
 
         try {
             const res = await fetch(`${API}/auth/token`, {
@@ -45,8 +61,9 @@ export function LogIn({ onLogin }) {
             const data = await res.json();
             onLogin(data.user);
         
-        } catch (err) {
-            alert('Cannot reach the server', err);
+        } catch (error) {
+            console.error(error)
+            alert('Cannot reach the server');
         }
     }
 
@@ -55,24 +72,49 @@ export function LogIn({ onLogin }) {
             <div>
                 <AccountCircle sx={{ color: 'action.active', mr: 1, my: 0.5}}/>
                 <TextField 
-                    id="outlined-basic" 
+                    required
+                    id="login-username" 
                     label="Username" 
                     variant="outlined"
                     value={username}
-                    onChange={(c) => setUsername(c.target.value)}/>
+                    onChange={(c) => setUsername(c.target.value)}
+                    error={usernameError !== ''}
+                    helperText={usernameError}/>
             </div>
 
             <div>
                 <TextField
-                    id="outlined-password-input" 
+                    required
+                    id="login-password" 
                     label="Password" 
-                    type="password" 
+                    type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     value={password}
                     onChange={ (c) => setPassword(c.target.value)}
                     error={passwordError !== ''}
                     helperText={passwordError}
+                    slotProps={{
+                        input: {
+                            endAdornment: (
+                                <InputAdornment position="end">
+                                    <IconButton
+                                    aria-label={
+                                        showPassword ? 'hide the password' : 'display the password'
+                                    }
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    edge="end"
+                                    >
+                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                    </IconButton>
+                                </InputAdornment>
+                    
+                            ),
+                        },
+                    }}
+
                 />
+
+                
             </div>
             
             <button onClick={handleClick}>Log In</button>
@@ -143,7 +185,7 @@ export function Register() {
             <div>
                 <TextField
                     required
-                    id="outlined-required" 
+                    id="register-first-name" 
                     label="First Name"
                     value={user.firstName}
                     onChange={ (c) => setUser({...user, firstName: c.target.value})}
@@ -155,7 +197,7 @@ export function Register() {
             <div>
                 <TextField
                     required
-                    id="outlined-required" 
+                    id="register-last-name" 
                     label="Last Name"
                     value={user.lastName}
                     onChange={ (c) => setUser({...user, lastName: c.target.value})}
@@ -167,7 +209,7 @@ export function Register() {
             <div>
                 <TextField
                     required
-                    id="outlined-required" 
+                    id="register-username" 
                     label="Username"
                     value={user.username}
                     onChange={ (c) => setUser({...user, username: c.target.value})}
@@ -179,7 +221,7 @@ export function Register() {
             <div>
                 <TextField
                     required
-                    id="outlined-required" 
+                    id="register-email" 
                     label="Email"
                     value={user.email}
                     onChange={ (c) => setUser({...user, email: c.target.value})}
