@@ -1,7 +1,7 @@
 // Imports
 import Card from './Card.jsx';
 
-async function getUser(user_path) {
+export async function getUser(user_path) {
     const res = await fetch(`http://localhost:3000${user_path}`, {
         credentials: 'include'
     });
@@ -16,7 +16,7 @@ async function getUser(user_path) {
 
 /*              User page             */
 
-function UserOverview({user}) {
+export function UserOverview({user}) {
     // Username + EditUser button
     // Member since [created_at]
     // No. bookmarks
