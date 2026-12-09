@@ -20,21 +20,32 @@ export function LogIn() {
         }
         setPasswordError('');
 
-        const res = await fetch(`${API}/auth/token`,
-            {
-                method:     'POST',
-                headers:    {'Content-Type': 'application/json'},
-                body:       JSON.stringify({ username, password})
-            }
-        )
+        try {
+            const res = await fetch(`${API}/auth/token`, {
+                    method:         'POST',
+                    headers:        {'Content-Type': 'application/json'},
+                    credentials:    'include',
+                    body:           JSON.stringify({ username, password})
+                }
+            )
 
-        if (res.status === 401) {
-            setPasswordError('Wrong username or password');
-        } else {
+            if (!res.ok) {
+                if (res.status === 401) {
+                    setPasswordError('Wrong username or password');
+                } else {
+                    const data = await res.json();
+                    alert(data.message);
+                }
+                return;
+            }
+            
             alert("log in success")
             setPassword("");
             setUsername("");
-        } 
+        
+        } catch (err) {
+            alert('Cannot reach the server', err);
+        }
     }
 
     return(
@@ -69,7 +80,7 @@ export function LogIn() {
 
 export function Register() {
     const [user, setUser] = useState({firstName:'', lastName:'', username:'', email:'', password:""});
-    const [errors, setErrors] = useState('');
+    const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
 
     const API = 'http://localhost:3000/api'
@@ -97,22 +108,31 @@ export function Register() {
             return;
         }
 
-        const res = await fetch(`${API}/users`,
-            {
-                method:     'POST',
-                headers:    {'Content-Type': 'application/json'},
-                body:       JSON.stringify(user)
-            }
-        )
+        try {
+            const res = await fetch(`${API}/users`,{
+                    method:     'POST',
+                    headers:    {'Content-Type': 'application/json'},
+                    body:       JSON.stringify(user)
+                }
+            )
 
-        if (res.status === 201) {
-            alert('Registration successful');
-            setUser({firstName:'', lastName:'', username:'', email:'', password:""})
-        } else if (res.status === 409) {
-            setErrors({username: 'Username or email already taken'});
-        } else {
-            const data = await res.json();
-            alert(data.message)
+            
+            if (!res.ok){
+
+                if (res.status === 409) {
+                    setErrors({username: 'Username or email already taken'});
+                } else {
+                    const data = await res.json();
+                    alert(data.message)
+                }
+                return;
+
+            }
+
+            alert("registration successful");
+            setUser({firstName:'', lastName:'', username:'', email:'', password:''});
+        }catch (err) {
+            alert('Cannot reach the server', err);
         }
     }
 
