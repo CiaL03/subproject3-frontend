@@ -17,7 +17,7 @@ export function UserOverview({user}) {
             </div>
             <div>
                 <p>Username: {user.username}</p>
-                <p>Member since: {user.created_at}</p>
+                <p>Member since: {user.createdAt}</p>
             </div>
                 
                 
@@ -32,13 +32,13 @@ export function UserOverview({user}) {
 // Overview of recent bookmarks
 function BookmarkOverview({user}) {
     const [bookmarkTitles, setBookmarkTitles]   = useState([]);
-    const [bookmarkPersons, setBookmarkPersons] = useState({});
-    const URL = 'http://localhost:3000/'
+    const [bookmarkPersons, setBookmarkPersons] = useState([]);
+    const URL = 'http://localhost:3000'
 
     useEffect (() => {
         async function loadTitles() {
             try {
-                const res = await fetch(`${URL}/${user.url}/bookmarks/titles`, {  
+                const res = await fetch(`${URL}${user.url}/bookmarks/titles?limit=3`, {  
                     credentials:    'include'
                 })
 
@@ -54,7 +54,7 @@ function BookmarkOverview({user}) {
 
         async function loadPersons() {
             try {
-                const res = await fetch(`${URL}/${user.url}/bookmarks/persons`, {  
+                const res = await fetch(`${URL}${user.url}/bookmarks/persons?limit=3`, {  
                     credentials:    'include'
                 })
 
@@ -86,12 +86,12 @@ function BookmarkOverview({user}) {
 // Overview of recent ratings
 function RatingsOverview({user}) {
     const [ratings, setRatings]   = useState([]);
-    const URL = 'http://localhost:3000/'
+    const URL = 'http://localhost:3000'
 
     useEffect (() => {
         async function loadRatings() {
             try {
-                const res = await fetch(`${URL}/${user.url}/ratings`, {  
+                const res = await fetch(`${URL}${user.url}/ratings?limit=3`, {  
                     credentials:    'include'
                 })
 
@@ -118,9 +118,9 @@ function RatingsOverview({user}) {
 /*              Bookmarks page             */
 
 // TODO: Figure out how to display/set up the Bookmarks-page. The page should have 2 views/tabs: 1 for bookmarked titles and 1 for bookmarked persons
-function BookmarkedPerson({user}) {
+function BookmarkedPerson({ bookmark }) {
     return(
-        <p>{JSON.stringify(user)}</p>
+        <p>{JSON.stringify(bookmark)}</p>
     );
 }
 
@@ -135,7 +135,7 @@ function BookmarkedTitles({ bookmarks }) {
     
     return(
         <div>
-            {bookmarks.map((b) => <BookmarkedTitle bookmark={b} />)}
+            {bookmarks.map((b) => <BookmarkedTitle key={b.url} bookmark={b} />)}
         </div>
     );
 }
@@ -143,7 +143,7 @@ function BookmarkedTitles({ bookmarks }) {
 function BookmarkedPersons({ bookmarks }) {
     return(
         <div>
-            {bookmarks.map((b) => <BookmarkedPerson bookmark={b} />)}
+            {bookmarks.map((b) => <BookmarkedPerson key={b.url} bookmark={b} />)}
         </div>
     );
 }
@@ -159,9 +159,43 @@ function Ratings({ ratings }) {
 
     return(
         <div>
-            {ratings.map((r) => <Rating rating={r} />)}
+            {ratings.map((r) => <Rating key={r.url} rating={r} />)}
         </div>
     );
+}
+
+export function RatingsPage({ user }){
+    const [ratings, setRatings] = useState([]);
+    const URL = 'http://localhost:3000';
+
+    useEffect(() => {
+        async function loadRatings() {
+            try {
+                const res = await fetch(`${URL}${user.url}/ratings`, {
+                    credentials: 'include'
+                });
+
+                if(!res.ok){
+                    return;
+                }
+
+                const data = await res.json();
+                setRatings(data.items)
+            } catch (error) {
+                console.error(error);
+            }
+            
+        }
+
+        loadRatings();
+    }, [user]);
+
+    return (
+        <div>
+            <h2>MY RATINGS</h2>
+            {ratings.length > 0 ? <Ratings ratings={ratings} /> : <p>No ratings yet</p>}
+        </div>
+    )
 }
 
 /*              Edit user page/functionality             */
