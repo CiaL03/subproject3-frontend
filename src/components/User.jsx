@@ -314,10 +314,30 @@ export function EditUser({user, onUpdate}) {
     )
 }
 
-export function ChangePassword({user, onUpdate}) {
+export function ChangePassword({user}) {
+    const [currPassword,    setCurrPassword]    = useState(user.password);
+    const [newPassword,     setNewPassword]     = useState('');
+    const [errors,          setErrors]          = useState({});
+    const [showPassword,    setShowPassword]    = useState(false);
+
     return(
         <div>
             <h3>CHANGE PASSWORD</h3>
+
+            <div>
+                <div>
+                    <TextField
+                        id="edit-current-password"
+                        label="Current Password"
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder={currPassword}
+                        value={newPassword}
+                        onChange={(c) => setNewPassword(c.target.value)}
+                        error={errors.password !== '' && errors.password !== undefined}
+                        helperText={errors.password}
+                    />
+                </div>
+            </div>
         </div>
     );
 }
