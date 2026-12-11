@@ -7,7 +7,7 @@ import {
 } from "react-router";
 
 import {
-    Button, ButtonGroup, Nav, Navbar, NavDropdown, Container, Row, Col
+    Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col
 } from "react-bootstrap";
 
 // Imported components
@@ -132,9 +132,32 @@ function Page() {
 
                         </NavDropdown>
 
-                        <Nav.Link as={NavLink} to="/search">Search</Nav.Link>
-                        <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
+                        {/* <Nav.Link as={NavLink} to="/search">Search</Nav.Link> */}
 
+                        {/* <Nav.Link as={NavLink} to="/login">Login</Nav.Link> */}
+
+                    </Nav>
+
+                    <Form inline>
+                      <Form.Control
+                            type="text"
+                            placeholder="Search"
+                          />
+                      {/* <Row>
+                        <Col>
+                          <Form.Control
+                            type="text"
+                            placeholder="Search"
+                          />
+                        </Col>
+                        <Col>
+                          <Button type="submit">Q</Button>
+                        </Col>
+                      </Row> */}
+                    </Form>
+
+                    <Nav>
+                      <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
                     </Nav>
 
                 </Navbar.Collapse>
