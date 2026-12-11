@@ -203,7 +203,8 @@ export function RatingsPage({ user }){
 export function EditUser({user}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
-    const [firstName, setFirstName] = useState('');
+    const [firstName,   setFirstName]   = useState('');
+    const [lastName,    setLastName]    = useState('');
 
     return(
         <div>
@@ -219,6 +220,18 @@ export function EditUser({user}) {
                     onChange={(c) => setFirstName(c.target.value)}
                 />
             </div>
+
+            <div>
+                <TextField
+                    id="edit-last-name"
+                    label="Last Name"
+                    placeholder={user.lastName}
+                    value={lastName}
+                    onChange={(c) => setLastName(c.target.value)}
+                />
+            </div>
+
+
         </div>
     )
 }
