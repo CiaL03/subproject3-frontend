@@ -6,6 +6,7 @@ import { Rating, IconButton } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
+import '../css/Titles.css'
 
 
 /*          Title page           */
@@ -88,7 +89,7 @@ function Cast({credit}) {
     }
     
     return(
-        <div>
+        <div className='cast'>
             {combinedPeople.map((c) => <Card header={c.name} extra={c.role}/>)}
         </div>
     );
