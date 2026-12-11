@@ -1,5 +1,5 @@
 // Imported from react
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useReducer } from 'react'
 import CircularProgress from '@mui/joy/CircularProgress';
 import Tooltip from '@mui/joy/Tooltip';
 import { Rating, IconButton } from '@mui/material';
@@ -7,6 +7,9 @@ import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
 import '../css/Titles.css'
+
+
+const URL = 'http://localhost:3000'
 
 
 /*          Title page           */
@@ -132,24 +135,66 @@ function Similar({title}) {
 
 // Specific title card
 function Title({title}) {
-    // Name
-    // Release_date (+ end_date if !null)
 
     return (
         <div>
-            <Card/>
+            <Card header={title.primaryTitle} extra={`${title.startYear}${title.endYear !== null ? `- ${title.endYear}`: ''}`}/>
         </div>
     );
 }
 
 // List of titles
 function Titles() {
+    const [counter, setCounter] = useState(0);
+    const [total,   setTotal]   = useState(0);
+    const [titles,  setTitles]  = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${URL}/api/titles?offset=${counter * 20}`);
+                if (!res.ok){
+                    return;
+                }
+
+                const data = await res.json();
+                setTotal(data.total);
+                setTitles(data.items);
+            } catch (error) {
+                console.error(error);
+                alert('Cannot reach the server');
+            }    
+        }
+
+        load();
+    }, [counter]);
 
     return(
         <div>
-            <Title/>
+            {titles.length > 0 ?
+                <div className='cast'>{titles.map((t) => <Title title={t}/>)}</div> : <p>Loading</p>}
+
+            <p>Page {counter + 1}/{total/20}</p>
+            <button onClick={() => setCounter(prev(counter, titles.length))}>Previous Page</button>
+            <button onClick={() => setCounter(next(counter, titles.length))}>Next Page</button>
         </div>
     );
+}
+
+function next(counter, titles_len) {
+  if (counter === titles_len - 1) {
+    return 0;
+  } else {
+    return counter + 1;
+  }
+}
+
+function prev(counter, titles_len) {
+  if (counter === 0) {
+    return titles_len - 1;
+  } else {
+    return counter - 1;
+  }
 }
 
 export default Titles
