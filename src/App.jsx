@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 // Imported components
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
-import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
+import { LogIn, LogOut, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
 import { EditUser } from './components/User.jsx'
 
@@ -28,6 +28,12 @@ function App() {
     setUser(data);
     console.log(data);
   }
+
+  function handleLogOut() {
+    localStorage.removeItem('userLink');
+    setUserLink(null);
+    setUser(null);
+  }
   
   useEffect(() => {
     if (!userLink) {
@@ -47,7 +53,7 @@ function App() {
       <NavBar/>
       <h1>Subproject 3: Frontend</h1>
       {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
-      <LogOut/>
+      <LogOut onLogOut={handleLogOut}/>
       <Footer/>
     </div>
   )
