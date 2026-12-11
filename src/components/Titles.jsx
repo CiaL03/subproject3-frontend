@@ -189,7 +189,7 @@ function Title({title}) {
     return (
         <div>
             <Link to={`/titles/${titleUrlSplit.pop()}`}>
-                <Card header={title.primaryTitle} extra={`${title.startYear}${title.endYear !== null ? `- ${title.endYear}`: ''}`}/>
+                <Card img_src={title.posterUrl} header={title.primaryTitle} extra={`${title.startYear}${title.endYear !== null ? `- ${title.endYear}`: ''}`}/>
             </Link>
         </div>
     );
@@ -224,7 +224,7 @@ function Titles() {
     return(
         <div>
             {titles.length > 0 ?
-                <div className='cast'>{titles.map((t) => <Title title={t}/>)}</div> : <p>Loading</p>}
+                <div className='cast'>{titles.map((t) => <Title key={t.url} title={t}/>)}</div> : <p>Loading</p>}
 
             <p>Page {counter + 1}/{Math.ceil(total/20)}</p>
             <button onClick={() => setCounter(prev(counter, Math.ceil(total/20)))}>Previous Page</button>
