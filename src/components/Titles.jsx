@@ -64,10 +64,7 @@ export function TitleOverview({title}) {
             
             <p>{testTitle.plot}</p>
             <p>
-                
-                
-                Plot
-                Awards + nominations
+                AWARDS: {testTitle.awards}
             </p>
 
             <p>CAST</p>
