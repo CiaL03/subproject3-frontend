@@ -7,10 +7,6 @@ import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
 
-const URL = 'http://localhost:3000'
-
-
-
 
 /*          Title page           */
 export function TitleOverview({title}) {
@@ -19,22 +15,8 @@ export function TitleOverview({title}) {
     // BUTTONS: Bookmark_title + Rate_title
     // Plot
     // Awards & nominations (if any)
-    const [testTitle, setTestTitle] = useState({});
+    
     const [rateButton, setRateButton] = useState(false)
-
-    async function load() {
-        const res = await fetch(`${URL}/api/titles/tt5343512`, {
-                headers:  {'Content-Type': 'application/json'},
-        })
-
-        if (!res.ok){
-            return;
-        }
-        const data = await res.json()
-        console.log(data)
-        setTestTitle(data);
-
-    }
     
     function handleRate() {
         setRateButton(true);
@@ -42,29 +24,34 @@ export function TitleOverview({title}) {
 
     return (
         <div>
-            <button onClick={load}>LOAD</button>
-            {/* <img src={title.poster_url}></img> */}
-            <p>{testTitle.primaryTitle}</p>
-            <p>Rating {testTitle.rating.average}</p>
-            <Tooltip title={`${testTitle.rating.votes} votes`}>
-                <CircularProgress size='lg' determinate value={testTitle.rating.average * 10}>
-                    {testTitle.rating.average * 10}%
-                </CircularProgress>
-            </Tooltip>
+            <div>
+                {title.posterUrl !== null ? <img src={title.posterUrl}></img> : <p>No poster</p>}
+                <p>{title.primaryTitle}</p>
+            </div>
+            
+            
+            {title.rating !== null ? 
+                <Tooltip title={`${title.rating.votes} votes`}>
+                    <CircularProgress size='lg' determinate value={title.rating.average * 10}>
+                        {title.rating.average * 10}%
+                    </CircularProgress>
+                </Tooltip> :
+                <p>NO RATING</p>
+            }
 
             <BookmarkButton/>
             {rateButton ? 
             <div> 
-                <Rating name='title-rating' defaultValue={5} max={10} size='large' precision={0.5}/> 
+                <Rating name='title-rating' defaultValue={5} max={10} size='large'/> 
                 <IconButton aria-label="close" onClick={() => setRateButton(false)}>
                     <Close/>
                 </IconButton>
             </div>  :
                 <Rating onClick={handleRate} name='title-rating' max={1} size='large'/>}
             
-            <p>{testTitle.plot}</p>
+            <p>{title.plot}</p>
             <p>
-                AWARDS or NOMINATIONS: {testTitle.awards ?? "none"}
+                AWARDS or NOMINATIONS: {title.awards ?? "none"}
             </p>
             
             <p>CAST</p>
