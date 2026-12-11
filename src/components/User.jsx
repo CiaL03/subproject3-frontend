@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { TextField } from '@mui/material';
 
+const URL = 'http://localhost:3000'
 /*              User page             */
 
 export function UserOverview({user}) {
@@ -33,7 +34,7 @@ export function UserOverview({user}) {
 function BookmarkOverview({user}) {
     const [bookmarkTitles, setBookmarkTitles]   = useState([]);
     const [bookmarkPersons, setBookmarkPersons] = useState([]);
-    const URL = 'http://localhost:3000'
+    
 
     useEffect (() => {
         async function loadTitles() {
@@ -86,7 +87,6 @@ function BookmarkOverview({user}) {
 // Overview of recent ratings
 function RatingsOverview({user}) {
     const [ratings, setRatings]   = useState([]);
-    const URL = 'http://localhost:3000'
 
     useEffect (() => {
         async function loadRatings() {
@@ -166,7 +166,7 @@ function Ratings({ ratings }) {
 
 export function RatingsPage({ user }){
     const [ratings, setRatings] = useState([]);
-    const URL = 'http://localhost:3000';
+
 
     useEffect(() => {
         async function loadRatings() {
