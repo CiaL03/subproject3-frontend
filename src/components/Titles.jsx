@@ -63,8 +63,9 @@ export function TitleOverview({title}) {
             {/* 
             <p>SEASON OVERVIEW</p>
             <SeasonOverview/>
+            */}
             <p>SIMILAR</p>
-            <Similar/> */}
+            <SimilarTitles title={title}/> 
         </div>
     );
 }
@@ -121,11 +122,37 @@ function SeasonEpisodes({title}) {
     );
 }
 
-function Similar({title}) {
+function SimilarTitle({title}) {
+    return(
+        <div><Card header={title.primaryTitle} extra={`Similarity Score ${title.similarityScore}, Common Genres ${title.commonGenres.join(', ')}`}/></div>
+    );
+}
+
+function SimilarTitles({title}) {
+    const [similarTitles, setSimilarTitles] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${URL}${title.url}/similar`);
+
+                if(!res.ok){
+                    return;
+                }
+
+                const data = await res.json();
+                setSimilarTitles(data.items);
+            } catch (error) {
+                console.error(error);
+                alert('Cannot reach server');
+            }
+            }
+        load();
+    }, [title.url]);
 
     return (
-        <div>
-            <Card/>
+        <div className='cast'>
+            {similarTitles.map((s) => <SimilarTitle title={s}/>)}
         </div>
     );
 }
@@ -152,7 +179,7 @@ function Titles() {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL}/api/titles?offset=${counter * 20}`);
+                const res = await fetch(`${URL}/api/titles?limit=20offset=${counter * 20}`);
                 if (!res.ok){
                     return;
                 }
@@ -174,9 +201,9 @@ function Titles() {
             {titles.length > 0 ?
                 <div className='cast'>{titles.map((t) => <Title title={t}/>)}</div> : <p>Loading</p>}
 
-            <p>Page {counter + 1}/{total/20}</p>
-            <button onClick={() => setCounter(prev(counter, titles.length))}>Previous Page</button>
-            <button onClick={() => setCounter(next(counter, titles.length))}>Next Page</button>
+            <p>Page {counter + 1}/{Math.ceil(total/20)}</p>
+            <button onClick={() => setCounter(prev(counter, Math.ceil(total/20)))}>Previous Page</button>
+            <button onClick={() => setCounter(next(counter, Math.ceil(total/20)))}>Next Page</button>
         </div>
     );
 }
