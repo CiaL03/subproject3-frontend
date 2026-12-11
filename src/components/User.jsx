@@ -200,9 +200,15 @@ export function RatingsPage({ user }){
 
 /*              Edit user page/functionality             */
 
-function EditUser({user}) {
+export function EditUser({user}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
+    return(
+        <div>
+            <h3>Edit Profile</h3>
+            <p>Username {user.username}</p>
+        </div>
+    )
 }
 
 export default UserOverview
