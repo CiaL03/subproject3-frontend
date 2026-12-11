@@ -6,6 +6,7 @@ import { Rating, IconButton } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
+import { Link, useParams} from 'react-router-dom'
 import '../css/Titles.css'
 
 
@@ -13,31 +14,53 @@ const URL = 'http://localhost:3000'
 
 
 /*          Title page           */
-export function TitleOverview({title}) {
-    // Name (release_date - end_date)
-    // Rating (num_votes)
-    // BUTTONS: Bookmark_title + Rate_title
-    // Plot
-    // Awards & nominations (if any)
-    
-    const [rateButton, setRateButton] = useState(false)
+export function TitleOverview() {
+    const {tconst}                          = useParams();
+    const [rateButton, setRateButton]       = useState(false)
+    const [titleDetails, setTitleDetails]   = useState(null);
+
+    useEffect(() => {
+        async function  load() {
+         
+            try {
+                const res = await fetch(`${URL}/api/titles/${tconst}`);
+        
+                if (!res.ok){
+                    return;
+                }
+                const data = await res.json()
+                console.log(data)
+                setTitleDetails(data);
+
+            } catch (error) {
+                console.error(error);
+                alert('Cannot reach the server');
+            } 
+          
+        }
+        load()
+    }, [tconst]);
     
     function handleRate() {
         setRateButton(true);
     }
 
+    if(titleDetails === null) {
+        return <p>LOADING</p>
+    }
+
     return (
         <div>
             <div>
-                {title.posterUrl !== null ? <img src={title.posterUrl}></img> : <p>No poster</p>}
-                <p>{title.primaryTitle}</p>
+                {titleDetails.posterUrl !== null ? <img src={titleDetails.posterUrl}></img> : <p>No poster</p>}
+                <p>{titleDetails.primaryTitle}</p>
             </div>
             
             
-            {title.rating !== null ? 
-                <Tooltip title={`${title.rating.votes} votes`}>
-                    <CircularProgress size='lg' determinate value={title.rating.average * 10}>
-                        {title.rating.average * 10}%
+            {titleDetails.rating !== null ? 
+                <Tooltip title={`${titleDetails.rating.votes} votes`}>
+                    <CircularProgress size='lg' determinate value={titleDetails.rating.average * 10}>
+                        {titleDetails.rating.average * 10}%
                     </CircularProgress>
                 </Tooltip> :
                 <p>NO RATING</p>
@@ -53,19 +76,19 @@ export function TitleOverview({title}) {
             </div>  :
                 <Rating onClick={handleRate} name='title-rating' max={1} size='large'/>}
             
-            <p>{title.plot}</p>
+            <p>{titleDetails.plot}</p>
             <p>
-                AWARDS or NOMINATIONS: {title.awards ?? "none"}
+                AWARDS or NOMINATIONS: {titleDetails.awards ?? "none"}
             </p>
 
             <p>CAST</p>
-            <Cast credit={title.credits}/>
+            <Cast credit={titleDetails.credits}/>
             {/* 
             <p>SEASON OVERVIEW</p>
             <SeasonOverview/>
             */}
             <p>SIMILAR</p>
-            <SimilarTitles title={title}/> 
+            <SimilarTitles title={titleDetails}/> 
         </div>
     );
 }
@@ -162,10 +185,12 @@ function SimilarTitles({title}) {
 
 // Specific title card
 function Title({title}) {
-
+    const titleUrlSplit = title.url.split('/');
     return (
         <div>
-            <Card header={title.primaryTitle} extra={`${title.startYear}${title.endYear !== null ? `- ${title.endYear}`: ''}`}/>
+            <Link to={`/titles/${titleUrlSplit.pop()}`}>
+                <Card header={title.primaryTitle} extra={`${title.startYear}${title.endYear !== null ? `- ${title.endYear}`: ''}`}/>
+            </Link>
         </div>
     );
 }
