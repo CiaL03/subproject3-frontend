@@ -53,29 +53,40 @@ export function TitleOverview({title}) {
             <p>
                 AWARDS or NOMINATIONS: {title.awards ?? "none"}
             </p>
-            
+
             <p>CAST</p>
-            <Cast/>
+            <Cast credit={title.credits}/>
+            {/* 
             <p>SEASON OVERVIEW</p>
             <SeasonOverview/>
             <p>SIMILAR</p>
-            <Similar/>
+            <Similar/> */}
         </div>
     );
 }
 
 // Cast for titles
-function Cast({title}) {
+function CastMember({member}) {
     // Person img
     // Name
     // Role in title
 
     return (
         <div>
-            <Card/>
+            <Card header={member.person.name} extra={member.characters.length > 0 ? member.characters.join(', ') : (member.job ?? member.category)}/>
         </div>
     );
 }
+
+function Cast({credit}) {
+    return(
+        <div>
+            {credit.map((c) => <CastMember member={c}/>)}
+        </div>
+    );
+
+}
+
 
 // For TV-series (Overview)
 function SeasonOverview({title}) {
