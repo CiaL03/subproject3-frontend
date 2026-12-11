@@ -315,10 +315,58 @@ export function EditUser({user, onUpdate}) {
 }
 
 export function ChangePassword({user}) {
-    const [currPassword,    setCurrPassword]    = useState(user.password);
+    const [currPassword,    setCurrPassword]    = useState('');
     const [newPassword,     setNewPassword]     = useState('');
     const [errors,          setErrors]          = useState({});
     const [showPassword,    setShowPassword]    = useState(false);
+
+    async function handleClick() {
+        const newErrors = {};
+
+        if (currPassword.trim() === ''){
+            newErrors.currPassword = 'Current Password cannot be empty';
+        }
+        if (newPassword.trim() === '') {
+            newErrors.newPassword = "New Password cannot be empty";
+        }
+        if (currPassword === newPassword) {
+            newErrors.newPassword = "New Password cannot be the same as the old one"
+        }
+
+        setErrors(newErrors);
+
+        if(Object.keys(newErrors).length > 0) {
+            return;
+        }
+
+        try {
+            const res = await fetch(`${URL}${user.url}/password`, {
+                method:         'PUT',
+                headers:        {'Content-Type': 'application/json'},
+                credentials:    'include',
+                body:           JSON.stringify({currPassword, newPassword})
+            });
+
+            if(!res.ok) {
+                if (res.status === 403) {
+                    setErrors({currPassword: "Wrong Password"});
+                } else {
+                    const data = await res.json();
+                    alert(data.message);
+                }
+                return;
+            }
+
+            setCurrPassword('');
+            setCurrPassword('');
+            alert("Password successfully changed");
+        } catch (error) {
+            console.log(error);
+            alert('Cannot reach the server');
+        }
+
+        
+    }
 
     return(
         <div>
@@ -331,7 +379,6 @@ export function ChangePassword({user}) {
                         id="edit-current-password"
                         label="Current Password"
                         type={showPassword ? 'text' : 'password'}
-                        placeholder={currPassword}
                         value={currPassword}
                         onChange={(c) => setCurrPassword(c.target.value)}
                         error={errors.currPassword !== '' && errors.currPassword !== undefined}
@@ -351,6 +398,9 @@ export function ChangePassword({user}) {
                         helperText={errors.newPassword}
                     />
                 </div>
+
+                <button onClick={handleClick}>SUBMIT</button>
+                <button>CANCEL</button>
             </div>
         </div>
     );
