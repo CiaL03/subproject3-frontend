@@ -64,9 +64,9 @@ export function TitleOverview({title}) {
             
             <p>{testTitle.plot}</p>
             <p>
-                AWARDS: {testTitle.awards}
+                AWARDS or NOMINATIONS: {testTitle.awards ?? "none"}
             </p>
-
+            
             <p>CAST</p>
             <Cast/>
             <p>SEASON OVERVIEW</p>
