@@ -1,6 +1,7 @@
 // Imports
 import { useEffect, useState } from 'react';
-import { TextField } from '@mui/material';
+import { TextField, InputAdornment, IconButton } from "@mui/material";
+import { Visibility, VisibilityOff }from '@mui/icons-material';
 
 const URL = 'http://localhost:3000'
 /*              User page             */
@@ -383,6 +384,24 @@ export function ChangePassword({user}) {
                         onChange={(c) => setCurrPassword(c.target.value)}
                         error={errors.currPassword !== '' && errors.currPassword !== undefined}
                         helperText={errors.currPassword}
+                        slotProps={{
+                            input: {
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                        aria-label={
+                                            showPassword ? 'hide the password' : 'display the password'
+                                        }
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        edge="end"
+                                        >
+                                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                                        </IconButton>
+                                    </InputAdornment>
+                        
+                                ),
+                            },
+                        }}
                     />
                 </div>
 
@@ -396,6 +415,24 @@ export function ChangePassword({user}) {
                         onChange={(c) => setNewPassword(c.target.value)}
                         error={errors.newPassword !== '' && errors.newPassword !== undefined}
                         helperText={errors.newPassword}
+                        slotProps={{
+                            input: {
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                        aria-label={
+                                            showPassword ? 'hide the password' : 'display the password'
+                                        }
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        edge="end"
+                                        >
+                                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                                        </IconButton>
+                                    </InputAdornment>
+                        
+                                ),
+                            },
+                        }}
                     />
                 </div>
 
