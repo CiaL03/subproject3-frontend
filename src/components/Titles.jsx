@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react'
 import CircularProgress from '@mui/joy/CircularProgress';
 import Tooltip from '@mui/joy/Tooltip';
+import { Rating } from '@mui/material';
+import { BookmarkButton } from './Buttons.jsx';
 
 import Card from './Card.jsx';
 
@@ -44,9 +46,11 @@ export function TitleOverview({title}) {
                     {testTitle.rating.average * 10}%
                 </CircularProgress>
             </Tooltip>
+
+            <BookmarkButton/>
+            <Rating name='title-rating' defaultValue={5} max={10} size='large' precision={0.5}/>
             <p>
-                Name
-                Rating
+                
                 BUTTONS: Bookmark + rate
                 Plot
                 Awards + nominations
