@@ -218,6 +218,8 @@ export function EditUser({user}) {
                     placeholder={user.firstName}
                     value={changedUser.firstName}
                     onChange={(c) => setChangedUser({...user, firstName: c.target.value})}
+                    error={errors.firstName !== '' && errors.firstName !== undefined}
+                    helperText={errors.firstName}
                 />
             </div>
 
@@ -228,6 +230,8 @@ export function EditUser({user}) {
                     placeholder={user.lastName}
                     value={changedUser.lastName}
                     onChange={(c) => setChangedUser({...user, lastName: c.target.value})}
+                    error={errors.lastName !== '' && errors.lastName !== undefined}
+                    helperText={errors.lastName}
                 />
             </div>
 
