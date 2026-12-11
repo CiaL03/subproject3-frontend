@@ -235,7 +235,7 @@ export function EditUser({user, onUpdate}) {
                 method:         'PATCH',
                 headers:        {'Content-Type': 'application/json'},
                 credentials:    'include',
-                body:           JSON.stringify(user)
+                body:           JSON.stringify(changedUser)
             })
             
             if (!res.ok) {
@@ -276,7 +276,7 @@ export function EditUser({user, onUpdate}) {
                     label="First Name"
                     placeholder={user.firstName}
                     value={changedUser.firstName}
-                    onChange={(c) => setChangedUser({...user, firstName: c.target.value})}
+                    onChange={(c) => setChangedUser({...changedUser, firstName: c.target.value})}
                     error={errors.firstName !== '' && errors.firstName !== undefined}
                     helperText={errors.firstName}
                 />
@@ -288,7 +288,7 @@ export function EditUser({user, onUpdate}) {
                     label="Last Name"
                     placeholder={user.lastName}
                     value={changedUser.lastName}
-                    onChange={(c) => setChangedUser({...user, lastName: c.target.value})}
+                    onChange={(c) => setChangedUser({...changedUser, lastName: c.target.value})}
                     error={errors.lastName !== '' && errors.lastName !== undefined}
                     helperText={errors.lastName}
                 />
@@ -300,8 +300,8 @@ export function EditUser({user, onUpdate}) {
                     label="Email"
                     placeholder={user.email}
                     value={changedUser.email}
-                    onChange={(c) => setChangedUser({...user, email: c.target.value})}
-                    error={errors.email !== '' && errors.mail !== undefined}
+                    onChange={(c) => setChangedUser({...changedUser, email: c.target.value})}
+                    error={errors.email !== '' && errors.email !== undefined}
                     helperText={errors.email}
                 />
             </div>
@@ -316,7 +316,7 @@ export function EditUser({user, onUpdate}) {
 }
 
 export function ChangePassword({user}) {
-    const [currPassword,    setCurrPassword]    = useState('');
+    const [currentPassword,    setcurrentPassword]    = useState('');
     const [newPassword,     setNewPassword]     = useState('');
     const [errors,          setErrors]          = useState({});
     const [showPassword,    setShowPassword]    = useState(false);
@@ -324,13 +324,13 @@ export function ChangePassword({user}) {
     async function handleClick() {
         const newErrors = {};
 
-        if (currPassword.trim() === ''){
-            newErrors.currPassword = 'Current Password cannot be empty';
+        if (currentPassword.trim() === ''){
+            newErrors.currentPassword = 'Current Password cannot be empty';
         }
         if (newPassword.trim() === '') {
             newErrors.newPassword = "New Password cannot be empty";
         }
-        if (currPassword === newPassword) {
+        if (newPassword.trim() !== '' && currentPassword === newPassword) {
             newErrors.newPassword = "New Password cannot be the same as the old one"
         }
 
@@ -341,16 +341,16 @@ export function ChangePassword({user}) {
         }
 
         try {
-            const res = await fetch(`${URL}${user.url}/password`, {
+            const res = await fetch(`${URL}${user.url}`, {
                 method:         'PUT',
                 headers:        {'Content-Type': 'application/json'},
                 credentials:    'include',
-                body:           JSON.stringify({currPassword, newPassword})
+                body:           JSON.stringify({currentPassword, newPassword})
             });
 
             if(!res.ok) {
                 if (res.status === 403) {
-                    setErrors({currPassword: "Wrong Password"});
+                    setErrors({currentPassword: "Wrong Password"});
                 } else {
                     const data = await res.json();
                     alert(data.message);
@@ -358,8 +358,8 @@ export function ChangePassword({user}) {
                 return;
             }
 
-            setCurrPassword('');
-            setCurrPassword('');
+            setcurrentPassword('');
+            setNewPassword('');
             alert("Password successfully changed");
         } catch (error) {
             console.log(error);
@@ -380,10 +380,10 @@ export function ChangePassword({user}) {
                         id="edit-current-password"
                         label="Current Password"
                         type={showPassword ? 'text' : 'password'}
-                        value={currPassword}
-                        onChange={(c) => setCurrPassword(c.target.value)}
-                        error={errors.currPassword !== '' && errors.currPassword !== undefined}
-                        helperText={errors.currPassword}
+                        value={currentPassword}
+                        onChange={(c) => setcurrentPassword(c.target.value)}
+                        error={errors.currentPassword !== '' && errors.currentPassword !== undefined}
+                        helperText={errors.currentPassword}
                         slotProps={{
                             input: {
                                 endAdornment: (
