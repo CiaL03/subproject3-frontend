@@ -1,23 +1,49 @@
 // Imported from react
 import { useState, useEffect } from 'react'
+import CircularProgress from '@mui/joy/CircularProgress';
+import Tooltip from '@mui/joy/Tooltip';
 
 import Card from './Card.jsx';
 
-function Images() {
+const URL = 'http://localhost:3000'
 
-}
+
+
 
 /*          Title page           */
-function TitleOverview({title}) {
+export function TitleOverview({title}) {
     // Name (release_date - end_date)
     // Rating (num_votes)
     // BUTTONS: Bookmark_title + Rate_title
     // Plot
     // Awards & nominations (if any)
+    const [testTitle, setTestTitle] = useState({});
+
+    async function load() {
+        const res = await fetch(`${URL}/api/titles/tt5343512`, {
+                headers:  {'Content-Type': 'application/json'},
+        })
+
+        if (!res.ok){
+            return;
+        }
+        const data = await res.json()
+        console.log(data)
+        setTestTitle(data);
+
+    }
 
     return (
         <div>
-            <img></img>
+            <button onClick={load}>LOAD</button>
+            {/* <img src={title.poster_url}></img> */}
+            <p>{testTitle.primaryTitle}</p>
+            <p>Rating {testTitle.rating.average}</p>
+            <Tooltip title={`${testTitle.rating.votes} votes`}>
+                <CircularProgress size='lg' determinate value={testTitle.rating.average * 10}>
+                    {testTitle.rating.average * 10}%
+                </CircularProgress>
+            </Tooltip>
             <p>
                 Name
                 Rating
@@ -25,8 +51,12 @@ function TitleOverview({title}) {
                 Plot
                 Awards + nominations
             </p>
+
+            <p>CAST</p>
             <Cast/>
+            <p>SEASON OVERVIEW</p>
             <SeasonOverview/>
+            <p>SIMILAR</p>
             <Similar/>
         </div>
     );
