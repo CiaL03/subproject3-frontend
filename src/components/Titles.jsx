@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react'
 import CircularProgress from '@mui/joy/CircularProgress';
 import Tooltip from '@mui/joy/Tooltip';
-import { Rating } from '@mui/material';
+import { Rating, IconButton } from '@mui/material';
+import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
-
 import Card from './Card.jsx';
 
 const URL = 'http://localhost:3000'
@@ -20,6 +20,7 @@ export function TitleOverview({title}) {
     // Plot
     // Awards & nominations (if any)
     const [testTitle, setTestTitle] = useState({});
+    const [rateButton, setRateButton] = useState(false)
 
     async function load() {
         const res = await fetch(`${URL}/api/titles/tt5343512`, {
@@ -33,6 +34,10 @@ export function TitleOverview({title}) {
         console.log(data)
         setTestTitle(data);
 
+    }
+    
+    function handleRate() {
+        setRateButton(true);
     }
 
     return (
@@ -48,10 +53,19 @@ export function TitleOverview({title}) {
             </Tooltip>
 
             <BookmarkButton/>
-            <Rating name='title-rating' defaultValue={5} max={10} size='large' precision={0.5}/>
+            {rateButton ? 
+            <div> 
+                <Rating name='title-rating' defaultValue={5} max={10} size='large' precision={0.5}/> 
+                <IconButton aria-label="close" onClick={() => setRateButton(false)}>
+                    <Close/>
+                </IconButton>
+            </div>  :
+                <Rating onClick={handleRate} name='title-rating' max={1} size='large'/>}
+            
+            <p>{testTitle.plot}</p>
             <p>
                 
-                BUTTONS: Bookmark + rate
+                
                 Plot
                 Awards + nominations
             </p>
