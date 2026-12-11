@@ -4,20 +4,41 @@ import { useState, useEffect } from 'react'
 // Imported components
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
+import { LogIn, Register } from './components/Authenticator.jsx'
+
 
 // Imported CSS style sheets
 import './css/App.css'
 
 function App() {
   // Variables
-
+  const [userLink, setUserLink] = useState(localStorage.getItem('userLink'));
+  const [user, setUser] = useState(null);
+  
   // Functions
+  function handleLogin(link) {
+    localStorage.setItem('userLink', link);
+    setUserLink(link);
+  }
+  
+  useEffect(() => {
+    if (!userLink) {
+      return;
+    }
+    async function load() {
+      const get_user = await getUser(userLink);
+      setUser(get_user);
+    }
+    load();
+  }, [userLink])
   
   // What is returned on screen
   return (
     <div>
       <NavBar/>
       <h1>Subproject 3: Frontend</h1>
+      <Register />
+      {user ? <p>This is user {user.username}</p> : <LogIn onLogin={handleLogin} />}
       <Footer/>
     </div>
   )
