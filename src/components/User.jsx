@@ -219,7 +219,13 @@ export function EditUser({user, onUpdate}) {
         }
         
         setErrors(newErrors);
+
         if (Object.keys(newErrors).length > 0) {
+            return;
+        }
+
+        if(changedUser === user) {
+            alert("Nothing to change");
             return;
         }
         
@@ -250,6 +256,12 @@ export function EditUser({user, onUpdate}) {
             console.log(error);
             alert('Cannot reach the server');
         }
+    }
+
+    function handleReset() {
+        setChangedUser(user);
+        return;
+        
     }
 
     return(
@@ -294,7 +306,7 @@ export function EditUser({user, onUpdate}) {
             </div>
 
             <button onClick={handleClick}>SUBMIT</button>
-            <button>RESET</button>
+            <button onClick={handleReset}>RESET</button>
             <button>CANCEL</button>
 
 
