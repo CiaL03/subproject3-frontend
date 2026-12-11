@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 // Imported components
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
-import { LogIn, LogOut, LogOut, Register } from './components/Authenticator.jsx'
+import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
 import { EditUser } from './components/User.jsx'
 
