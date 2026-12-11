@@ -205,7 +205,7 @@ export function EditUser({user, onUpdate}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
     const [changedUser, setChangedUser] = useState(user);
-    const [errors,      setErrors]      = useState('');
+    const [errors,      setErrors]      = useState({});
 
     async function handleClick() {
         const newErrors = {};
@@ -231,11 +231,16 @@ export function EditUser({user, onUpdate}) {
         }
         
         try {
-            const res = await fetch(`${URL}${user.url}/password`, {
+            const res = await fetch(`${URL}${user.url}`, {
                 method:         'PATCH',
                 headers:        {'Content-Type': 'application/json'},
                 credentials:    'include',
-                body:           JSON.stringify(changedUser)
+                // only sending these 3 since they can be changed
+                body:           JSON.stringify({
+                                    firstName: changedUser.firstName,
+                                    lastName:  changedUser.lastName,
+                                    email:     changedUser.email
+                                })
             })
             
             if (!res.ok) {
@@ -341,7 +346,7 @@ export function ChangePassword({user}) {
         }
 
         try {
-            const res = await fetch(`${URL}${user.url}`, {
+            const res = await fetch(`${URL}${user.url}/password`, {
                 method:         'PUT',
                 headers:        {'Content-Type': 'application/json'},
                 credentials:    'include',
