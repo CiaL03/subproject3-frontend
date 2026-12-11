@@ -200,11 +200,57 @@ export function RatingsPage({ user }){
 
 /*              Edit user page/functionality             */
 
-export function EditUser({user}) {
+export function EditUser({user, onUpdate}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
     const [changedUser, setChangedUser] = useState(user);
     const [errors,      setErrors]      = useState('');
+
+    async function handleClick() {
+        const newErrors = {};
+        if (changedUser.firstName.trim() === ''){
+            newErrors.firstName = 'First Name cannot be empty'
+        }
+        if (changedUser.lastName.trim() === ''){
+            newErrors.lastName = 'Last Name cannot be empty'
+        }
+        if (changedUser.email.trim() === ''){
+            newErrors.email = 'Email cannot be empty'
+        }
+        
+        setErrors(newErrors);
+        if (Object.keys(newErrors).length > 0) {
+            return;
+        }
+        
+        try {
+            const res = await fetch(`${URL}${user.url}/password`, {
+                method:         'POST',
+                headers:        {'Content-Type': 'application/json'},
+                credentials:    'include',
+                body:           JSON.stringify(user)
+            })
+            
+            if (!res.ok) {
+                if(res.status === 409) {
+                    setErrors({email: 'Email already taken'});
+                } else {
+                    const data = await res.json();
+                    alert(data.message);
+                }
+                return;
+            }
+
+            const data = await res.json();
+            alert('Profile updated');
+            onUpdate(data);
+
+
+        } catch (error) {
+            console.log(error);
+            alert('Cannot reach the server');
+        }
+    }
 
     return(
         <div>
