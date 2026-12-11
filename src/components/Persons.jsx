@@ -71,9 +71,32 @@ function Person({person}) {
     // Name (birth_year - death_year)
     // Known_for
 
+    // function years(){
+    //     const years = "";
+    //     if (`${person.birthYear}` !== null && `${person.deathYear}` !== null) {
+    //         years = `${person.birthYear}-${person.deathYear}`
+    //     } else if (`${person.deathYear}` === null) {
+    //         years = `${person.birthYear}-`
+    //     }
+    // }
+    // const years = {}
+    // const bYear = "";
+    // const header = `${person.primaryName} (${years})`
+    // if (`${person.birthYear}` !== null && `${person.deathYear}` !== null) {
+    //     header = `${person.primaryName} (${person.birthYear}-${person.deathYear})`
+    // } else if (`${person.deathYear}` === null) {
+    //     header = `${person.primaryName} (${person.birthYear}-)`
+    // } else {
+    //     header = `${person.primaryName}`
+    // }
+    const header = `${person.primaryName} (${person.birthYear}-${person.deathYear})`;
+    const extra = "";
+
+    // TODO: Fix (birthYear-deathYear) to show nothing if null
+    // TODO: Add knownFor in extra
     return (
         <div>
-            {/* <Card/> */}
+            <Card header={header} /*extra={knownFor}*//>
             <p>{person.url}</p>
         </div>
     );
@@ -84,27 +107,26 @@ function PersonsList({persons}) {
 
     return(
         <div>
-            {/* <Person /* TODO: Loop them */ /> */}
             { persons.map((p) => <p><Person person={p}/></p>)}
         </div>
     );
 }
+
+// function A({b}) {
+//     return (
+//         <div>
+//             <p>Hello {b.length}</p>
+//             {b.map((p) => <p>{p.url}</p>)}
+//         </div>
+//     );
+// }
 
 function Persons() {
     //const API_KEY = "";
     //const nconst = "nm2618862";
     const API = `http://localhost:3000/api`;
 
-    const [ persons, setPersons ] = useState({
-        url:'',
-        primaryName:'',
-        birthYear:'',
-        deathYear:'',
-        avgNameRating:'',
-        professions:'',
-        roles:'',
-        knownFor:''
-    });
+    const [ persons, setPersons ] = useState([]);
 
     useEffect(() => {
         async function load() {
@@ -120,7 +142,7 @@ function Persons() {
                 const data = await res.json();
                 //if (data === null) throw new Error("unexpected data");
 
-                setPersons(data.results);
+                setPersons(data.items);
             } catch (err) {
                 console.log("Error: " + err.message);
             }
@@ -128,19 +150,12 @@ function Persons() {
         load();
     },
     []);
-
-    // useEffect(() => {
-    //     fetch(`http://localhost:3000/api/persons/`)
-    //     .then(res => res.json())
-    //     .then(data => setPersons(data.resutls));
-    //     },
-    //     []
-    // );
     
     return(
         <div>
             <p>There are {persons.length} persons.</p>
             <PersonsList persons={persons} />
+            {/* <A b={persons}/> */}
         </div>
     );
 }
