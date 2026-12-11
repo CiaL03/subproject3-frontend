@@ -7,15 +7,19 @@ import Footer from './components/Footer.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
 import { EditUser } from './components/User.jsx'
-
+import Titles from './components/Titles.jsx'
 
 // Imported CSS style sheets
 import './css/App.css'
+import { TitleOverview } from './components/Titles.jsx'
+
 
 function App() {
   // Variables
   const [userLink, setUserLink] = useState(localStorage.getItem('userLink'));
   const [user, setUser] = useState(null);
+
+  const [testTitle, setTestTitle] = useState(null);
 
   
   // Functions
@@ -24,16 +28,31 @@ function App() {
     setUserLink(link);
   }
 
-  function handleUpdate(data) {
-    setUser(data);
-    console.log(data);
-  }
+  // function handleUpdate(data) {
+  //   setUser(data);
+  //   console.log(data);
+  // }
 
-  function handleLogOut() {
-    localStorage.removeItem('userLink');
-    setUserLink(null);
-    setUser(null);
-  }
+  // function handleLogOut() {
+  //   localStorage.removeItem('userLink');
+  //   setUserLink(null);
+  //   setUser(null);
+  // }
+
+  
+
+  // async function loadTitle () {
+ 
+  //   const res = await fetch(`${URL}/api/titles/tt5343512`, {
+  //           headers:  {'Content-Type': 'application/json'},
+  //   })
+
+  //   if (!res.ok){
+  //       return;
+  //   }
+  //   const data = await res.json()
+  //   console.log(data)
+  //   setTestTitle(data);
   
   useEffect(() => {
     if (!userLink) {
@@ -52,8 +71,11 @@ function App() {
     <div>
       <NavBar/>
       <h1>Subproject 3: Frontend</h1>
-      {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
-      <LogOut onLogOut={handleLogOut}/>
+      {/* {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
+      <LogOut onLogOut={handleLogOut}/> */}
+      {/* <button onClick={loadTitle}>LOAD TITLE</button>
+      {testTitle !== null ?<TitleOverview title={testTitle}/> : null} */}
+      <Titles titles={testTitle}/>
       <Footer/>
     </div>
   )
