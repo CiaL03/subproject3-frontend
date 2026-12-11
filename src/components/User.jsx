@@ -231,7 +231,7 @@ export function EditUser({user, onUpdate}) {
         
         try {
             const res = await fetch(`${URL}${user.url}/password`, {
-                method:         'POST',
+                method:         'PATCH',
                 headers:        {'Content-Type': 'application/json'},
                 credentials:    'include',
                 body:           JSON.stringify(user)
@@ -312,6 +312,14 @@ export function EditUser({user, onUpdate}) {
 
         </div>
     )
+}
+
+export function ChangePassword({user, onUpdate}) {
+    return(
+        <div>
+            <h3>CHANGE PASSWORD</h3>
+        </div>
+    );
 }
 
 export default UserOverview
