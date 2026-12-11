@@ -65,23 +65,31 @@ export function TitleOverview({title}) {
     );
 }
 
-// Cast for titles
-function CastMember({member}) {
-    // Person img
-    // Name
-    // Role in title
-
-    return (
-        <div>
-            <Card header={member.person.name} extra={member.characters.length > 0 ? member.characters.join(', ') : (member.job ?? member.category)}/>
-        </div>
-    );
+function getRole(role) {
+    return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);
 }
 
 function Cast({credit}) {
+    let passedUrl = [];
+    let combinedPeople = [];
+
+    for (const c of credit) {
+        if (passedUrl.includes(c.person.url)) {
+            continue;
+        }
+        passedUrl.push(c.person.url);
+
+        const filteredUrl = credit.filter((i) => i.person.url === c.person.url);
+        if (filteredUrl.length > 1) {
+            combinedPeople.push({ url: c.person.url, name: c.person.name, role: filteredUrl.map(getRole).join(', ')});
+        } else {
+            combinedPeople.push({ url: c.person.url, name: c.person.name, role: getRole(c)});
+        }
+    }
+    
     return(
         <div>
-            {credit.map((c) => <CastMember member={c}/>)}
+            {combinedPeople.map((c) => <Card header={c.name} extra={c.role}/>)}
         </div>
     );
 
