@@ -331,8 +331,8 @@ export function ChangePassword({user}) {
                         label="Current Password"
                         type={showPassword ? 'text' : 'password'}
                         placeholder={currPassword}
-                        value={newPassword}
-                        onChange={(c) => setNewPassword(c.target.value)}
+                        value={currPassword}
+                        onChange={(c) => setCurrPassword(c.target.value)}
                         error={errors.password !== '' && errors.password !== undefined}
                         helperText={errors.password}
                     />
