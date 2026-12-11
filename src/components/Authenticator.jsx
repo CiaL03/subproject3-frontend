@@ -6,7 +6,6 @@ import { useState } from 'react';
 // npm install @mui/material @emotion/react @emotion/styled
 // npm install @mui/icons-material
 // TODO: Add components: Login, Create_user, Logout
-const API = 'http://localhost:3000/api'
 
 export function LogIn({ onLogin }) {
     const [password, setPassword]           = useState('');
@@ -14,6 +13,7 @@ export function LogIn({ onLogin }) {
     const [username, setUsername]           = useState('');
     const [usernameError, setUsernameError] = useState('');
     const [showPassword, setShowPassword]   = useState(false);
+    const API = 'http://localhost:3000/api'
 
     async function handleClick() {
         let hasError = false;
@@ -127,7 +127,7 @@ export function Register() {
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
 
-    
+    const API = 'http://localhost:3000/api'
 
     async function handleClick() {
         const newErrors = {};
@@ -269,23 +269,10 @@ export function Register() {
 }
 // TODO: Add components: Login, Create_user, Logout
 
-export function LogOut({onLogOut}) {
-    async function handleClick() {
-        try {
-            await fetch(`${API}/auth/token`, {
-                method:         'DELETE',
-                credentials:    'include',
-                headers:        {'Content-Type': 'application/json'}
-            });
-            onLogOut();
-        } catch (error) {
-            console.error(error);
-            alert('Cannot reach the server');
-        }
-    }
+export function LogOut({ onLogout }) {
     return (
         <div>
-            <Button variant="outlined" startIcon={<Logout />} onClick={handleClick}>
+            <Button variant="outlined" startIcon={<Logout />} onClick={onLogout}>
                 Sign Out
             </Button>
         </div>
