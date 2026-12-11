@@ -21,7 +21,7 @@ import Pagination from './components/Pagination.jsx'
 import Persons from './components/Persons.jsx'
 import Search from './components/Search.jsx'
 import Titles from './components/Titles.jsx'
-import UserOverview from './components/User.jsx'
+import { Bookmarks, Ratings, UserOverview } from './components/User.jsx'
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -84,7 +84,9 @@ function App() {
 
           <Route path="login" element={<LogIn/>} />
           <Route path="register" element={<Register/>}/>
-
+          
+          <Route path="bookmarks" element={<Bookmarks/>} />
+          <Route path="ratings" element={<Ratings/>} />
           {/* <Route path="users/:uconst" element={<UserOverview/>}>
             <Route path="bookmarks" element={<Bookmarks/>} />
             <Route path="ratings" element={<Ratings/>} />
@@ -115,9 +117,16 @@ function Page() {
 
                         {/* <Nav.Link as={NavLink} to="/browse">Browse</Nav.Link> */}
 
-                        <NavDropdown title="Browse" id="basix-nav-dropdown">
+                        <NavDropdown title="Browse" id="basic-nav-dropdown">
 
-                          <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
+                          {/* <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item> */}
+
+                          <NavDropdown title="Titles" as={NavLink} to="/titles" id="basic-nav-dropdown">
+                            <NavDropdown.Item>
+                              <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
+                              <NavDropdown.Item as={NavLink} to="/ratings">Ratings</NavDropdown.Item>
+                            </NavDropdown.Item>
+                          </NavDropdown>
 
                           <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
 

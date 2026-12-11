@@ -33,14 +33,15 @@ function TitleOverview({title}) {
 }
 
 // Cast for titles
-function Cast({title}) {
+export function Cast({title}) {
     // Person img
     // Name
     // Role in title
 
     return (
         <div>
-            <Card/>
+            {/* <Card/> */}
+            <p>Hello</p>
         </div>
     );
 }
