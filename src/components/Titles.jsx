@@ -52,7 +52,7 @@ export function TitleOverview() {
     return (
         <div>
             <div>
-                {titleDetails.posterUrl !== null ? <img src={titleDetails.posterUrl}></img> : <p>No poster</p>}
+                {titleDetails.posterUrl !== null ? <img src={titleDetails.posterUrl} onError={(e) => {e.target.src = '/no_poster_icon.jpg'}}/> : <p>No poster</p>}
                 <p>{titleDetails.primaryTitle}</p>
             </div>
             
