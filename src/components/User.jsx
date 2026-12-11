@@ -327,14 +327,28 @@ export function ChangePassword({user}) {
             <div>
                 <div>
                     <TextField
+                        required
                         id="edit-current-password"
                         label="Current Password"
                         type={showPassword ? 'text' : 'password'}
                         placeholder={currPassword}
                         value={currPassword}
                         onChange={(c) => setCurrPassword(c.target.value)}
-                        error={errors.password !== '' && errors.password !== undefined}
-                        helperText={errors.password}
+                        error={errors.currPassword !== '' && errors.currPassword !== undefined}
+                        helperText={errors.currPassword}
+                    />
+                </div>
+
+                <div>
+                    <TextField
+                        required
+                        id="edit-new-password"
+                        label="New Password"
+                        type={showPassword ? 'text' : 'password'}
+                        value={newPassword}
+                        onChange={(c) => setNewPassword(c.target.value)}
+                        error={errors.newPassword !== '' && errors.newPassword !== undefined}
+                        helperText={errors.newPassword}
                     />
                 </div>
             </div>
