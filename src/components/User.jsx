@@ -1,6 +1,6 @@
 // Imports
 import { useEffect, useState } from 'react';
-import Card from './Card.jsx';
+import { TextField } from '@mui/material';
 
 /*              User page             */
 
@@ -203,10 +203,22 @@ export function RatingsPage({ user }){
 export function EditUser({user}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
+    const [firstName, setFirstName] = useState('');
+
     return(
         <div>
             <h3>Edit Profile</h3>
             <p>Username {user.username}</p>
+
+            <div>
+                <TextField
+                    id="edit-first-name"
+                    label="First Name"
+                    placeholder={user.firstName}
+                    value={firstName}
+                    onChange={(c) => setFirstName(c.target.value)}
+                />
+            </div>
         </div>
     )
 }
