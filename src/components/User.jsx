@@ -203,8 +203,8 @@ export function RatingsPage({ user }){
 export function EditUser({user}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
-    const [firstName,   setFirstName]   = useState('');
-    const [lastName,    setLastName]    = useState('');
+    const [changedUser, setChangedUser] = useState(user);
+    const [errors,      setErrors]      = useState('');
 
     return(
         <div>
@@ -216,8 +216,8 @@ export function EditUser({user}) {
                     id="edit-first-name"
                     label="First Name"
                     placeholder={user.firstName}
-                    value={firstName}
-                    onChange={(c) => setFirstName(c.target.value)}
+                    value={changedUser.firstName}
+                    onChange={(c) => setChangedUser({...user, firstName: c.target.value})}
                 />
             </div>
 
@@ -226,10 +226,11 @@ export function EditUser({user}) {
                     id="edit-last-name"
                     label="Last Name"
                     placeholder={user.lastName}
-                    value={lastName}
-                    onChange={(c) => setLastName(c.target.value)}
+                    value={changedUser.lastName}
+                    onChange={(c) => setChangedUser({...user, lastName: c.target.value})}
                 />
             </div>
+
 
 
         </div>
