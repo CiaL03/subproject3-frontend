@@ -247,6 +247,10 @@ export function EditUser({user}) {
                 />
             </div>
 
+            <button onClick={handleClick}>SUBMIT</button>
+            <button>RESET</button>
+            <button>CANCEL</button>
+
 
         </div>
     )
