@@ -231,6 +231,17 @@ export function EditUser({user}) {
                 />
             </div>
 
+            <div>
+                <TextField
+                    id="edit-email"
+                    label="Email"
+                    placeholder={user.email}
+                    value={changedUser.email}
+                    onChange={(c) => setChangedUser({...user, email: c.target.value})}
+                    error={errors.email !== '' && errors.mail !== undefined}
+                    helperText={errors.email}
+                />
+            </div>
 
 
         </div>
