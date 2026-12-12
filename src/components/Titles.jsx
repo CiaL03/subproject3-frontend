@@ -87,7 +87,7 @@ export function TitleOverview() {
             <p>SEASON OVERVIEW</p>
             <SeasonOverview/>
             */}
-            <p>SIMILAR</p>
+            
             <SimilarTitles title={titleDetails}/> 
         </div>
     );
@@ -174,8 +174,17 @@ function SimilarTitles({title}) {
     }, [title.url]);
 
     return (
-        <div className='cast'>
-            {similarTitles.map((s) => <SimilarTitle title={s}/>)}
+        <div>
+            {similarTitles.length > 0 ?
+                <div>
+                    <div>
+                        SIMILAR
+                    </div>
+                    <div className='cast'>
+                        {similarTitles.map((s) => <SimilarTitle title={s}/>)}
+                    </div> 
+                </div>
+                : null }
         </div>
     );
 }
