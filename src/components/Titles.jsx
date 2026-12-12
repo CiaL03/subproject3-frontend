@@ -186,10 +186,15 @@ function SimilarTitles({title}) {
 // Specific title card
 function Title({title}) {
     const titleUrlSplit = title.url.split('/');
+    let years = `${title.startYear}`;
+
+    if (title.endYear !== null) {
+        years = `${title.startYear} - ${title.endYear}`;
+    }
     return (
         <div>
             <Link to={`/titles/${titleUrlSplit.pop()}`}>
-                <Card img_src={title.posterUrl} header={title.primaryTitle} extra={`${title.startYear}${title.endYear !== null ? `- ${title.endYear}`: ''}`}/>
+                <Card img_src={title.posterUrl} header={title.primaryTitle} extra={years} footnote={title.titleType}/>
             </Link>
         </div>
     );
