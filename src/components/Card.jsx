@@ -5,7 +5,7 @@ import { useState } from 'react'
 const placeholder = '/img_not_found.png'
 
 
-function Card({img_src, header, extra}) {
+function Card({img_src, header, extra, footnote}) {
     const [src, setSrc] = useState(img_src || placeholder);
 
     return(
@@ -24,6 +24,10 @@ function Card({img_src, header, extra}) {
             <div className='card-bottom'>
                 <h3>{header}</h3>
                 <p>{extra}</p>
+            </div>
+
+            <div className='card-footnote'>
+                <p>{footnote}</p>
             </div>
 
         </div>
