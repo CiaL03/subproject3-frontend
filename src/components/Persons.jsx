@@ -1,21 +1,67 @@
 // Imported from react
-import { useState, useEffect } from 'react'
+import { useState, useEffect, createContext } from 'react'
+import { useParams } from 'react-router-dom'
 
 import Card from './Card.jsx';
+
+const API = `http://localhost:3000/api/persons`;
 
 function Images({nconst, API_KEY}) {
     // TODO: Fetch pictures of persons from TMDB
     const [ images, setImage ] = useState([]);
 }
 
-function PersonOverview({person}) {
+export function PersonOverview() {
     // Name (birth_year - death_year)
     // Rating
     // Professions
 
-    return (
-        <div>
-            <img></img>
+    // const API = `http://localhost:3000/api/persons`;
+
+    // // const setNconst = useState([]);
+    // //const nconst = "nm1500155";
+    // const [ nconst, setNconst ] = useState([]);
+
+    // useEffect(() => {
+    //     async function load() {
+    //         try {
+    //             const res = await fetch(`${API}/${nconst}`);
+    //             if (!res.ok) throw new Error("status = " + res.status);
+
+    //             const data = await res.json();
+
+    //             setNconst(data);
+    //         } catch (err) {
+    //             console.log("Error: " + err.message);
+    //         }
+    //     }
+    //     load();
+    // },
+    // [nconst]);
+    // const { nconst } = useParams();
+    const nconst = "nm1500155";
+    const [ personDetails, setPersonDetails ] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${API}/${nconst}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data);
+
+                setPersonDetails(data);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    [nconst]);
+
+    //const url = `person.url`
+    {/* <img></img>
             <p>
                 Name
                 Rating
@@ -24,7 +70,14 @@ function PersonOverview({person}) {
             <PersonWords/>
             <KnownFor/>
             <Credits/>
-            <CoPlayers/>
+            <CoPlayers/> */}
+    return (
+        <div>
+            {/* <p>Hello</p> */}
+            <p>{personDetails.url}</p>
+            <p>{personDetails.primaryName}</p>
+            <p>Rating: {personDetails.avgNameRating}</p>
+            <p>Professions: {personDetails.professions}</p> {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
         </div>
     );   
 }
@@ -121,10 +174,9 @@ function PersonsList({persons}) {
 //     );
 // }
 
-function Persons() {
+export function Persons() {
     //const API_KEY = "";
     //const nconst = "nm2618862";
-    const API = `http://localhost:3000/api`;
 
     const [ persons, setPersons ] = useState([]);
 
@@ -136,7 +188,7 @@ function Persons() {
                 //     headers: {'Content-Type': 'application/json'},
                 //     body: JSON.stringify(persons)
                 // });
-                const res = await fetch(`${API}/persons`);
+                const res = await fetch(`${API}`);
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
@@ -160,4 +212,4 @@ function Persons() {
     );
 }
 
-export default Persons
+// export default Persons
