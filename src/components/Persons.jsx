@@ -8,7 +8,51 @@ const API = `http://localhost:3000/api/persons`;
 
 function Images({nconst, API_KEY}) {
     // TODO: Fetch pictures of persons from TMDB
+    const KEY = "42c98bd3b759fa572c9711cf149cc55a";
+    const [ id, setId ] = useState([]);
     const [ images, setImage ] = useState([]);
+
+    useEffect(() => {
+        async function getTmdbId() {
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/find/${nconst}?external_source=imdb_id&api_key=${KEY}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.person_results.id);
+
+                setId(data.person_results.id);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        getTmdbId();
+
+        async function loadImages() {
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/person/${id}/images?api_key=${KEY}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.results);
+
+                setImage(data.results);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        loadImages();
+    },
+    [nconst]);
+
+    return (
+        <div>
+            <h2>Image Gallery:</h2>
+            {images.map((i) => (
+                <img src={`https://image.tmdb.org/t/p/w185${i.file_path}`}></img>
+            ))}
+        </div>
+    );
 }
 
 export function PersonOverview() {
