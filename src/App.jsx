@@ -5,6 +5,8 @@ import { useState, useEffect } from 'react'
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
+import {getUser} from './api/users.js'
+import { EditUser } from './components/User.jsx'
 
 
 // Imported CSS style sheets
@@ -14,11 +16,17 @@ function App() {
   // Variables
   const [userLink, setUserLink] = useState(localStorage.getItem('userLink'));
   const [user, setUser] = useState(null);
+
   
   // Functions
   function handleLogin(link) {
     localStorage.setItem('userLink', link);
     setUserLink(link);
+  }
+
+  function handleUpdate(data) {
+    setUser(data);
+    console.log(data);
   }
 
   function handleLogOut() {
@@ -35,6 +43,7 @@ function App() {
       const get_user = await getUser(userLink);
       setUser(get_user);
     }
+
     load();
   }, [userLink])
   
@@ -43,9 +52,8 @@ function App() {
     <div>
       <NavBar/>
       <h1>Subproject 3: Frontend</h1>
-      <Register />
-      {user ? <p>This is user {user.username}</p> : <LogIn onLogin={handleLogin} />}
-      {user ?? <LogOut onLogOut={handleLogOut} />}
+      {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
+      <LogOut onLogOut={handleLogOut}/>
       <Footer/>
     </div>
   )
