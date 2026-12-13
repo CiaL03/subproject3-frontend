@@ -38,8 +38,8 @@ export function PersonOverview() {
     //     load();
     // },
     // [nconst]);
-    // const { nconst } = useParams();
-    const nconst = "nm1500155";
+    const { nconst } = useParams();
+    //const nconst = "nm1500155";
     const [ personDetails, setPersonDetails ] = useState([]);
 
     useEffect(() => {

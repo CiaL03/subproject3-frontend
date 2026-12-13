@@ -1,5 +1,6 @@
 // Imported from react
 import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Imported components
 import NavBar from './components/NavBar.jsx'
@@ -21,7 +22,13 @@ function App() {
       <h1>Subproject 3: Frontend</h1>
       <Footer/> */}
       {/* <Persons /> */}
-      <PersonOverview/>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Persons/>}/>
+          <Route path="/persons/:nconst" element={<PersonOverview/>}/>
+        </Routes>
+      </BrowserRouter>
+      {/* <PersonOverview/> */}
     </div>
   )
 }
