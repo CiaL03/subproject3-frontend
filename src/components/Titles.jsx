@@ -29,7 +29,6 @@ export function TitleOverview() {
                     return;
                 }
                 const data = await res.json()
-                console.log(data)
                 setTitleDetails(data);
 
             } catch (error) {
@@ -161,8 +160,6 @@ export function EpisodeOverview() {
         load();
     }, [tconst, query]);
 
-    console.log('ALL EPISODES OF ' + query + '\n' + episodes);
-    console.log(episodes);
     return (
         <div>
             {episodes.map((e) => <Episode episode={e}/>)}
@@ -175,7 +172,6 @@ function Season({season}) {
     const query     = urlSplit.pop();
     const tconst    = urlSplit.pop();
 
-    console.log('QUERY ' + query);
 
     return(
         <div>    

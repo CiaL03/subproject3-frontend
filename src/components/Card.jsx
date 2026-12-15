@@ -8,6 +8,10 @@ const placeholder = '/img_not_found.png'
 function Card({img_src, header, extra, footnote}) {
     const [src, setSrc] = useState(img_src || placeholder);
 
+    function handleError() {
+        console.log('no pic found')
+    }
+
     return(
         <div className="card">
             {img_src ? <div className='card-top'>
@@ -16,7 +20,7 @@ function Card({img_src, header, extra, footnote}) {
                     src={src}
                     alt={header}
 
-                    onError={() => setSrc(placeholder)}
+                    onError={handleError}
                 />
 
             </div> : null}
