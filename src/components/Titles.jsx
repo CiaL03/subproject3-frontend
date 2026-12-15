@@ -218,7 +218,7 @@ function Titles() {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL}/api/titles?limit=20&offset=${counter * 20}`);
+                const res = await fetch(`${URL}/api/titles?limit=20&offset=${counter * 20}&excludeType=tvEpisode`);
                 if (!res.ok){
                     return;
                 }
