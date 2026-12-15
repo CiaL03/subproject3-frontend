@@ -55,9 +55,10 @@ function Images({nconst, API_KEY}) {
     );
 }
 
-function Profession({person}) {
-    <span><em>{person.professions}</em>, </span>
-}
+// function Profession({person}) {
+//     <span><em>{person.professions}</em>, </span>
+// }
+
 export function PersonOverview() {
     // Name (birth_year - death_year)
     // Rating
@@ -100,7 +101,7 @@ export function PersonOverview() {
         <div>
             {/* <p>Hello</p> */}
             <p>{personDetails.url}</p>
-            <p>{personDetails.primaryName}</p>
+            <h2>{personDetails.primaryName}</h2>
             <p>Rating: {personDetails.avgNameRating}</p>
 
             {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
@@ -115,6 +116,14 @@ export function PersonOverview() {
             <p>Professions: {personDetails.professions}</p>
             
             <PersonWords person={nconst}/>
+
+            {/* <p>Known For: {personDetails.knownFor.primaryTitle}</p> */}
+            <br/>
+            <KnownFor person={nconst}/>
+            <h3>Credits</h3>
+            <Credits person={nconst}/>
+            <h3>Co Players</h3>
+            <CoPlayers person={nconst}/>
         </div>
     );   
 }
@@ -159,31 +168,121 @@ function PersonWords({person}) {
     );
 }
 
+function KnownForTitle({title}) {
+    return(
+        <span><em>{title.primaryTitle}</em>, </span>
+    );
+}
+
 // Person known for titles ...
 function KnownFor({person}) {
-    
-    return (
+    const { nconst } = useParams();
+    const [ knownFor, setKnownFor ] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${API}/${nconst}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.knownFor);
+
+                setKnownFor(data.knownFor);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    [nconst]);
+
+    return(
         <div>
-            <Card/>
+            {knownFor.length > 0 ?
+                <div>
+                    Known For: {knownFor.map((t) => <KnownForTitle title={t}/>)}
+                </div>
+                : null }
         </div>
+    );
+}
+
+function CreditedTitle({title}) {
+    return (
+        <Card header={title.primaryTitle} extra={title.characters}/>
     );
 }
 
 // All titles related to person
 function Credits({person}) {
+    const { nconst } = useParams();
+    const [ titles, setTitle ] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${API}/${nconst}/titles`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.items);
+
+                setTitle(data.items);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    [nconst]);
     
     return (
         <div>
-            <Card/>
+            {titles.length > 0 ?
+                <div>
+                    {titles.map((t) => <CreditedTitle title={t}/>)}
+                </div>
+                : null }
         </div>
     );
 }
 
+function CoPlayer({coPlayer}) {
+    return (
+        <Card header={coPlayer.primaryName}/>
+    );
+}
+
 function CoPlayers({person}) {
-    
+    const { nconst } = useParams();
+    const [ coPlayers, setCoPlayer ] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${API}/${nconst}/co-players`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.items);
+
+                setCoPlayer(data.items);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    [nconst]);
+
     return (
         <div>
-            <Card/>
+            {coPlayers.length > 0 ?
+                <div>
+                    {coPlayers.map((c) => <CoPlayer coPlayer={c}/>)}
+                </div>
+                : null }
         </div>
     );
 }
