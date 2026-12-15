@@ -6,7 +6,7 @@ import Card from './Card.jsx';
 
 const API = `http://localhost:3000/api/persons`;
 
-function Images({nconst, API_KEY}) {
+function Images({nconst}) {
     // TODO: Fetch pictures of persons from TMDB
     const KEY = "42c98bd3b759fa572c9711cf149cc55a";
     const [ id, setId ] = useState([]);
@@ -60,13 +60,12 @@ function Images({nconst, API_KEY}) {
 // }
 
 export function PersonOverview() {
-    // Name (birth_year - death_year)
-    // Rating
-    // Professions
-
     const { nconst } = useParams();
     //const nconst = "nm1500155";
+    const KEY = "42c98bd3b759fa572c9711cf149cc55a";
     const [ personDetails, setPersonDetails ] = useState([]);
+    const [ id, setId ] = useState([]);
+    const [ images, setImage ] = useState([]);
 
     useEffect(() => {
         async function load() {
@@ -83,24 +82,84 @@ export function PersonOverview() {
             }
         }
         load();
-    },
-    [nconst]);
 
-    //const url = `person.url`
-    {/* <img></img>
-            <p>
-                Name
-                Rating
-                Professions
-            </p>
-            <PersonWords/>
-            <KnownFor/>
-            <Credits/>
-            <CoPlayers/> */}
+        async function getTmdbId() {
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/find/${nconst}?external_source=imdb_id&api_key=${KEY}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.person_results.id);
+
+                setId(data.person_results.id);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        getTmdbId();
+
+        async function loadImages() {
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/person/${id}/images?api_key=${KEY}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.profiles);
+
+                setImage(data.profiles);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        loadImages();
+    },
+    [nconst, id, KEY]);
+
+    // useEffect(() => {
+    //     async function getTmdbId() {
+    //         try {
+    //             const res = await fetch(`https://api.themoviedb.org/3/find/${nconst}?external_source=imdb_id&api_key=${KEY}`);
+    //             if (!res.ok) throw new Error("status = " + res.status);
+
+    //             const data = await res.json();
+    //             console.log(data.person_results.id);
+
+    //             setId(data.person_results.id);
+    //         } catch (err) {
+    //             console.log("Error: " + err.message);
+    //         }
+    //     }
+    //     getTmdbId();
+    // },
+    // [nconst]);
+
+    // useEffect(() => {
+    //     async function loadImages() {
+    //         try {
+    //             const res = await fetch(`https://api.themoviedb.org/3/person/${id}/images?api_key=${KEY}`);
+    //             if (!res.ok) throw new Error("status = " + res.status);
+
+    //             const data = await res.json();
+    //             console.log(data.results);
+
+    //             setImage(data.results);
+    //         } catch (err) {
+    //             console.log("Error: " + err.message);
+    //         }
+    //     }
+    //     loadImages();
+    // },
+    // [id]);
+
     return (
         <div>
             {/* <p>Hello</p> */}
             <p>{personDetails.url}</p>
+            <div>
+                {images.file_path && (
+                    <img src={`https://image.tmdb.org/t/p/w185${images.file_path}`}></img>
+                )}
+            </div>
             <h2>{personDetails.primaryName}</h2>
             <p>Rating: {personDetails.avgNameRating}</p>
 
@@ -116,14 +175,19 @@ export function PersonOverview() {
             <p>Professions: {personDetails.professions}</p>
             
             <PersonWords person={nconst}/>
-
-            {/* <p>Known For: {personDetails.knownFor.primaryTitle}</p> */}
             <br/>
             <KnownFor person={nconst}/>
+            {/* <Images nconst={nconst}/> */}
             <h3>Credits</h3>
             <Credits person={nconst}/>
             <h3>Co Players</h3>
             <CoPlayers person={nconst}/>
+            <div>
+                <h2>Image Gallery:</h2>
+                {images.map((i) => (
+                    <img src={`https://image.tmdb.org/t/p/w185${i.file_path}`}></img>
+                ))}
+            </div>
         </div>
     );   
 }
@@ -292,8 +356,6 @@ function CoPlayers({person}) {
 
 // Specific person
 function Person({person}) {
-    // Name (birth_year - death_year)
-    // Known_for
     // const personUrlSplit = person.url.split('/');
     let years = `(${person.birthYear}-)`;
 
@@ -328,15 +390,6 @@ function PersonsList({persons}) {
     );
 }
 
-// function A({b}) {
-//     return (
-//         <div>
-//             <p>Hello {b.length}</p>
-//             {b.map((p) => <p>{p.url}</p>)}
-//         </div>
-//     );
-// }
-
 // TODO: Add pagination for list of persons
 export function Persons() {
     const [ persons, setPersons ] = useState([]);
@@ -362,7 +415,6 @@ export function Persons() {
         <div>
             <p>There are {persons.length} persons.</p>
             <PersonsList persons={persons} />
-            {/* <A b={persons}/> */}
         </div>
     );
 }
