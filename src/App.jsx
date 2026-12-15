@@ -8,7 +8,7 @@ import Footer from './components/Footer.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
 import { EditUser } from './components/User.jsx'
-import Titles, {TitleOverview} from './components/Titles.jsx'
+import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 // Imported CSS style sheets
 import './css/App.css'
@@ -59,7 +59,7 @@ function App() {
       <Routes>
         <Route path='/' element={<Titles/>}/>
         <Route path='/titles/:tconst' element={<TitleOverview/>}/>
-        <Route path='/titles/:tconst/:seriesFilter' element={<Titles />}/>
+        <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
       </Routes>
       <Footer/>
     </div>
