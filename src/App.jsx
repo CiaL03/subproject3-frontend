@@ -59,6 +59,7 @@ function App() {
       <Routes>
         <Route path='/' element={<Titles/>}/>
         <Route path='/titles/:tconst' element={<TitleOverview/>}/>
+        <Route path='/titles/:tconst/:seriesFilter' element={<Titles />}/>
       </Routes>
       <Footer/>
     </div>
