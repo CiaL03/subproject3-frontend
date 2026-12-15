@@ -10,7 +10,7 @@ function Card({img_src, header, extra, footnote}) {
 
     return(
         <div className="card">
-            <div className='card-top'>
+            {img_src ? <div className='card-top'>
                 <img
                     className="card-img"
                     src={src}
@@ -19,7 +19,7 @@ function Card({img_src, header, extra, footnote}) {
                     onError={() => setSrc(placeholder)}
                 />
 
-            </div>
+            </div> : null}
 
             <div className='card-bottom'>
                 <h3>{header}</h3>
