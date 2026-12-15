@@ -1,12 +1,12 @@
 // Imported from react
-import { useState, useEffect, useReducer } from 'react'
+import { useState, useEffect } from 'react'
 import CircularProgress from '@mui/joy/CircularProgress';
 import Tooltip from '@mui/joy/Tooltip';
 import { Rating, IconButton } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
-import { Link, useParams} from 'react-router-dom'
+import { Link, useParams, useSearchParams} from 'react-router-dom'
 import '../css/Titles.css'
 
 
@@ -123,24 +123,63 @@ function Cast({credit}) {
 
 }
 
-function SeriesSeasons({title}) {
+function Episode({episode}) {
+    const urlSplit = episode.url.split('/');
+    const tconst = urlSplit.pop();
+    return (
+        <Link to={`/titles/${tconst}`}>
+            <div className='cast'>
+                {episode.posterUrl !== null ? <img src={episode.posterUrl} onError={(e) => {e.target.src = '/img_not_found.png'}}/> : <p>NO POSTER</p>}
+                <div>
+                    <h2>{episode.primaryTitle} ({episode.startYear})</h2>
+                    <h3>Air time: {episode.runtimeMinutes} mins </h3>
+                    <p>{episode.plot}</p>
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+export function EpisodeOverview() {
+    const [episodes,    setEpisodes]    = useState([]);
+    const {tconst}                      = useParams();
+    const [searchParams]                = useSearchParams();
+    const query                         = searchParams.toString();
+
+
+    useEffect(() => {
+        async function load() {
+            const res = await fetch(`${URL}/api/titles/${tconst}/episodes?${query}`);
+
+            if(!res.ok) {
+                return;
+            }
+
+            const data = await res.json()
+            setEpisodes(data.items);
+        }
+        load();
+    }, [tconst, query]);
+
+    console.log('ALL EPISODES OF ' + query + '\n' + episodes);
+    console.log(episodes);
     return (
         <div>
-
+            {episodes.map((e) => <Episode episode={e}/>)}
         </div>
     )
 }
 
 function Season({season}) {
-    const urlSplit = season.url.split('/');
-    console.log("TITLE URL SPLIT " + urlSplit);
-    const seasonFilter = urlSplit.pop();
-    const tconst = urlSplit.pop();
-    console.log("season Filter " + seasonFilter )
-    console.log("tconst " + tconst);
+    const urlSplit  = season.url.split('/');
+    const query     = urlSplit.pop();
+    const tconst    = urlSplit.pop();
+
+    console.log('QUERY ' + query);
+
     return(
         <div>    
-            <Link to={`/titles/${tconst}/${seasonFilter}`}>
+            <Link to={`/titles/${tconst}/${query}`}>
                 <Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`}/>
             </Link>
         </div>
@@ -164,7 +203,6 @@ function Seasons({title}) {
                 
                 const data = await res.json();
                 setTitleSeasons(data.items);
-                console.log(data.items)
             } catch (error) {
                 console.error(error);
                 alert('Cannot reach server');
