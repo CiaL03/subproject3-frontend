@@ -4,25 +4,28 @@
 | Route | React component | What it is |
 |---|---|---|
 | `/` | App | Homepage |
-| `/browse` | . | Browse titles and persons |
-| `/search` | Search |  |
-| `/login` | Authenticator | Login |
+| `/about` | About | About page with info about the website |
+<!-- | `/search` | Search |  | -->
+<!-- | `/login` | Authenticator | Login | -->
 
 ## Login routes
 | Route | React component | What it is |
 |---|---|---|
-| `/login` |  |  |
-| `/login/create-user` |  |  |
-|  |  |  |
+| `/login` | LogIn |  |
+| `/login/register` | Register |  |
+| `/login/logout` | LogOut |  |
 |  |  |  |
 
 ## User routes
 | Route | React component | What it is |
 |---|---|---|
 | `/users/:uconst` | UserOverview | The logged in user |
-| `/users/:uconst/bookmarks` | Bookmarks | A list of the user's bookmarked titles and persons |
-| `/users/:uconst/ratings` | Ratings | A list of the user's rated titles |
-| `/users/:uconst/edit-user` |  |  |
+| `/users/:uconst/edit-user` | EditUser | Where user can change their first- and lastname along with their email |
+| `/users/:uconst/change-password` | ChangePassword | Where user can change their password |
+| `/users/:uconst/bookmarks/titles` | BookmarkedTitles | A list of the user's bookmarked titles |
+| `/users/:uconst/bookmarks/persons` | BookmarkedPersons | A list of the user's bookmarked persons |
+| `/users/:uconst/ratings` | RatingsPage | A list of the user's rated titles |
+| `/users/:uconst/search-history` |  |  |
 
 ## Titles routes
 | Route | React component | What it is |
@@ -31,7 +34,7 @@
 | `/titles/:tconst` | TitleOverview | A specific title and its information |
 | `/titles/:tconst/actors` | Cast | A full cast list for a specific title |
 | `/titles/:tconst/similar` | Similar | A list of titles similar to the specific title |
-| `/titles/:tconst/seasons` |  | A list of seasons for a specific title |
+| `/titles/:tconst/seasons` | SeasonOverview | A list of seasons for a specific title |
 
 ## Persons routes
 | Route | React component | What it is |

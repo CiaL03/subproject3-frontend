@@ -54,7 +54,7 @@ export function Bookmarks({user}) {
 }
 
 // TODO: Add BookmarkedTitle and BookmarkedPerson components to Bookmarks component above
-function BookmarkedTitle({user}) {
+export function BookmarkedTitles({user}) {
     
     return(
         <div>
@@ -63,7 +63,7 @@ function BookmarkedTitle({user}) {
     );
 }
 
-function BookmarkedPerson({user}) {
+export function BookmarkedPersons({user}) {
 
     return(
         <div>
@@ -74,21 +74,25 @@ function BookmarkedPerson({user}) {
 
 /*              Ratings page             */
 
-export function Ratings({user}) {
+export function RatingsPage({user}) {
     // Card with title img, name, user's rating of title
 
     return(
         <div>
-            <p>Hello from User.jsx - Ratings</p>
+            <p>Hello from User.jsx - RatingsPage</p>
         </div>
     );
 }
 
 /*              Edit user page/functionality             */
 
-function EditUser({user}) {
+export function EditUser({user}) {
     // Change: first_name, last_name, email -> update_user function
     // Change: password -> update_user_password function
+}
+
+export function ChangePassword({user}) {
+
 }
 
 export default UserOverview

@@ -11,17 +11,17 @@ import {
 } from "react-bootstrap";
 
 // Imported components
-import { LogIn, Register } from './components/Authenticator.jsx'
-import Browse from './components/Browse.jsx'
+import { LogIn, Register, LogOut } from './components/Authenticator.jsx'
+// import Browse from './components/Browse.jsx'
 import Buttons from './components/Buttons.jsx'
 import Card from './components/Card.jsx'
 // import Footer from './components/Footer.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Pagination from './components/Pagination.jsx'
-import Persons from './components/Persons.jsx'
+import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
 import Search from './components/Search.jsx'
-import Titles from './components/Titles.jsx'
-import { Bookmarks, Ratings, UserOverview } from './components/User.jsx'
+import { Titles, TitleOverview, Cast, SimilarTitles, SeasonOverview } from './components/Titles.jsx'
+import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -32,42 +32,6 @@ function App() {
   // Functions
   
   // What is returned on screen
-  // return (
-  //   <div>
-  //     <NavBar/>
-  //     <h1>Subproject 3: Frontend</h1>
-  //     <Footer/>
-  //   </div>
-  // )
-
-  // return (
-  //   <BrowserRouter>
-
-  //     <Routes>
-  
-  //       <Route      path="/"            element={<Page/>} >
-  
-  //         <Route    index               element={<p>Home</p>/*<App/>*/} />
-  
-  //         <Route    path="browse"       element={<Browse/>} >
-  //           <Route  path="titles"       element={<Titles/>}/>
-  //           <Route  path="persons"      element={<Persons/>}/>
-  //         </Route>
-  
-  //         <Route    path="search"       element={<Search/>} />
-  
-  //         <Route                        element={<Authenticator/>} >
-  //           <Route  path="login"        element={<Login/>}/>
-  //           <Route  path="create-user"  element={<CreateUser/>}/>
-  //         </Route>
-  
-  //       </Route>
-  
-  //     </Routes>
-              
-  //   </BrowserRouter>
-  // );
-
   return (
     <BrowserRouter>
 
@@ -77,20 +41,41 @@ function App() {
 
           <Route index    element={<p>Home</p>} />
 
-          <Route path="browse" element={<Browse />} />
-          <Route path="titles" element={<Titles/>} />
-          <Route path="persons" element={<Persons/>} />
-          <Route path="search" element={<B />} />
+          <Route path="about" element={<A />} />
+          {/* <Route path="browse" element={<Browse />} /> */}
+          {/* <Route path="search" element={<B />} /> */}
 
+          {/* Login routes */}
           <Route path="login" element={<LogIn/>} />
           <Route path="register" element={<Register/>}/>
+          <Route path="logout" element={<LogOut/>}/>
           
-          <Route path="bookmarks" element={<Bookmarks/>} />
-          <Route path="ratings" element={<Ratings/>} />
-          {/* <Route path="users/:uconst" element={<UserOverview/>}>
-            <Route path="bookmarks" element={<Bookmarks/>} />
-            <Route path="ratings" element={<Ratings/>} />
-          </Route> */}
+          {/* User routes */}
+          <Route path="users/:uconst" element={<UserOverview/>}/>
+
+          <Route path="users/:uconst/edit-user" element={<EditUser/>}/>
+          <Route path="users/:uconst/change-password" element={<ChangePassword/>}/>
+
+          {/* <Route path="users/:uconst/bookmarks" element={<Bookmarks/>} /> */}
+          <Route path="users/:uconst/bookmarks/titles" element={<BookmarkedTitles/>} />
+          <Route path="users/:uconst/bookmarks/persons" element={<BookmarkedPersons/>} />
+
+          <Route path="users/:uconst/ratings" element={<RatingsPage/>} />
+
+          <Route path="users/:uconst/search-history" element={<B />} />
+
+          {/* Titles routes */}
+          <Route path="titles" element={<Titles/>} />
+          <Route path="titles/:tconst" element={<TitleOverview/>} />
+          <Route path="titles/:tconst/actors" element={<Cast/>} />
+          <Route path="titles/:tconst/similar" element={<SimilarTitles/>} />
+          <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} />
+
+          {/* Persons routes */}
+          <Route path="persons" element={<Persons/>} />
+          <Route path="persons/:nconst" element={<PersonOverview/>} />
+          <Route path="persons/:nconst/titles" element={<Credits/>} />
+          <Route path="persons/:nconst/co-players" element={<CoPlayers/>} />
 
         </Route>
 
@@ -99,6 +84,8 @@ function App() {
     </BrowserRouter>
   );
 }
+
+// TODO: Implement About page
 
 // What is shown on all pages
 function Page() {
@@ -115,47 +102,33 @@ function Page() {
 
                     <Nav variant="underline" className="me-auto">
 
-                        {/* <Nav.Link as={NavLink} to="/browse">Browse</Nav.Link> */}
+                        <Nav.Link as={NavLink} to="/about">About</Nav.Link>
 
                         <NavDropdown title="Browse" id="basic-nav-dropdown">
 
-                          {/* <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item> */}
+                          <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
 
-                          <NavDropdown title="Titles" as={NavLink} to="/titles" id="basic-nav-dropdown">
+                          {/* <NavDropdown title="Titles" as={NavLink} to="/titles" id="basic-nav-dropdown">
                             <NavDropdown.Item>
                               <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
                               <NavDropdown.Item as={NavLink} to="/ratings">Ratings</NavDropdown.Item>
                             </NavDropdown.Item>
-                          </NavDropdown>
+                          </NavDropdown> */}
 
                           <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
 
                         </NavDropdown>
 
-                        {/* <Nav.Link as={NavLink} to="/search">Search</Nav.Link> */}
-
-                        {/* <Nav.Link as={NavLink} to="/login">Login</Nav.Link> */}
-
                     </Nav>
 
                     <Form inline>
                       <Form.Control
-                            type="text"
-                            placeholder="Search"
-                          />
-                      {/* <Row>
-                        <Col>
-                          <Form.Control
-                            type="text"
-                            placeholder="Search"
-                          />
-                        </Col>
-                        <Col>
-                          <Button type="submit">Q</Button>
-                        </Col>
-                      </Row> */}
+                        type="text"
+                        placeholder="Search"
+                      />
                     </Form>
 
+                    {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
                     <Nav>
                       <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
                     </Nav>

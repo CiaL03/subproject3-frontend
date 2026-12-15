@@ -21,4 +21,13 @@ export function Register() {
     );
 }
 
+export function LogOut() {
+
+    return(
+        <div>
+            <p>Hello from Authenticator.jsx - LogOut</p>
+        </div>
+    );
+}
+
 // export default Authenticator

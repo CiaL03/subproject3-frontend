@@ -7,7 +7,7 @@ function Images() {
     // TODO: Fetch pictures of persons from TMDB
 }
 
-function PersonOverview({person}) {
+export function PersonOverview({person}) {
     // Name (birth_year - death_year)
     // Rating
     // Professions
@@ -44,7 +44,7 @@ function KnownFor({person}) {
 }
 
 // All titles related to person
-function Credits({person}) {
+export function Credits({person}) {
     
     return (
         <div>
@@ -53,7 +53,7 @@ function Credits({person}) {
     );
 }
 
-function CoPlayers({person}) {
+export function CoPlayers({person}) {
     
     return (
         <div>
@@ -78,7 +78,7 @@ function Person({person}) {
 }
 
 // List of persons
-function Persons() {
+export function Persons() {
 
     return(
         <div>
@@ -88,4 +88,4 @@ function Persons() {
     );
 }
 
-export default Persons
+// export default Persons
