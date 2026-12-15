@@ -1,6 +1,6 @@
 // Imported from react
 import { useState, useEffect, createContext } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import Card from './Card.jsx';
 
@@ -55,33 +55,14 @@ function Images({nconst, API_KEY}) {
     );
 }
 
+function Profession({person}) {
+    <span><em>{person.professions}</em>, </span>
+}
 export function PersonOverview() {
     // Name (birth_year - death_year)
     // Rating
     // Professions
 
-    // const API = `http://localhost:3000/api/persons`;
-
-    // // const setNconst = useState([]);
-    // //const nconst = "nm1500155";
-    // const [ nconst, setNconst ] = useState([]);
-
-    // useEffect(() => {
-    //     async function load() {
-    //         try {
-    //             const res = await fetch(`${API}/${nconst}`);
-    //             if (!res.ok) throw new Error("status = " + res.status);
-
-    //             const data = await res.json();
-
-    //             setNconst(data);
-    //         } catch (err) {
-    //             console.log("Error: " + err.message);
-    //         }
-    //     }
-    //     load();
-    // },
-    // [nconst]);
     const { nconst } = useParams();
     //const nconst = "nm1500155";
     const [ personDetails, setPersonDetails ] = useState([]);
@@ -121,14 +102,61 @@ export function PersonOverview() {
             <p>{personDetails.url}</p>
             <p>{personDetails.primaryName}</p>
             <p>Rating: {personDetails.avgNameRating}</p>
-            <p>Professions: {personDetails.professions}</p> {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
+
+            {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
+            {/* <div>
+                {personDetails.professions.length > 0 ?
+                    <div>
+                        Professions: {personDetails.professions.map((p) => <Profession person={p}/>)}
+                    </div>
+                    : null }
+            </div> */}
+            {/* <p>Professions: {personDetails.professions.map((p) => <Profession person={p}/>)}</p> */}
+            <p>Professions: {personDetails.professions}</p>
+            
+            <PersonWords person={nconst}/>
         </div>
     );   
 }
 
 // Person keywords
-function PersonWords({person}) {
+function PersonWord({person}) {
+    return(
+        <span><em>{person.word}</em>, </span>
+    );
+}
 
+function PersonWords({person}) {
+    const { nconst } = useParams();
+    const [ personWords, setPersonWords ] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${API}/${nconst}/words`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+                console.log(data.items);
+
+                setPersonWords(data.items);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    [nconst]);
+
+    return(
+        <div>
+            {personWords.length > 0 ?
+                <div>
+                    Person words: {personWords.map((p) => <PersonWord person={p}/>)}
+                </div>
+                : null }
+        </div>
+    );
 }
 
 // Person known for titles ...
@@ -167,33 +195,25 @@ function CoPlayers({person}) {
 function Person({person}) {
     // Name (birth_year - death_year)
     // Known_for
+    // const personUrlSplit = person.url.split('/');
+    let years = `(${person.birthYear}-)`;
 
-    // function years(){
-    //     const years = "";
-    //     if (`${person.birthYear}` !== null && `${person.deathYear}` !== null) {
-    //         years = `${person.birthYear}-${person.deathYear}`
-    //     } else if (`${person.deathYear}` === null) {
-    //         years = `${person.birthYear}-`
-    //     }
-    // }
-    // const years = {}
-    // const bYear = "";
-    // const header = `${person.primaryName} (${years})`
-    // if (`${person.birthYear}` !== null && `${person.deathYear}` !== null) {
-    //     header = `${person.primaryName} (${person.birthYear}-${person.deathYear})`
-    // } else if (`${person.deathYear}` === null) {
-    //     header = `${person.primaryName} (${person.birthYear}-)`
-    // } else {
-    //     header = `${person.primaryName}`
-    // }
-    const header = `${person.primaryName} (${person.birthYear}-${person.deathYear})`;
+    if (person.deathYear !== null) {
+        years = `(${person.birthYear} - ${person.deathYear})`;
+    } else if (person.birthYear === null && person.deathYear === null) {
+        years = ``;
+    }
+
+    const header = `${person.primaryName} ${years}`;
     const extra = "";
 
-    // TODO: Fix (birthYear-deathYear) to show nothing if null
     // TODO: Add knownFor in extra
+    // TODO: Add link to card that redirects to page for clicked person
     return (
         <div>
-            <Card header={header} /*extra={knownFor}*//>
+            {/* <Link to={`/persons/${personUrlSplit.pop}`}> */}
+                <Card header={header} /*extra={knownFor}*//>
+            {/* </Link> */}
             <p>{person.url}</p>
         </div>
     );
@@ -218,25 +238,17 @@ function PersonsList({persons}) {
 //     );
 // }
 
+// TODO: Add pagination for list of persons
 export function Persons() {
-    //const API_KEY = "";
-    //const nconst = "nm2618862";
-
     const [ persons, setPersons ] = useState([]);
 
     useEffect(() => {
         async function load() {
             try {
-                // const res = await fetch(`${API}/persons`, {
-                //     method: 'GET',
-                //     headers: {'Content-Type': 'application/json'},
-                //     body: JSON.stringify(persons)
-                // });
                 const res = await fetch(`${API}`);
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                //if (data === null) throw new Error("unexpected data");
 
                 setPersons(data.items);
             } catch (err) {
