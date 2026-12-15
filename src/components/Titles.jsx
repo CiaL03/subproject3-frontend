@@ -83,10 +83,10 @@ export function TitleOverview() {
 
             <p>CAST</p>
             <Cast credit={titleDetails.credits}/>
-            {/* 
+            
             <p>SEASON OVERVIEW</p>
-            <SeasonOverview/>
-            */}
+            <Seasons title={titleDetails}/>
+           
             
             <SimilarTitles title={titleDetails}/> 
         </div>
@@ -123,27 +123,59 @@ function Cast({credit}) {
 
 }
 
+function SeriesSeasons({title}) {
+    return (
+        <div>
+
+        </div>
+    )
+}
+
+function Season({season}) {
+    return(<Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`}></Card>)
+
+}
 
 // For TV-series (Overview)
-function SeasonOverview({title}) {
+function Seasons({title}) {
     // Episode img (if no img, use title img)
-
-    return (
-        <div>
-            <Card/>
-        </div>
-    );
-}
-
-// List of episodes in season
-function SeasonEpisodes({title}) {
+    const [titleSeasons, setTitleSeasons] = useState([]);
     
+    useEffect(() => {
+        async function load () {
+            try {
+                const res = await fetch(`${URL}${title.url}/seasons`);
+
+                if (!res.ok) {
+                    return;
+                }
+                
+                const data = await res.json();
+                setTitleSeasons(data.items);
+                console.log(data.items)
+            } catch (error) {
+                console.error(error);
+                alert('Cannot reach server');
+            }
+
+        }
+        load()
+
+    }, [title.url]);
+
     return (
         <div>
-            <Card/>
+            {title.titleType === 'tvSeries' ?
+                <div>
+                    <div>SEASONS</div>
+                    <div className='cast'>{titleSeasons.map((t) => <Season season={t}/>)}</div>
+                </div> : null}
         </div>
     );
 }
+
+
+
 
 function SimilarTitle({title}) {
     return(
