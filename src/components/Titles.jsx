@@ -132,7 +132,19 @@ function SeriesSeasons({title}) {
 }
 
 function Season({season}) {
-    return(<Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`}></Card>)
+    const urlSplit = season.url.split('/');
+    console.log("TITLE URL SPLIT " + urlSplit);
+    const seasonFilter = urlSplit.pop();
+    const tconst = urlSplit.pop();
+    console.log("season Filter " + seasonFilter )
+    console.log("tconst " + tconst);
+    return(
+        <div>    
+            <Link to={`/titles/${tconst}/${seasonFilter}`}>
+                <Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`}/>
+            </Link>
+        </div>
+    );
 
 }
 
@@ -227,6 +239,7 @@ function SimilarTitles({title}) {
 // Specific title card
 function Title({title}) {
     const titleUrlSplit = title.url.split('/');
+    const tconst = titleUrlSplit.pop();
     let years = `${title.startYear}`;
 
     if (title.endYear !== null) {
@@ -234,7 +247,7 @@ function Title({title}) {
     }
     return (
         <div>
-            <Link to={`/titles/${titleUrlSplit.pop()}`}>
+            <Link to={`/titles/${tconst}`}>
                 <Card img_src={title.posterUrl} header={title.primaryTitle} extra={years} footnote={title.titleType}/>
             </Link>
         </div>
