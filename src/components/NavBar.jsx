@@ -1,18 +1,12 @@
 // Imported libraries
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router";
-import { useNavigate } from 'react-router-dom'
 
 import "bootstrap/dist/css/bootstrap.min.css";
 
-import {
-    BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation
-} from "react-router";
+import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation} from "react-router";
 
-import {
-    Button, ButtonGroup, Nav, Navbar, Container, Row, Col
-} from "react-bootstrap";
+import { Button, ButtonGroup, Nav, Navbar, Container, Row, Col } from "react-bootstrap";
 
 
 import Browse from './Browse'
