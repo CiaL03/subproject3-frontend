@@ -1,25 +1,21 @@
 // Imported from react
 import { useState, useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
 import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
 
 // Imported components
-import { LogIn, Register, LogOut } from './components/Authenticator.jsx'
 import Buttons from './components/Buttons.jsx'
 import Card from './components/Card.jsx'
 import Pagination from './components/Pagination.jsx'
 import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
 import Search from './components/Search.jsx'
-import { Titles, TitleOverview, Cast, SimilarTitles, SeasonOverview } from './components/Titles.jsx'
 import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
-import { EditUser } from './components/User.jsx'
 import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 // Imported CSS style sheets
@@ -97,9 +93,9 @@ function App() {
           <Route path="titles" element={<Titles/>} />
           <Route path="titles/:tconst" element={<TitleOverview/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
-          <Route path="titles/:tconst/actors" element={<Cast/>} />
+          {/* <Route path="titles/:tconst/actors" element={<Cast/>} />
           <Route path="titles/:tconst/similar" element={<SimilarTitles/>} />
-          <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} />
+          <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} /> */}
 
           {/* Persons routes */}
           <Route path="persons" element={<Persons/>} />
