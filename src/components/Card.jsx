@@ -1,28 +1,34 @@
 // Imports
+import { getImg } from '../api/tmdb';
 import '../css/Card.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const placeholder = '/img_not_found.png'
 
 
-function Card({img_src, header, extra, footnote}) {
-    const [src, setSrc] = useState(img_src || placeholder);
+function Card({img_src, header, extra, footnote, id}) {
+    const [src, setSrc] = useState(img_src);
 
-    function handleError() {
-        console.log('no pic found')
+    async function handleError() {
+        const img_url = await getImg(id);
+        setSrc(img_url || placeholder);
     }
+
+    useEffect(() => {
+        if(!img_src){
+            getImg(id).then(img_url => setSrc(img_url || placeholder));
+        }
+    }, [img_src, id]);
 
     return(
         <div className="card">
-            {img_src ? <div className='card-top'>
+            {src ? <div className='card-top'>
                 <img
                     className="card-img"
                     src={src}
                     alt={header}
-
                     onError={handleError}
                 />
-
             </div> : null}
 
             <div className='card-bottom'>
