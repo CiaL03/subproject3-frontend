@@ -2,9 +2,8 @@
 import { useState, useEffect } from 'react'
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
+import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
 import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Imported components
 import { LogIn, Register, LogOut } from './components/Authenticator.jsx'

@@ -12,6 +12,14 @@ import {
     Button, ButtonGroup, Nav, Navbar, Container, Row, Col
 } from "react-bootstrap";
 
+
+import Browse from './Browse'
+import Titles from './Titles'
+import Persons from './Persons'
+import Authenticator from './Authenticator'
+import Search from './Search'
+import {Login} from './Authenticator'
+// import {CreateUser} from './Persons'
 // What is shown on all pages
 function Page() {
     return <>
@@ -68,7 +76,7 @@ function NavBar() {
 
                     <Route                          element={<Authenticator/>} >
                         <Route  path="login"        element={<Login/>}/>
-                        <Route  path="create-user"  element={<CreateUser/>}/>
+                        {/* <Route  path="create-user"  element={<CreateUser/>}/> */}
                     </Route>
 
                 </Route>
