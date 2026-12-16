@@ -59,7 +59,6 @@ export function PersonOverview() {
         return <p>LOADING...</p>
     }
 
-    //console.log(personDetails)
 
     return (
         <div>
@@ -77,7 +76,8 @@ export function PersonOverview() {
             <div>
                 {personDetails.professions.length > 0 ?
                     <div>
-                        Professions: {personDetails.professions.join(', ')}
+                        <h4>PROFESSIONS</h4>
+                        {personDetails.professions.join(', ')}
                     </div>
                     : null }
             </div>
@@ -89,9 +89,12 @@ export function PersonOverview() {
                 <KnownFor person={nconst} img_source={imgSource}/>
                 : null
             }
+
             <Images nconst={nconst}/>
-            {/* <h3>Credits</h3>
+            
+            
             <Credits person={nconst}/>
+            {/* 
             <h3>Co Players</h3>
             <CoPlayers person={nconst}/> */}
             {/* add image gallery */}
@@ -121,8 +124,11 @@ function Images({nconst}) {
 
 
     return (
-        <div className='cast'>
-            {images.map((i) => <Image key={i.file_path} url={`https://image.tmdb.org/t/p/w185${i.file_path}`} />)}
+        <div>
+            <h4>IMAGES</h4>
+            <div className='cast'>
+                {images.map((i) => <Image key={i.file_path} url={`https://image.tmdb.org/t/p/w185${i.file_path}`} />)}
+            </div>
         </div>
     );
 
@@ -147,7 +153,6 @@ function PersonWords({nconst}) {
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                // //console.log(data.items);
                 setPersonWords(data.items);
             } catch (err) {
                 console.error("Error: " + err.message);
@@ -160,7 +165,8 @@ function PersonWords({nconst}) {
         <div>
             {personWords.length > 0 ?
                 <div>
-                    Person words: {personWords.map((p) => <PersonWord freqWord={p}/>)}
+                    <h4>PERSON WORDS</h4>
+                    {personWords.map((p) => <PersonWord freqWord={p}/>)}
                 </div>
                 : null }
         </div>
@@ -177,7 +183,6 @@ function KnownForTitle({title}) {
 export function KnownFor({person}) {
     const { nconst } = useParams();
     const [ knownFor, setKnownFor ] = useState([]);
-    //console.log(person)
 
     useEffect(() => {
         async function load() {
@@ -208,8 +213,12 @@ export function KnownFor({person}) {
 }
 
 function CreditedTitle({title}) {
+    const urlSplit = title.url.split('/');
+    const tconst = urlSplit.pop();
     return (
-        <Card header={title.primaryTitle} extra={title.characters}/>
+        <Link to={`/titles/${tconst}`}>
+            <Card header={title.primaryTitle} extra={title.characters} id={tconst}/>
+        </Link>
     );
 }
 
@@ -239,7 +248,10 @@ export function Credits({person}) {
         <div>
             {titles.length > 0 ?
                 <div>
-                    {titles.map((t) => <CreditedTitle title={t}/>)}
+                    <h4>CREDITS</h4>
+                    <div className='cast'>
+                        {titles.map((t) => <CreditedTitle title={t}/>)}
+                    </div>
                 </div>
                 : null }
         </div>
