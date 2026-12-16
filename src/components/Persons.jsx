@@ -115,42 +115,6 @@ export function PersonOverview() {
     },
     [nconst, id, KEY]);
 
-    // useEffect(() => {
-    //     async function getTmdbId() {
-    //         try {
-    //             const res = await fetch(`https://api.themoviedb.org/3/find/${nconst}?external_source=imdb_id&api_key=${KEY}`);
-    //             if (!res.ok) throw new Error("status = " + res.status);
-
-    //             const data = await res.json();
-    //             console.log(data.person_results.id);
-
-    //             setId(data.person_results.id);
-    //         } catch (err) {
-    //             console.log("Error: " + err.message);
-    //         }
-    //     }
-    //     getTmdbId();
-    // },
-    // [nconst]);
-
-    // useEffect(() => {
-    //     async function loadImages() {
-    //         try {
-    //             const res = await fetch(`https://api.themoviedb.org/3/person/${id}/images?api_key=${KEY}`);
-    //             if (!res.ok) throw new Error("status = " + res.status);
-
-    //             const data = await res.json();
-    //             console.log(data.results);
-
-    //             setImage(data.results);
-    //         } catch (err) {
-    //             console.log("Error: " + err.message);
-    //         }
-    //     }
-    //     loadImages();
-    // },
-    // [id]);
-
     return (
         <div>
             {/* <p>Hello</p> */}
@@ -239,7 +203,7 @@ function KnownForTitle({title}) {
 }
 
 // Person known for titles ...
-function KnownFor({person}) {
+export function KnownFor({person}) {
     const { nconst } = useParams();
     const [ knownFor, setKnownFor ] = useState([]);
 
@@ -279,7 +243,7 @@ function CreditedTitle({title}) {
 }
 
 // All titles related to person
-function Credits({person}) {
+export function Credits({person}) {
     const { nconst } = useParams();
     const [ titles, setTitle ] = useState([]);
 
@@ -382,12 +346,40 @@ export function Person({person}) {
 }
 
 // List of persons
-export function Persons() {
+function PersonsList({persons}) {
 
     return(
         <div>
-            
-            <p>Hello from Persons.jsx</p>
+            { persons.map((p) => <p><Person person={p}/></p>)}
+        </div>
+    );
+}
+
+// TODO: Add pagination for list of persons
+export function Persons() {
+    const [ persons, setPersons ] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${API}`);
+                if (!res.ok) throw new Error("status = " + res.status);
+
+                const data = await res.json();
+
+                setPersons(data.items);
+            } catch (err) {
+                console.log("Error: " + err.message);
+            }
+        }
+        load();
+    },
+    []);
+    
+    return(
+        <div>
+            <p>There are {persons.length} persons.</p>
+            <PersonsList persons={persons} />
         </div>
     );
 }

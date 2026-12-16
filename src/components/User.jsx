@@ -36,7 +36,7 @@ export function UserOverview({user}) {
 /*              User page components             */
 
 // Overview of recent bookmarks
-function BookmarkOverview({user}) {
+export function BookmarkOverview({user}) {
     const [bookmarkTitles, setBookmarkTitles]   = useState([]);
     const [bookmarkPersons, setBookmarkPersons] = useState([]);
     
@@ -90,7 +90,7 @@ function BookmarkOverview({user}) {
 }
 
 // Overview of recent ratings
-function RatingsOverview({user}) {
+export function RatingsOverview({user}) {
     const [ratings, setRatings]   = useState([]);
 
     useEffect (() => {
@@ -136,7 +136,7 @@ function BookmarkedTitle({ bookmark }) {
 }
 
 // TODO: Add BookmarkedTitle and BookmarkedPerson components to Bookmarks component above
-function BookmarkedTitles({ bookmarks }) {
+export function BookmarkedTitles({ bookmarks }) {
     
     return(
         <div>
@@ -145,7 +145,7 @@ function BookmarkedTitles({ bookmarks }) {
     );
 }
 
-function BookmarkedPersons({ bookmarks }) {
+export function BookmarkedPersons({ bookmarks }) {
     return(
         <div>
             {bookmarks.map((b) => <BookmarkedPerson key={b.url} bookmark={b} />)}
@@ -452,4 +452,4 @@ export function ChangePassword({user}) {
     );
 }
 
-export default UserOverview
+// export default UserOverview
