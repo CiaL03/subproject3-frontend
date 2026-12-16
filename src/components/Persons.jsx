@@ -1,7 +1,9 @@
 // Imported from react
 import { useState, useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 import { getImg } from '../api/tmdb.js';
+import CircularProgress from '@mui/joy/CircularProgress';
+import Tooltip from '@mui/joy/Tooltip';
 
 import Card from './Card.jsx';
 import '../css/Persons.css'
@@ -15,7 +17,7 @@ const placeholder = '/user_icon.png'
 
 export function PersonOverview() {
     const { nconst } = useParams();
-    const [ personDetails, setPersonDetails ] = useState([]);
+    const [ personDetails, setPersonDetails ] = useState(null);
     const [ imgSource, setImgSource ] = useState(null);
 
     useEffect(() => {
@@ -27,7 +29,7 @@ export function PersonOverview() {
                 const data = await res.json();
                 setPersonDetails(data);
             } catch (err) {
-                console.log("Error: " + err.message);
+                console.error("Error: " + err.message);
             }
         }
         load();
@@ -43,7 +45,7 @@ export function PersonOverview() {
                 setImgSource(url);
                 return;
             } catch (error) {
-                console.log(error);
+                console.error(error);
                 return;
             }  
         
@@ -60,26 +62,31 @@ export function PersonOverview() {
     return (
         <div>
             <img src={imgSource}/>
-            {/* <p>Hello</p> */}
-            {/* <p>{personDetails.url}</p>
+            <h2>{personDetails.primaryName}</h2>
+            <h4>{"("+ personDetails.birthYear}{personDetails.deathYear !== null ? ' - ' + personDetails.deathYear + ')' : ')'} </h4>
+
+            {personDetails.avgNameRating !== null ? 
+                <CircularProgress size='lg' determinate value={personDetails.avgNameRating * 10}>
+                        {personDetails.avgNameRating * 10}%
+                </CircularProgress>
+                : <p>NO RATING</p>
+            }
+            {/* 
             <div>
               
             </div>
-            <h2>{personDetails.primaryName}</h2>
-            <p>Rating: {personDetails.avgNameRating}</p> */}
 
             {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
-            {/* <div>
+            <div>
                 {personDetails.professions.length > 0 ?
                     <div>
-                        Professions: {personDetails.professions.map((p) => <Profession person={p}/>)}
+                        Professions: {personDetails.professions.join(', ')}
                     </div>
                     : null }
-            </div> */}
+            </div>
             {/* <p>Professions: {personDetails.professions.map((p) => <Profession person={p}/>)}</p> */}
-            <p>Professions: {personDetails.professions}</p>
             
-            <PersonWords person={nconst}/>
+            <PersonWords nconst={nconst}/>
             <br/>
             <KnownFor person={nconst}/>
             {/* <Images nconst={nconst}/> */}
@@ -93,39 +100,37 @@ export function PersonOverview() {
 }
 
 // Person keywords
-function PersonWord({person}) {
+function PersonWord({freqWord}) {
     return(
-        <span><em>{person.word}</em>, </span>
+        <span><em>{freqWord.word} ({freqWord.frequency})</em>, </span>
     );
 }
 
-function PersonWords({person}) {
-    const { nconst } = useParams();
+function PersonWords({nconst}) {
     const [ personWords, setPersonWords ] = useState([]);
 
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${API}/${nconst}/words`);
+                const url = `${API}/${nconst}/words`;
+                const res = await fetch(url);
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
                 console.log(data.items);
-
                 setPersonWords(data.items);
             } catch (err) {
-                console.log("Error: " + err.message);
+                console.error("Error: " + err.message);
             }
         }
         load();
-    },
-    [nconst]);
+    }, [nconst]);
 
     return(
         <div>
             {personWords.length > 0 ?
                 <div>
-                    Person words: {personWords.map((p) => <PersonWord person={p}/>)}
+                    Person words: {personWords.map((p) => <PersonWord freqWord={p}/>)}
                 </div>
                 : null }
         </div>
@@ -150,11 +155,10 @@ export function KnownFor({person}) {
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                console.log(data.knownFor);
 
                 setKnownFor(data.knownFor);
             } catch (err) {
-                console.log("Error: " + err.message);
+                console.error("Error: " + err.message);
             }
         }
         load();
@@ -190,11 +194,10 @@ export function Credits({person}) {
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                console.log(data.items);
 
                 setTitle(data.items);
             } catch (err) {
-                console.log("Error: " + err.message);
+                console.error("Error: " + err.message);
             }
         }
         load();
@@ -230,11 +233,10 @@ export function CoPlayers({person}) {
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                console.log(data.items);
 
                 setCoPlayer(data.items);
             } catch (err) {
-                console.log("Error: " + err.message);
+                console.error("Error: " + err.message);
             }
         }
         load();
@@ -274,7 +276,7 @@ export function Person({person}) {
     // TODO: Add link to card that redirects to page for clicked person
     return (
         <div>
-            <Link to={`persons/${nconst}`}>
+            <Link to={`/persons/${nconst}`}>
                 <Card img_src={null} header={header} id={nconst} /*extra={knownFor}*//>
             </Link>
             <p>{person.url}</p>
@@ -301,7 +303,7 @@ export function Persons() {
                 setTotal(data.total);
                 setPersons(data.items);
             } catch (err) {
-                console.log("Error: " + err.message);
+                console.error("Error: " + err.message);
             }
         }
         load();
