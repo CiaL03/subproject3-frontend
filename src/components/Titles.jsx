@@ -235,12 +235,28 @@ function Seasons({title}) {
 
 
 function SimilarTitle({title}) {
+    const [titleDetails, setTitleDetails] = useState(null);
     const urlSplit = title.url.split('/');
     const tconst = urlSplit.pop();
+
+    useEffect(() => {
+        async function load() {
+            const res = await fetch(`${URL}/api/titles/${tconst}`);
+
+            if(!res.ok) {
+                return;
+            }
+
+            const data = await res.json();
+            setTitleDetails({posterUrl: data.posterUrl, startYear: data.startYear});
+        } load();
+    }, [tconst]);
+
+    if (!titleDetails) return null;
     return(
         <Link to={`/titles/${tconst}`}>
             <div>
-                <Card header={title.primaryTitle} extra={`Similarity Score ${title.similarityScore}, Common Genres ${title.commonGenres.join(', ')}` } id={tconst}/>
+                <Card img_src={titleDetails.posterUrl} header={title.primaryTitle + ' ' + titleDetails.startYear} extra={`Common Genres ${title.commonGenres.join(', ')}`} footnote={`Similarity Score ${title.similarityScore}`} id={tconst}/>
             </div>
         </Link>
     );
@@ -250,7 +266,7 @@ function SimilarTitles({title}) {
     const [similarTitles, setSimilarTitles] = useState([]);
 
     useEffect(() => {
-        async function load() {
+        async function load_similar() {
             try {
                 const res = await fetch(`${URL}${title.url}/similar`);
 
@@ -264,8 +280,8 @@ function SimilarTitles({title}) {
                 console.error(error);
                 alert('Cannot reach server');
             }
-            }
-        load();
+        }
+        load_similar();
     }, [title.url]);
 
     return (
