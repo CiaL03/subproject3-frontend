@@ -1,5 +1,6 @@
 // Imported from react
 import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router-dom'
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
@@ -16,11 +17,10 @@ import { Titles, TitleOverview, Cast, SimilarTitles, SeasonOverview } from './co
 import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
-
-
-import { getUser } from './api/users.js'
-
-
+import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
+import {getUser} from './api/users.js'
+import { EditUser } from './components/User.jsx'
+import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -29,7 +29,6 @@ function App() {
   // Variables
   const [userLink, setUserLink] = useState(localStorage.getItem('userLink'));
   const [user, setUser] = useState(null);
-
   
   // Functions
   function handleLogin(link) {
@@ -47,6 +46,7 @@ function App() {
     setUserLink(null);
     setUser(null);
   }
+
   
   useEffect(() => {
     if (!userLink) {
@@ -96,6 +96,7 @@ function App() {
           {/* Titles routes */}
           <Route path="titles" element={<Titles/>} />
           <Route path="titles/:tconst" element={<TitleOverview/>} />
+          <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
           <Route path="titles/:tconst/actors" element={<Cast/>} />
           <Route path="titles/:tconst/similar" element={<SimilarTitles/>} />
           <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} />

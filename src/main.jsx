@@ -1,9 +1,6 @@
-// Imported libraries
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-// import { BrowserRouter, Routes, Route } from 'react-router';
-
-// Imported css style sheets
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 //import './index.css'
 
 // Other imports
@@ -23,6 +20,8 @@ import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );

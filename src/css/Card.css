@@ -6,6 +6,10 @@
     overflow: hidden;
 }
 
+.card p {
+    white-space: pre-line;
+}
+
 .card-top {
     height: 200px;
 }
@@ -19,4 +23,9 @@
 
 .card-bottom {
     padding: 8px;
+}
+
+.card-footnote {
+    color: grey;
+    font-size: 0.8em;
 }
