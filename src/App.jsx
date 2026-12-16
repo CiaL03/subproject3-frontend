@@ -15,7 +15,7 @@ import { Persons, PersonOverview, Credits, CoPlayers } from './components/Person
 import Search from './components/Search.jsx'
 import { Titles, TitleOverview, Cast, SimilarTitles, SeasonOverview } from './components/Titles.jsx'
 import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
-import NavBar from './components/NavBar.jsx'
+// import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 
 

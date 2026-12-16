@@ -452,8 +452,4 @@ export function ChangePassword({user}) {
     );
 }
 
-export function ChangePassword({user}) {
-
-}
-
 export default UserOverview
