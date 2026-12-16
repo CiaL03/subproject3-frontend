@@ -28,7 +28,7 @@ export function TitleOverview() {
                 if (!res.ok){
                     return;
                 }
-                const data = await res.json()
+                const data = await res.json();
                 setTitleDetails(data);
 
             } catch (error) {
@@ -51,7 +51,7 @@ export function TitleOverview() {
     return (
         <div>
             <div>
-                {titleDetails.posterUrl !== null ? <img src={titleDetails.posterUrl} onError={(e) => {e.target.src = '/no_poster_icon.jpg'}}/> : <p>No poster</p>}
+                <img src={titleDetails.posterUrl} id={tconst}/>
                 <p>{titleDetails.primaryTitle}</p>
             </div>
             
@@ -238,7 +238,11 @@ function SimilarTitle({title}) {
     const urlSplit = title.url.split('/');
     const tconst = urlSplit.pop();
     return(
-        <div><Card header={title.primaryTitle} extra={`Similarity Score ${title.similarityScore}, Common Genres ${title.commonGenres.join(', ')}` } id={tconst}/></div>
+        <Link to={`/titles/${tconst}`}>
+            <div>
+                <Card header={title.primaryTitle} extra={`Similarity Score ${title.similarityScore}, Common Genres ${title.commonGenres.join(', ')}` } id={tconst}/>
+            </div>
+        </Link>
     );
 }
 
