@@ -1,7 +1,7 @@
 // Imported from react
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router'
-import { getImg } from '../api/tmdb.js';
+import { getImg, getPersonImg } from '../api/tmdb.js';
 import CircularProgress from '@mui/joy/CircularProgress';
 import Tooltip from '@mui/joy/Tooltip';
 
@@ -59,6 +59,8 @@ export function PersonOverview() {
         return <p>LOADING...</p>
     }
 
+    //console.log(personDetails)
+
     return (
         <div>
             <img src={imgSource}/>
@@ -71,12 +73,7 @@ export function PersonOverview() {
                 </CircularProgress>
                 : <p>NO RATING</p>
             }
-            {/* 
-            <div>
-              
-            </div>
-
-            {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
+          
             <div>
                 {personDetails.professions.length > 0 ?
                     <div>
@@ -84,12 +81,15 @@ export function PersonOverview() {
                     </div>
                     : null }
             </div>
-            {/* <p>Professions: {personDetails.professions.map((p) => <Profession person={p}/>)}</p> */}
             
             <PersonWords nconst={nconst}/>
             <br/>
-            <KnownFor person={nconst}/>
-            {/* <Images nconst={nconst}/> */}
+
+            {personDetails.knownFor.length !== 0 ? 
+                <KnownFor person={nconst} img_source={imgSource}/>
+                : null
+            }
+            <Images nconst={nconst}/>
             {/* <h3>Credits</h3>
             <Credits person={nconst}/>
             <h3>Co Players</h3>
@@ -98,6 +98,36 @@ export function PersonOverview() {
         </div>
     );   
 }
+
+function Image({url}) {
+    return (
+        <div>
+            <img src={url}/>
+        </div>
+    )
+}
+
+function Images({nconst}) {
+    const [images,  setImages] = useState([]);
+
+    
+    useEffect(() => {
+        async function load() {
+            const images = await getPersonImg(nconst);
+            setImages(images);
+        }
+        load();
+    }, [nconst]);
+
+
+    return (
+        <div className='cast'>
+            {images.map((i) => <Image key={i.file_path} url={`https://image.tmdb.org/t/p/w185${i.file_path}`} />)}
+        </div>
+    );
+
+}
+
 
 // Person keywords
 function PersonWord({freqWord}) {
@@ -117,7 +147,7 @@ function PersonWords({nconst}) {
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                console.log(data.items);
+                // //console.log(data.items);
                 setPersonWords(data.items);
             } catch (err) {
                 console.error("Error: " + err.message);
@@ -147,6 +177,7 @@ function KnownForTitle({title}) {
 export function KnownFor({person}) {
     const { nconst } = useParams();
     const [ knownFor, setKnownFor ] = useState([]);
+    //console.log(person)
 
     useEffect(() => {
         async function load() {
