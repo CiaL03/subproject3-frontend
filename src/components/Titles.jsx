@@ -96,6 +96,16 @@ function getRole(role) {
     return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);
 }
 
+function CastMember({member}) {
+    const urlSplit = member.url.split('/');
+    const nconst = urlSplit.pop();
+    return (
+        <div>
+            <Card header={member.name} extra={member.role} id={nconst}/>
+        </div>
+    )
+}
+
 function Cast({credit}) {
     let passedUrl = [];
     let combinedPeople = [];
@@ -114,9 +124,10 @@ function Cast({credit}) {
         }
     }
     
+    console.log(combinedPeople);
     return(
         <div className='cast'>
-            {combinedPeople.map((c) => <Card header={c.name} extra={c.role}/>)}
+            {combinedPeople.map((c) => <CastMember member={c}/>)}
         </div>
     );
 
@@ -176,7 +187,7 @@ function Season({season}) {
     return(
         <div>    
             <Link to={`/titles/${tconst}/${query}`}>
-                <Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`}/>
+                <Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`} id={tconst}/>
             </Link>
         </div>
     );
@@ -224,8 +235,10 @@ function Seasons({title}) {
 
 
 function SimilarTitle({title}) {
+    const urlSplit = title.url.split('/');
+    const tconst = urlSplit.pop();
     return(
-        <div><Card header={title.primaryTitle} extra={`Similarity Score ${title.similarityScore}, Common Genres ${title.commonGenres.join(', ')}`}/></div>
+        <div><Card header={title.primaryTitle} extra={`Similarity Score ${title.similarityScore}, Common Genres ${title.commonGenres.join(', ')}` } id={tconst}/></div>
     );
 }
 
@@ -282,7 +295,7 @@ function Title({title}) {
     return (
         <div>
             <Link to={`/titles/${tconst}`}>
-                <Card img_src={title.posterUrl} header={title.primaryTitle} extra={years} footnote={title.titleType}/>
+                <Card img_src={title.posterUrl} header={title.primaryTitle} extra={years} footnote={title.titleType} id={tconst}/>
             </Link>
         </div>
     );
