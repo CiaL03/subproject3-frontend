@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
+import { Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
 import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
