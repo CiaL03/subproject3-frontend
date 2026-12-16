@@ -291,15 +291,3 @@ export function LogOut({onLogOut}) {
         </div>
     )
 }
-
-// TODO: Discuss: Do we need component "Authenticator"???
-function Authenticator() {
-
-    return(
-        <div>
-
-        </div>
-    );
-}
-
-export default Authenticator

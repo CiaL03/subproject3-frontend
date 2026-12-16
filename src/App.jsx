@@ -2,8 +2,20 @@
 import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 
+import "bootstrap/dist/css/bootstrap.min.css";
+import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
+import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
+
 // Imported components
-import NavBar from './components/NavBar.jsx'
+import { LogIn, Register, LogOut } from './components/Authenticator.jsx'
+import Buttons from './components/Buttons.jsx'
+import Card from './components/Card.jsx'
+import Pagination from './components/Pagination.jsx'
+import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
+import Search from './components/Search.jsx'
+import { Titles, TitleOverview, Cast, SimilarTitles, SeasonOverview } from './components/Titles.jsx'
+import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
+// import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
@@ -11,7 +23,7 @@ import { EditUser } from './components/User.jsx'
 import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 // Imported CSS style sheets
-import './css/App.css'
+//import './css/App.css'
 
 function App() {
   // Variables
@@ -50,20 +62,120 @@ function App() {
   
   // What is returned on screen
   return (
-    <div>
-      <NavBar/>
-      <h1>Subproject 3: Frontend</h1>
-      {/* {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
-      <LogOut onLogOut={handleLogOut}/> */}
+    <BrowserRouter>
 
       <Routes>
-        <Route path='/' element={<Titles/>}/>
-        <Route path='/titles/:tconst' element={<TitleOverview/>}/>
-        <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
+
+        <Route path="/"   element={<Page/>} >
+
+          <Route index    element={<p>Home</p>} />
+
+          <Route path="about" element={<A />} />
+          {/* <Route path="browse" element={<Browse />} /> */}
+          {/* <Route path="search" element={<B />} /> */}
+
+          {/* Login routes */}
+          <Route path="login" element={<LogIn/>} />
+          <Route path="register" element={<Register/>}/>
+          <Route path="logout" element={<LogOut/>}/>
+          
+          {/* User routes */}
+          <Route path="users/:uconst" element={<UserOverview/>}/>
+
+          <Route path="users/:uconst/edit-user" element={<EditUser/>}/>
+          <Route path="users/:uconst/change-password" element={<ChangePassword/>}/>
+
+          {/* <Route path="users/:uconst/bookmarks" element={<Bookmarks/>} /> */}
+          <Route path="users/:uconst/bookmarks/titles" element={<BookmarkedTitles/>} />
+          <Route path="users/:uconst/bookmarks/persons" element={<BookmarkedPersons/>} />
+
+          <Route path="users/:uconst/ratings" element={<RatingsPage/>} />
+
+          <Route path="users/:uconst/search-history" element={<B />} />
+
+          {/* Titles routes */}
+          <Route path="titles" element={<Titles/>} />
+          <Route path="titles/:tconst" element={<TitleOverview/>} />
+          <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
+          <Route path="titles/:tconst/actors" element={<Cast/>} />
+          <Route path="titles/:tconst/similar" element={<SimilarTitles/>} />
+          <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} />
+
+          {/* Persons routes */}
+          <Route path="persons" element={<Persons/>} />
+          <Route path="persons/:nconst" element={<PersonOverview/>} />
+          <Route path="persons/:nconst/titles" element={<Credits/>} />
+          <Route path="persons/:nconst/co-players" element={<CoPlayers/>} />
+
+        </Route>
+
       </Routes>
-      <Footer/>
-    </div>
-  )
+      
+    </BrowserRouter>
+  );
 }
+
+// TODO: Implement About page
+
+// What is shown on all pages
+function Page() {
+    return <>
+        <Navbar expand="md">
+
+            <Container>
+
+                <Navbar.Brand as={NavLink} to="/">Home</Navbar.Brand>
+
+                <Navbar.Toggle aria-controls="basic-navbar-nav"/>
+
+                <Navbar.Collapse id="basic-navbar-nav">
+
+                    <Nav variant="underline" className="me-auto">
+
+                        <Nav.Link as={NavLink} to="/about">About</Nav.Link>
+
+                        <NavDropdown title="Browse" id="basic-nav-dropdown">
+
+                          <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
+
+                          {/* <NavDropdown title="Titles" as={NavLink} to="/titles" id="basic-nav-dropdown">
+                            <NavDropdown.Item>
+                              <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
+                              <NavDropdown.Item as={NavLink} to="/ratings">Ratings</NavDropdown.Item>
+                            </NavDropdown.Item>
+                          </NavDropdown> */}
+
+                          <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
+
+                        </NavDropdown>
+
+                    </Nav>
+
+                    <Form inline>
+                      <Form.Control
+                        type="text"
+                        placeholder="Search"
+                      />
+                    </Form>
+
+                    {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
+                    <Nav>
+                      <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
+                    </Nav>
+
+                </Navbar.Collapse>
+
+            </Container>
+
+        </Navbar>
+
+        <Container className="my-5"> <Outlet/> </Container>
+    </>
+}
+
+const A = () => <p> A </p>;
+const B = () => <p> B </p>;
+const C = () => <p> C </p>;
+const D = () => <p> D </p>;
 
 export default App
