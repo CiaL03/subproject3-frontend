@@ -6,7 +6,7 @@ import { Rating, IconButton } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
-import { Link, useParams, useSearchParams} from 'react-router-dom'
+import { Link, useParams, useSearchParams} from 'react-router'
 import '../css/Titles.css'
 
 
