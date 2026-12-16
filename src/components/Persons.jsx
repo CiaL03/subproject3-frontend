@@ -3,57 +3,9 @@ import { useState, useEffect, createContext } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import Card from './Card.jsx';
+import '../css/Persons.css'
 
 const API = `http://localhost:3000/api/persons`;
-
-function Images({nconst}) {
-    // TODO: Fetch pictures of persons from TMDB
-    const KEY = "42c98bd3b759fa572c9711cf149cc55a";
-    const [ id, setId ] = useState([]);
-    const [ images, setImage ] = useState([]);
-
-    useEffect(() => {
-        async function getTmdbId() {
-            try {
-                const res = await fetch(`https://api.themoviedb.org/3/find/${nconst}?external_source=imdb_id&api_key=${KEY}`);
-                if (!res.ok) throw new Error("status = " + res.status);
-
-                const data = await res.json();
-                console.log(data.person_results.id);
-
-                setId(data.person_results.id);
-            } catch (err) {
-                console.log("Error: " + err.message);
-            }
-        }
-        getTmdbId();
-
-        async function loadImages() {
-            try {
-                const res = await fetch(`https://api.themoviedb.org/3/person/${id}/images?api_key=${KEY}`);
-                if (!res.ok) throw new Error("status = " + res.status);
-
-                const data = await res.json();
-                console.log(data.results);
-
-                setImage(data.results);
-            } catch (err) {
-                console.log("Error: " + err.message);
-            }
-        }
-        loadImages();
-    },
-    [nconst]);
-
-    return (
-        <div>
-            <h2>Image Gallery:</h2>
-            {images.map((i) => (
-                <img src={`https://image.tmdb.org/t/p/w185${i.file_path}`}></img>
-            ))}
-        </div>
-    );
-}
 
 // function Profession({person}) {
 //     <span><em>{person.professions}</em>, </span>
@@ -64,8 +16,6 @@ export function PersonOverview() {
     //const nconst = "nm1500155";
     const KEY = "42c98bd3b759fa572c9711cf149cc55a";
     const [ personDetails, setPersonDetails ] = useState([]);
-    const [ id, setId ] = useState([]);
-    const [ images, setImage ] = useState([]);
 
     useEffect(() => {
         async function load() {
@@ -82,47 +32,15 @@ export function PersonOverview() {
             }
         }
         load();
-
-        async function getTmdbId() {
-            try {
-                const res = await fetch(`https://api.themoviedb.org/3/find/${nconst}?external_source=imdb_id&api_key=${KEY}`);
-                if (!res.ok) throw new Error("status = " + res.status);
-
-                const data = await res.json();
-                console.log(data.person_results.id);
-
-                setId(data.person_results.id);
-            } catch (err) {
-                console.log("Error: " + err.message);
-            }
-        }
-        getTmdbId();
-
-        async function loadImages() {
-            try {
-                const res = await fetch(`https://api.themoviedb.org/3/person/${id}/images?api_key=${KEY}`);
-                if (!res.ok) throw new Error("status = " + res.status);
-
-                const data = await res.json();
-                console.log(data.profiles);
-
-                setImage(data.profiles);
-            } catch (err) {
-                console.log("Error: " + err.message);
-            }
-        }
-        loadImages();
     },
-    [nconst, id, KEY]);
+    [nconst]);
 
     return (
         <div>
             {/* <p>Hello</p> */}
             <p>{personDetails.url}</p>
             <div>
-                {images.file_path && (
-                    <img src={`https://image.tmdb.org/t/p/w185${images.file_path}`}></img>
-                )}
+              
             </div>
             <h2>{personDetails.primaryName}</h2>
             <p>Rating: {personDetails.avgNameRating}</p>
@@ -146,12 +64,7 @@ export function PersonOverview() {
             <Credits person={nconst}/>
             <h3>Co Players</h3>
             <CoPlayers person={nconst}/>
-            <div>
-                <h2>Image Gallery:</h2>
-                {images.map((i) => (
-                    <img src={`https://image.tmdb.org/t/p/w185${i.file_path}`}></img>
-                ))}
-            </div>
+            {/* add image gallery */}
         </div>
     );   
 }
@@ -321,7 +234,8 @@ export function CoPlayers({person}) {
 
 // Specific person
 export function Person({person}) {
-    // const personUrlSplit = person.url.split('/');
+    const personUrlSplit = person.url.split('/');
+    const nconst = personUrlSplit.pop()
     let years = `(${person.birthYear}-)`;
 
     if (person.deathYear !== null) {
@@ -337,51 +251,66 @@ export function Person({person}) {
     // TODO: Add link to card that redirects to page for clicked person
     return (
         <div>
-            {/* <Link to={`/persons/${personUrlSplit.pop}`}> */}
-                <Card header={header} /*extra={knownFor}*//>
-            {/* </Link> */}
+            <Link to={`/persons/${nconst}`}>
+                <Card img_src={null} header={header} id={nconst} /*extra={knownFor}*//>
+            </Link>
             <p>{person.url}</p>
         </div>
     );
 }
 
-// List of persons
-function PersonsList({persons}) {
 
-    return(
-        <div>
-            { persons.map((p) => <p><Person person={p}/></p>)}
-        </div>
-    );
-}
 
 // TODO: Add pagination for list of persons
 export function Persons() {
     const [ persons, setPersons ] = useState([]);
+    const [counter, setCounter] = useState(0);
+    const [total,   setTotal]   = useState(0);
+
 
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${API}`);
+                const res = await fetch(`${API}?limit=20&offset=${counter * 20}`);
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-
+                setTotal(data.total);
                 setPersons(data.items);
             } catch (err) {
                 console.log("Error: " + err.message);
             }
         }
         load();
-    },
-    []);
+    },[counter]);
     
+    console.log(persons);
     return(
         <div>
-            <p>There are {persons.length} persons.</p>
-            <PersonsList persons={persons} />
+            {persons.length > 0 ?
+                <div className='cast'>{persons.map((p) => <Person key={p.url} person={p}/>)}</div> : <p>Loading</p>}
+
+            <p>Page {counter + 1}/{Math.ceil(total/20)}</p>
+            <button onClick={() => setCounter(prev(counter, Math.ceil(total/20)))}>Previous Page</button>
+            <button onClick={() => setCounter(next(counter, Math.ceil(total/20)))}>Next Page</button>
         </div>
     );
+}
+
+function next(counter, persons_len) {
+  if (counter === persons_len - 1) {
+    return 0;
+  } else {
+    return counter + 1;
+  }
+}
+
+function prev(counter, persons_len) {
+  if (counter === 0) {
+    return persons_len - 1;
+  } else {
+    return counter - 1;
+  }
 }
 
 // export default Persons
