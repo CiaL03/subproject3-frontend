@@ -1,21 +1,22 @@
 // Imported from react
-import { useState, useEffect, createContext } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { getImg } from '../api/tmdb.js';
 
 import Card from './Card.jsx';
 import '../css/Persons.css'
 
-const API = `http://localhost:3000/api/persons`;
 
+const API = `http://localhost:3000/api/persons`;
+const placeholder = '/user_icon.png'
 // function Profession({person}) {
 //     <span><em>{person.professions}</em>, </span>
 // }
 
 export function PersonOverview() {
     const { nconst } = useParams();
-    //const nconst = "nm1500155";
-    const KEY = "42c98bd3b759fa572c9711cf149cc55a";
     const [ personDetails, setPersonDetails ] = useState([]);
+    const [ imgSource, setImgSource ] = useState(null);
 
     useEffect(() => {
         async function load() {
@@ -24,26 +25,48 @@ export function PersonOverview() {
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-                console.log(data);
-
                 setPersonDetails(data);
             } catch (err) {
                 console.log("Error: " + err.message);
             }
         }
         load();
-    },
-    [nconst]);
+
+        async function load_img() {
+            try {
+                const url = await getImg(nconst);
+                
+                if (url === null || url === undefined) {
+                    setImgSource(placeholder);
+                    return;
+                }
+                setImgSource(url);
+                return;
+            } catch (error) {
+                console.log(error);
+                return;
+            }  
+        
+        }
+        load_img();
+    }, [nconst]);
+
+
+
+    if (personDetails === null) {
+        return <p>LOADING...</p>
+    }
 
     return (
         <div>
+            <img src={imgSource}/>
             {/* <p>Hello</p> */}
-            <p>{personDetails.url}</p>
+            {/* <p>{personDetails.url}</p>
             <div>
               
             </div>
             <h2>{personDetails.primaryName}</h2>
-            <p>Rating: {personDetails.avgNameRating}</p>
+            <p>Rating: {personDetails.avgNameRating}</p> */}
 
             {/* TODO: Fix listed professions to have commas and spaces between elements in the array */}
             {/* <div>
@@ -60,10 +83,10 @@ export function PersonOverview() {
             <br/>
             <KnownFor person={nconst}/>
             {/* <Images nconst={nconst}/> */}
-            <h3>Credits</h3>
+            {/* <h3>Credits</h3>
             <Credits person={nconst}/>
             <h3>Co Players</h3>
-            <CoPlayers person={nconst}/>
+            <CoPlayers person={nconst}/> */}
             {/* add image gallery */}
         </div>
     );   
@@ -251,7 +274,7 @@ export function Person({person}) {
     // TODO: Add link to card that redirects to page for clicked person
     return (
         <div>
-            <Link to={`/persons/${nconst}`}>
+            <Link to={`persons/${nconst}`}>
                 <Card img_src={null} header={header} id={nconst} /*extra={knownFor}*//>
             </Link>
             <p>{person.url}</p>
@@ -284,7 +307,6 @@ export function Persons() {
         load();
     },[counter]);
     
-    console.log(persons);
     return(
         <div>
             {persons.length > 0 ?
