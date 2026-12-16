@@ -231,9 +231,6 @@ function Seasons({title}) {
     );
 }
 
-
-
-
 function SimilarTitle({title}) {
     const [titleDetails, setTitleDetails] = useState(null);
     const urlSplit = title.url.split('/');
