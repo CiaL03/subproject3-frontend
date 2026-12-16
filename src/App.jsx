@@ -1,9 +1,11 @@
 // Imported from react
 import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Imported components
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
+import {PersonOverview, Persons} from './components/Persons.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
 import { EditUser } from './components/User.jsx'
@@ -50,10 +52,19 @@ function App() {
   // What is returned on screen
   return (
     <div>
-      <NavBar/>
+      {/* <NavBar/>
       <h1>Subproject 3: Frontend</h1>
-      {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
-      <LogOut onLogOut={handleLogOut}/>
+      <Footer/> */}
+      {/* <Persons /> */}
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Persons/>}/>
+          <Route path="/persons/:nconst" element={<PersonOverview/>}/>
+        </Routes>
+      </BrowserRouter>
+      {/* <PersonOverview/> */}
+//       {user !== null ? <EditUser user={user} onUpdate={handleUpdate}/> : <LogIn onLogin={handleLogin}/>}
+//       <LogOut onLogOut={handleLogOut}/>
       <Footer/>
     </div>
   )
