@@ -1,4 +1,6 @@
 // Imports
+import Card from './Card.jsx';
+import { Outlet, useParams } from 'react-router';
 import { useEffect, useState } from 'react';
 import { TextField, InputAdornment, IconButton } from "@mui/material";
 import { Visibility, VisibilityOff }from '@mui/icons-material';
@@ -11,6 +13,8 @@ export function UserOverview({user}) {
     // Member since [created_at]
     // No. bookmarks
     // No. ratings
+
+    const { uconst } = useParams();
 
     return(
         <div>
@@ -446,6 +450,10 @@ export function ChangePassword({user}) {
             </div>
         </div>
     );
+}
+
+export function ChangePassword({user}) {
+
 }
 
 export default UserOverview

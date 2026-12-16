@@ -312,13 +312,14 @@ function Credits({person}) {
     );
 }
 
+    
 function CoPlayer({coPlayer}) {
     return (
         <Card header={coPlayer.primaryName}/>
     );
 }
 
-function CoPlayers({person}) {
+export function CoPlayers({person}) {
     const { nconst } = useParams();
     const [ coPlayers, setCoPlayer ] = useState([]);
 
@@ -355,7 +356,7 @@ function CoPlayers({person}) {
 /*              Browsing             */
 
 // Specific person
-function Person({person}) {
+export function Person({person}) {
     // const personUrlSplit = person.url.split('/');
     let years = `(${person.birthYear}-)`;
 
@@ -381,40 +382,12 @@ function Person({person}) {
 }
 
 // List of persons
-function PersonsList({persons}) {
-
-    return(
-        <div>
-            { persons.map((p) => <p><Person person={p}/></p>)}
-        </div>
-    );
-}
-
-// TODO: Add pagination for list of persons
 export function Persons() {
-    const [ persons, setPersons ] = useState([]);
 
-    useEffect(() => {
-        async function load() {
-            try {
-                const res = await fetch(`${API}`);
-                if (!res.ok) throw new Error("status = " + res.status);
-
-                const data = await res.json();
-
-                setPersons(data.items);
-            } catch (err) {
-                console.log("Error: " + err.message);
-            }
-        }
-        load();
-    },
-    []);
-    
     return(
         <div>
-            <p>There are {persons.length} persons.</p>
-            <PersonsList persons={persons} />
+            
+            <p>Hello from Persons.jsx</p>
         </div>
     );
 }

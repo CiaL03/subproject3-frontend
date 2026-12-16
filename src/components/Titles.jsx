@@ -8,7 +8,7 @@ function Images() {
 }
 
 /*          Title page           */
-function TitleOverview({title}) {
+export function TitleOverview({title}) {
     // Name (release_date - end_date)
     // Rating (num_votes)
     // BUTTONS: Bookmark_title + Rate_title
@@ -33,20 +33,21 @@ function TitleOverview({title}) {
 }
 
 // Cast for titles
-function Cast({title}) {
+export function Cast({title}) {
     // Person img
     // Name
     // Role in title
 
     return (
         <div>
-            <Card/>
+            {/* <Card/> */}
+            <p>Hello</p>
         </div>
     );
 }
 
 // For TV-series (Overview)
-function SeasonOverview({title}) {
+export function SeasonOverview({title}) {
     // Episode img (if no img, use title img)
 
     return (
@@ -66,7 +67,7 @@ function SeasonEpisodes({title}) {
     );
 }
 
-function Similar({title}) {
+export function SimilarTitles({title}) {
 
     return (
         <div>
@@ -91,11 +92,12 @@ function Title({title}) {
 }
 
 // List of titles
-function Titles() {
+export function Titles() {
 
     return(
         <div>
-            <Title/>
+            {/* <Title/> */}
+            <p>Hello from Titles.jsx</p>
         </div>
     );
 }
