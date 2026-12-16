@@ -1,35 +1,65 @@
 // Imported from react
 import { useState, useEffect } from 'react'
+
 import "bootstrap/dist/css/bootstrap.min.css";
-
-import {
-    BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams
-} from "react-router";
-
-import {
-    Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col
-} from "react-bootstrap";
+import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
+import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Imported components
 import { LogIn, Register, LogOut } from './components/Authenticator.jsx'
-// import Browse from './components/Browse.jsx'
 import Buttons from './components/Buttons.jsx'
 import Card from './components/Card.jsx'
-// import Footer from './components/Footer.jsx'
-// import NavBar from './components/NavBar.jsx'
 import Pagination from './components/Pagination.jsx'
 import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
 import Search from './components/Search.jsx'
 import { Titles, TitleOverview, Cast, SimilarTitles, SeasonOverview } from './components/Titles.jsx'
 import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
+import NavBar from './components/NavBar.jsx'
+import Footer from './components/Footer.jsx'
+
+
+import { getUser } from './api/users.js'
+
+
 
 // Imported CSS style sheets
 //import './css/App.css'
 
 function App() {
   // Variables
+  const [userLink, setUserLink] = useState(localStorage.getItem('userLink'));
+  const [user, setUser] = useState(null);
 
+  
   // Functions
+  function handleLogin(link) {
+    localStorage.setItem('userLink', link);
+    setUserLink(link);
+  }
+
+  function handleUpdate(data) {
+    setUser(data);
+    console.log(data);
+  }
+
+  function handleLogOut() {
+    localStorage.removeItem('userLink');
+    setUserLink(null);
+    setUser(null);
+  }
+  
+  useEffect(() => {
+    if (!userLink) {
+      return;
+    }
+    async function load() {
+      const get_user = await getUser(userLink);
+      setUser(get_user);
+    }
+
+    load();
+  }, [userLink])
   
   // What is returned on screen
   return (
