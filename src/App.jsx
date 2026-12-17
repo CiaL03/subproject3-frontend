@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import { BrowserRouter, Routes, Route, Outlet, NavLink, useNavigate, useLocation, useParams } from "react-router";
+import { BrowserRouter, Routes, Route, Outlet, NavLink, Link, useNavigate, useLocation, useParams } from "react-router";
 import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
 
 // Imported components
@@ -14,12 +14,13 @@ import Search from './components/Search.jsx'
 import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
-import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
+import { Register } from './components/Authenticator.jsx'
 import {getUser, logOut} from './api/users.js'
 import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 
 import Login from './pages/Login.jsx'
+import Registration from './pages/Registration.jsx';
 import { AccountCircle } from '@mui/icons-material';
 
 // Imported CSS style sheets
@@ -77,7 +78,7 @@ function App() {
 
           {/* Login routes */}
           <Route path="login" element={<Login onLogin={handleLogin}/>} />
-          <Route path="register" element={<Register/>}/>
+          <Route path="register" element={<Registration/>}/>
         
           {/* User routes */}
           <Route path="users/:uconst" element={<UserOverview/>}/>
@@ -156,14 +157,17 @@ function Page({user, onLogOut}) {
                    
 
                     {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
-                    <Nav>
+                    <Nav variant="underline" >
                       {user ? 
-                        <NavDropdown title={<AccountCircle fontSize='large' />}>
+                        <NavDropdown id='user-nav-dropdown' title={<AccountCircle fontSize='large' />}>
                           <NavDropdown.Item as={NavLink} to={`/users/${user}`}>User Information</NavDropdown.Item>
-                          <NavDropdown.Item as={NavLink} onClick={onLogOut} to='/'>Log Out</NavDropdown.Item>
+                          <NavDropdown.Item as={Link} onClick={onLogOut} to='/'>Log Out</NavDropdown.Item>
                         </NavDropdown>
                         :
-                        <Nav.Link as={NavLink} to="/login">Login</Nav.Link>}
+                        <>
+                          <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
+                          <Nav.Link as={NavLink} to='/register'>Register</Nav.Link>
+                        </>}
                     </Nav>
 
                 </Navbar.Collapse>
@@ -178,7 +182,5 @@ function Page({user, onLogOut}) {
 
 const A = () => <p> A </p>;
 const B = () => <p> B </p>;
-const C = () => <p> C </p>;
-const D = () => <p> D </p>;
 
 export default App
