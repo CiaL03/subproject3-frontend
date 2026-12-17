@@ -18,6 +18,10 @@ import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
 import {getUser} from './api/users.js'
 import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
+
+import Login from './pages/Login.jsx'
+import { AccountCircle } from '@mui/icons-material';
+
 // Imported CSS style sheets
 //import './css/App.css'
 
@@ -26,6 +30,8 @@ function App() {
   const [userLink, setUserLink] = useState(localStorage.getItem('userLink'));
   const [user, setUser] = useState(null);
   
+  const uconst = userLink ? userLink.split('/').pop() : null;
+
   // Functions
   function handleLogin(link) {
     localStorage.setItem('userLink', link);
@@ -34,7 +40,6 @@ function App() {
 
   function handleUpdate(data) {
     setUser(data);
-    console.log(data);
   }
 
   function handleLogOut() {
@@ -50,6 +55,7 @@ function App() {
     }
     async function load() {
       const get_user = await getUser(userLink);
+      if (get_user === null) handleLogOut();
       setUser(get_user);
     }
 
@@ -60,7 +66,7 @@ function App() {
   return (
       <Routes>
 
-        <Route path="/"   element={<Page/>} >
+        <Route path="/"   element={<Page user={uconst}/>} >
 
           <Route index    element={<p>Home</p>} />
 
@@ -69,7 +75,7 @@ function App() {
           {/* <Route path="search" element={<B />} /> */}
 
           {/* Login routes */}
-          <Route path="login" element={<LogIn/>} />
+          <Route path="login" element={<Login onLogin={handleLogin}/>} />
           <Route path="register" element={<Register/>}/>
           <Route path="logout" element={<LogOut/>}/>
           
@@ -112,7 +118,7 @@ function App() {
 // TODO: Implement About page
 
 // What is shown on all pages
-function Page() {
+function Page({user}) {
     return <>
         <Navbar expand="md">
 
@@ -151,7 +157,12 @@ function Page() {
 
                     {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
                     <Nav>
-                      <Nav.Link as={NavLink} to="/login">Login</Nav.Link>
+                      {user ? 
+                        <Nav.Link as={NavLink} to={`/users/${user}`}>
+                          <AccountCircle fontSize='large' />
+                        </Nav.Link>
+                        :
+                        <Nav.Link as={NavLink} to="/login">Login</Nav.Link>}
                     </Nav>
 
                 </Navbar.Collapse>
