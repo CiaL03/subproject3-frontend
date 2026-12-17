@@ -6,6 +6,9 @@
     width: 300px;
 }
 
+.login-button-size {
+    width: 100px;
+}
 .login-page {
     display: flex;
     justify-content: center;
