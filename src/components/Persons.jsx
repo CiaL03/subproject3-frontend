@@ -1,7 +1,7 @@
 // Imported from react
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router'
-import { getImg, getPersonImg } from '../api/tmdb.js';
+import { getPersonImg, getPersonPoster } from '../api/tmdb.js';
 import CircularProgress from '@mui/joy/CircularProgress';
 import Tooltip from '@mui/joy/Tooltip';
 
@@ -36,7 +36,7 @@ export function PersonOverview() {
 
         async function load_img() {
             try {
-                const url = await getImg(nconst);
+                const url = await getPersonPoster(nconst);
                 
                 if (url === null || url === undefined) {
                     setImgSource(placeholder);
@@ -262,7 +262,7 @@ function CoPlayer({coPlayer}) {
     const nconst = urlSplit.pop();
     return (
         <Link to={`/persons/${nconst}`}>
-            <Card header={coPlayer.primaryName} extra={'Freq: ' + coPlayer.frequency} id={nconst}/>
+            <Card header={coPlayer.primaryName} extra={'Freq: ' + coPlayer.frequency} id={nconst} type={'person'}/>
         </Link>
     );
 }
@@ -317,14 +317,13 @@ export function Person({person}) {
     }
 
     const header = `${person.primaryName} ${years}`;
-    const extra = "";
 
     // TODO: Add knownFor in extra
     // TODO: Add link to card that redirects to page for clicked person
     return (
         <div>
             <Link to={`/persons/${nconst}`}>
-                <Card img_src={null} header={header} id={nconst} /*extra={knownFor}*//>
+                <Card img_src={null} header={header} id={nconst} type={'person'}/>
             </Link>
             <p>{person.url}</p>
         </div>
