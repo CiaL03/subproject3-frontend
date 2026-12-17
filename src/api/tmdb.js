@@ -1,12 +1,16 @@
-const api_key       = '191f299a81baf1dd6504e9f13be31819';
-const img_url       = 'http://image.tmdb.org/t/p/w185';
-const URL           = 'http://api.themoviedb.org/3/find/';
-const URL_person    = 'http://api.themoviedb.org/3/person/';
+import { tmdb_token } from "./token";
+
+const img_url       = 'https://image.tmdb.org/t/p/w185';
+const URL_find      = 'https://api.themoviedb.org/3/find/';
+const URL_person    = 'https://api.themoviedb.org/3/person/';
 
 
 async function getId(id) {
     try {
-        const res = await fetch(`${URL}${id}?external_source=imdb_id&api_key=${api_key}`);
+        const res = await fetch(`${URL_find}${id}?external_source=imdb_id`, {
+            headers: {
+                Authorization: `Bearer ${tmdb_token}`
+            }});
 
         if (!res.ok) {
             return null;
@@ -23,24 +27,49 @@ async function getId(id) {
 
 }
 
-export async function getImg(id) {
+export async function getTitlePoster(tconst) {
     try {
 
-        const data = await getId(id);
+        const findTitle = await getId(tconst);
 
-        if(data === null) return null;
+        if(findTitle === null) return null;
 
         let path = null;
-        if (data.movie_results.length > 0) path = data.movie_results[0].poster_path;
-        else if (data.tv_results.length > 0) path = data.tv_results[0].poster_path;
-        else if (data.person_results.length > 0 && data.person_results[0].profile_path !== null) path = data.person_results[0].profile_path;
+        if (findTitle.movie_results.length > 0) 
+            path = findTitle.movie_results[0].poster_path;
+
+        else if (findTitle.tv_results.length > 0) 
+            path = findTitle.tv_results[0].poster_path;
+
+        else if (findTitle.tv_episode_results.length > 0)
+            path = findTitle.tv_episode_results[0].still_path;
         
         if (path === null) {
             return null;
         }
+
         return(img_url + path);
+
     } catch (error) {
         console.error(error);
+        return null;
+    }
+}
+
+export async function getPersonPoster(nconst) {
+    try {
+        const findPerson = await getId(nconst);
+        if (findPerson === null || findPerson.person_results.length === 0) return null;
+
+        const path = findPerson.person_results[0].profile_path;
+        if (path === null){
+            return null;
+        }
+
+        return (img_url + path);
+
+    } catch (error) {
+        console.error('Error: ' + error.message);
         return null;
     }
 }
@@ -53,7 +82,11 @@ export async function getPersonImg(nconst) {
         const id = findPerson.person_results[0].id;
         
 
-        const res = await fetch(`${URL_person}${id}/images?api_key=${api_key}`);
+        const res = await fetch(`${URL_person}${id}/images`, {
+            headers: {
+                Authorization: `Bearer ${tmdb_token}`
+            }});
+
         if (!res.ok) throw new Error('Status =' + res.status);
 
         const data = await res.json();
