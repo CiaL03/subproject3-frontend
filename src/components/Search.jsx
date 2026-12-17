@@ -3,12 +3,11 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import { useEffect, useState } from 'react';
-import { Box, FormControlLabel, FormGroup, TextField } from '@mui/material';
+import { Box, TextField } from '@mui/material';
 
 import '../css/Titles.css'
 
 import { Title } from './Titles';
-import { CheckBox } from '@mui/icons-material';
 
 const URL_api = 'http://localhost:3000/api/'
 
@@ -75,6 +74,8 @@ function Search() {
     const [strcturedSearch, setStructuredSearch] = useState({title:'', person:'', character:'', plot:''});
     const [structuredQuery, setStructuredQuery]  = useState(null);   
 
+    const noneFilled = !strcturedSearch.title && !strcturedSearch.person && !strcturedSearch.character && !strcturedSearch.plot
+
     const handleChange = (event) => {
         setSearchType(event.target.value);
     }
@@ -117,10 +118,10 @@ function Search() {
             {searchType === 20 ? 
 
                 <Box component='form' action={searchStructured} className='cast'>
-                    <TextField name='query' label='Title' onChange={(e) => setStructuredSearch({...strcturedSearch, title: e.target.value})} value={strcturedSearch.title} />
-                    <TextField name='query' label='Plot' onChange={(e) => setStructuredSearch({...strcturedSearch, plot: e.target.value})} value={strcturedSearch.plot} />
-                    <TextField name='query' label='Character' onChange={(e) => setStructuredSearch({...strcturedSearch, character: e.target.value})} value={strcturedSearch.character} />
-                    <TextField name='query' label='Person' onChange={(e) => setStructuredSearch({...strcturedSearch, person: e.target.value})} value={strcturedSearch.person} />
+                    <TextField required={noneFilled} name='query' label='Title' onChange={(e) => setStructuredSearch({...strcturedSearch, title: e.target.value})} value={strcturedSearch.title} />
+                    <TextField required={noneFilled} name='query' label='Plot' onChange={(e) => setStructuredSearch({...strcturedSearch, plot: e.target.value})} value={strcturedSearch.plot} />
+                    <TextField required={noneFilled} name='query' label='Character' onChange={(e) => setStructuredSearch({...strcturedSearch, character: e.target.value})} value={strcturedSearch.character} />
+                    <TextField required={noneFilled} name='query' label='Person' onChange={(e) => setStructuredSearch({...strcturedSearch, person: e.target.value})} value={strcturedSearch.person} />
                     <button type='submit' variant='contained'>Search</button>
                 </Box> 
                 
