@@ -326,7 +326,6 @@ export function Person({person}) {
             <Link to={`/persons/${nconst}`}>
                 <Card img_src={null} header={header} id={nconst} type={'person'}/>
             </Link>
-            <p>{person.url}</p>
         </div>
     );
 }
