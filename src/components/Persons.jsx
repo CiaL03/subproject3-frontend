@@ -94,10 +94,8 @@ export function PersonOverview() {
             
             
             <Credits person={nconst}/>
-            {/* 
-            <h3>Co Players</h3>
-            <CoPlayers person={nconst}/> */}
-            {/* add image gallery */}
+            
+            <CoPlayers person={nconst}/>
         </div>
     );   
 }
@@ -260,8 +258,12 @@ export function Credits({person}) {
 
     
 function CoPlayer({coPlayer}) {
+    const urlSplit = coPlayer.url.split('/');
+    const nconst = urlSplit.pop();
     return (
-        <Card header={coPlayer.primaryName}/>
+        <Link to={`/persons/${nconst}`}>
+            <Card header={coPlayer.primaryName} extra={'Freq: ' + coPlayer.frequency} id={nconst}/>
+        </Link>
     );
 }
 
@@ -272,25 +274,27 @@ export function CoPlayers({person}) {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${API}/${nconst}/co-players`);
+                const res = await fetch(`${API}/${nconst}/co-players?limit=10`);
                 if (!res.ok) throw new Error("status = " + res.status);
 
                 const data = await res.json();
-
+                console.log(data)
                 setCoPlayer(data.items);
             } catch (err) {
                 console.error("Error: " + err.message);
             }
         }
         load();
-    },
-    [nconst]);
+    },[nconst]);
 
     return (
         <div>
             {coPlayers.length > 0 ?
                 <div>
-                    {coPlayers.map((c) => <CoPlayer coPlayer={c}/>)}
+                    <h4>CO-STARS</h4>
+                    <div className='cast'>
+                        {coPlayers.map((c) => <CoPlayer coPlayer={c}/>)}
+                    </div>
                 </div>
                 : null }
         </div>
