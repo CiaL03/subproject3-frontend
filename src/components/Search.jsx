@@ -6,21 +6,12 @@ import { useEffect, useState } from 'react';
 import { Box, TextField } from '@mui/material';
 
 import '../css/Titles.css'
-import Card  from './Card';
-import { Link } from 'react-router';
+
+import { Title } from './Titles';
 
 const URL_api = 'http://localhost:3000/api/'
 
-function SearchResultTitle ({result}) {
-    const urlSplit = result.url.split('/');
-    const tconst = urlSplit.pop();
 
-    return (
-        <Link to={`/titles/${tconst}`}>
-            <Card header={result.primaryTitle} extra={result.startYear}/>
-        </Link>
-    )
-}
 
 function SimpleSearch({searchedQuery}) {
     const [searchResult,    setSearchResults] = useState([]);
@@ -29,22 +20,21 @@ function SimpleSearch({searchedQuery}) {
         async function load() {
             try {
                 const res = await fetch(`${URL_api}titles?text=${searchedQuery}`);
-                console.log(`${URL_api}/titles?text=${searchedQuery}`);
                 if(!res.ok) throw new Error('Error: ' + res.status);
 
                 const data = await res.json();
-                console.log(data.items);
                 setSearchResults(data.items);
             } catch (error) {
                 console.error('ERROR: ' + error.message)
                 return [];
             }
         } load();
+
     }, [searchedQuery]);
 
     return (
         <div className='cast'>
-            {searchResult.map((r) => <SearchResultTitle result={r}/>)}
+            {searchResult.map((r) => <Title key={r.url} title={r}/>)}
         </div>
     )
 }
@@ -66,9 +56,8 @@ function Search() {
     function search(formData) {
         const query = formData.get('query');
         setSearchedQuery(query);
-
-        console.log(query)
     }
+
     return(
         <div className='cast'>
             <FormControl variant='outlined' sx={{m:1, minWidth: 250}}>
