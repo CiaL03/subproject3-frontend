@@ -1,0 +1,16 @@
+.form-align {
+    align-items: center;
+}
+
+.login-input {
+    width: 300px;
+}
+
+.login-button-size {
+    width: 100px;
+}
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
