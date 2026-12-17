@@ -58,8 +58,6 @@ function App() {
   
   // What is returned on screen
   return (
-    <BrowserRouter>
-
       <Routes>
 
         <Route path="/"   element={<Page/>} >
@@ -93,21 +91,19 @@ function App() {
           <Route path="titles" element={<Titles/>} />
           <Route path="titles/:tconst" element={<TitleOverview/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
-          {/* <Route path="titles/:tconst/actors" element={<Cast/>} />
-          <Route path="titles/:tconst/similar" element={<SimilarTitles/>} />
-          <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} /> */}
+          {/* <Route path="titles/:tconst/actors" element={<Cast/>} /> */}
+          {/* <Route path="titles/:tconst/similar" element={<SimilarTitles/>} /> */}
+          {/* <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} /> */}
 
           {/* Persons routes */}
           <Route path="persons" element={<Persons/>} />
           <Route path="persons/:nconst" element={<PersonOverview/>} />
-          <Route path="persons/:nconst/titles" element={<Credits/>} />
-          <Route path="persons/:nconst/co-players" element={<CoPlayers/>} />
+          {/* <Route path="persons/:nconst/titles" element={<Credits/>} /> */}
+          {/* <Route path="persons/:nconst/co-players" element={<CoPlayers/>} /> */}
 
         </Route>
 
       </Routes>
-      
-    </BrowserRouter>
   );
 }
 

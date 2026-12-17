@@ -6,7 +6,7 @@ import { Rating, IconButton } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
-import { Link, useParams, useSearchParams} from 'react-router-dom'
+import { Link, useParams, useSearchParams} from 'react-router'
 import '../css/Titles.css'
 
 
@@ -100,9 +100,11 @@ function CastMember({member}) {
     const urlSplit = member.url.split('/');
     const nconst = urlSplit.pop();
     return (
-        <div>
-            <Card header={member.name} extra={member.role} id={nconst}/>
-        </div>
+        <Link to={`/persons/${nconst}`}>
+            <div>
+                <Card header={member.name} extra={member.role} id={nconst}/>
+            </div>
+        </Link>
     )
 }
 
