@@ -1,0 +1,11 @@
+.form-align {
+    align-items: center;
+}
+
+.login-box {
+    width: 500px;
+    height: 500px;
+    border-radius: 4px;
+    background-color: blue;
+    align-items: center;
+}
