@@ -9,7 +9,7 @@ import '../css/Titles.css'
 
 import { Title } from './Titles';
 import Pagination from './Pagination';
-import { Person, PersonWord } from './Persons';
+import { Person, PersonWords } from './Persons';
 
 const URL_api = 'http://localhost:3000/api/'
 
@@ -159,7 +159,7 @@ function WordToWordSearch ({searchedQuery}) {
 
     return (
         <div className='cast'>
-            {searchResult.map((r) => <PersonWord key={r.word} freqWord={r}/>)}
+            {searchResult.map((r) => <PersonWords key={r.word} freqWord={r}/>)}
 
         </div>
     )
