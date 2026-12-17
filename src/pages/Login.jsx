@@ -11,7 +11,7 @@ import { useState } from "react";
 import '../css/Login.css'
 import { Link } from "react-router";
 
-function Login () {
+function Login ({ onLogin }) {
     const [userLogin,       setUserLogin]       = useState({password: '', username: ''});
     const [errors,          setErrors]          = useState({usernameError: '', passwordError: ''});
     const [showPassword,    setShowPassword]    = useState(false);
