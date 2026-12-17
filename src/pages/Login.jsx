@@ -1,7 +1,9 @@
 import { InputAdornment, OutlinedInput, Stack, IconButton, Button } from "@mui/material";
-import { AccountCircle, Visibility, VisibilityOff }from '@mui/icons-material';
+import { AccountCircle, Visibility, VisibilityOff } from '@mui/icons-material';
 import PasswordIcon from '@mui/icons-material/Password';
 import LoginIcon from '@mui/icons-material/Login';
+import Snackbar from '@mui/material/Snackbar';
+
 import { useState } from "react";
 
 import '../css/Login.css'
@@ -10,8 +12,23 @@ function Login () {
     const [userLogin,       setUserLogin]       = useState({password: '', username: ''});
     const [errors,          setErrors]          = useState({usernameError: '', passwordError: ''});
     const [showPassword,    setShowPassword]    = useState(false);
-    function handleError () {
-        console.log(errro)
+    const [hasErrors,       setHasErrors]       = useState(false);
+    
+    async function handleClick () {
+        setHasErrors(false);
+
+        if(userLogin.password.trim() === '') {
+            setErrors({...errors, passwordError: 'Password cannot be empty'})
+            setHasErrors(true);
+        } else setErrors({...errors, passwordError: ''})
+
+        if(userLogin.username.trim() === '') {
+            setErrors({...errors, usernameError: 'Password cannot be empty'})
+            setHasErrors(true);
+        } else setErrors({...errors, usernameError: ''})
+
+        if (hasErrors) alert('ERROR');
+
     }
     return (
         <div className="login-page">
@@ -26,7 +43,6 @@ function Login () {
                         value={userLogin.username}
                         onChange={(c) => setUserLogin({...userLogin, username: c.target.value})}
                         error={errors.usernameError !== ''}
-                        onError={handleError}
                     />
                 </Stack>
 
@@ -55,7 +71,14 @@ function Login () {
                         }/> 
                 </Stack>
 
-                <Button startIcon={<LoginIcon />}> Log In</Button>
+                <Button startIcon={<LoginIcon />} onClick={handleClick}> Log In</Button>
+                <Snackbar 
+                    anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+                    open={hasErrors}
+                    autoHideDuration={6000}
+                    onClose={() => setHasErrors(false)}
+                    message='Please fill in all the fields'
+                />
             </Stack>
 
         </div>
