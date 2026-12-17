@@ -165,7 +165,7 @@ export function PersonWords({nconst}) {
             {personWords.length > 0 ?
                 <div>
                     <h4>PERSON WORDS</h4>
-                    {personWords.map((p) => <PersonWord freqWord={p}/>)}
+                    {personWords.map((p) => <PersonWord key={p.word} freqWord={p}/>)}
                 </div>
                 : null }
         </div>
@@ -204,7 +204,7 @@ export function KnownFor({person}) {
         <div>
             {knownFor.length > 0 ?
                 <div>
-                    Known For: {knownFor.map((t) => <KnownForTitle title={t}/>)}
+                    Known For: {knownFor.map((t) => <KnownForTitle key={t.url} title={t}/>)}
                 </div>
                 : null }
         </div>
@@ -249,7 +249,7 @@ export function Credits({person}) {
                 <div>
                     <h4>CREDITS</h4>
                     <div className='cast'>
-                        {titles.map((t) => <CreditedTitle title={t}/>)}
+                        {titles.map((t) => <CreditedTitle key={t.url} title={t}/>)}
                     </div>
                 </div>
                 : null }
@@ -294,7 +294,7 @@ export function CoPlayers({person}) {
                 <div>
                     <h4>CO-STARS</h4>
                     <div className='cast'>
-                        {coPlayers.map((c) => <CoPlayer coPlayer={c}/>)}
+                        {coPlayers.map((c) => <CoPlayer key={c.url} coPlayer={c}/>)}
                     </div>
                 </div>
                 : null }
