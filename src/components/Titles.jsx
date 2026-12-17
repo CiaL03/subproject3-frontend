@@ -9,6 +9,7 @@ import Card from './Card.jsx';
 import { Link, useParams, useSearchParams} from 'react-router'
 import '../css/Titles.css'
 
+import Pagination from './Pagination.jsx';
 
 const URL = 'http://localhost:3000'
 
@@ -350,28 +351,11 @@ function Titles() {
         <div>
             {titles.length > 0 ?
                 <div className='cast'>{titles.map((t) => <Title key={t.url} title={t}/>)}</div> : <p>Loading</p>}
-
-            <p>Page {counter + 1}/{Math.ceil(total/20)}</p>
-            <button onClick={() => setCounter(prev(counter, Math.ceil(total/20)))}>Previous Page</button>
-            <button onClick={() => setCounter(next(counter, Math.ceil(total/20)))}>Next Page</button>
+            
+            {total > 20 && <Pagination counter={counter} setCounter={setCounter} total={total}/>}
+            
         </div>
     );
-}
-
-function next(counter, titles_len) {
-  if (counter === titles_len - 1) {
-    return 0;
-  } else {
-    return counter + 1;
-  }
-}
-
-function prev(counter, titles_len) {
-  if (counter === 0) {
-    return titles_len - 1;
-  } else {
-    return counter - 1;
-  }
 }
 
 export default Titles
