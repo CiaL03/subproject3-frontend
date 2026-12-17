@@ -15,7 +15,7 @@ import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUse
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 import { LogIn, LogOut, Register } from './components/Authenticator.jsx'
-import {getUser} from './api/users.js'
+import {getUser, logOut} from './api/users.js'
 import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 
@@ -42,7 +42,8 @@ function App() {
     setUser(data);
   }
 
-  function handleLogOut() {
+  async function handleLogOut() {
+    await logOut();
     localStorage.removeItem('userLink');
     setUserLink(null);
     setUser(null);
@@ -66,7 +67,7 @@ function App() {
   return (
       <Routes>
 
-        <Route path="/"   element={<Page user={uconst}/>} >
+        <Route path="/"   element={<Page user={uconst} onLogOut={handleLogOut}/>} >
 
           <Route index    element={<p>Home</p>} />
 
@@ -77,8 +78,7 @@ function App() {
           {/* Login routes */}
           <Route path="login" element={<Login onLogin={handleLogin}/>} />
           <Route path="register" element={<Register/>}/>
-          <Route path="logout" element={<LogOut/>}/>
-          
+        
           {/* User routes */}
           <Route path="users/:uconst" element={<UserOverview/>}/>
 
@@ -118,7 +118,7 @@ function App() {
 // TODO: Implement About page
 
 // What is shown on all pages
-function Page({user}) {
+function Page({user, onLogOut}) {
     return <>
         <Navbar expand="md">
 
@@ -158,9 +158,10 @@ function Page({user}) {
                     {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
                     <Nav>
                       {user ? 
-                        <Nav.Link as={NavLink} to={`/users/${user}`}>
-                          <AccountCircle fontSize='large' />
-                        </Nav.Link>
+                        <NavDropdown title={<AccountCircle fontSize='large' />}>
+                          <NavDropdown.Item as={NavLink} to={`/users/${user}`}>User Information</NavDropdown.Item>
+                          <NavDropdown.Item as={NavLink} onClick={onLogOut} to='/'>Log Out</NavDropdown.Item>
+                        </NavDropdown>
                         :
                         <Nav.Link as={NavLink} to="/login">Login</Nav.Link>}
                     </Nav>
