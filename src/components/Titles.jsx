@@ -102,7 +102,7 @@ function CastMember({member}) {
     return (
         <Link to={`/persons/${nconst}`}>
             <div>
-                <Card header={member.name} extra={member.role} id={nconst}/>
+                <Card header={member.name} extra={member.role} id={nconst} type={'person'}/>
             </div>
         </Link>
     )
