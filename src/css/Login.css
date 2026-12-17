@@ -2,6 +2,10 @@
     align-items: center;
 }
 
+.login-input {
+    width: 300px;
+}
+
 .login-page {
     display: flex;
     justify-content: center;
