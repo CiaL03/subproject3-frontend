@@ -3,11 +3,12 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import { useEffect, useState } from 'react';
-import { Box, TextField } from '@mui/material';
+import { Box, FormControlLabel, FormGroup, TextField } from '@mui/material';
 
 import '../css/Titles.css'
 
 import { Title } from './Titles';
+import { CheckBox } from '@mui/icons-material';
 
 const URL_api = 'http://localhost:3000/api/'
 
@@ -39,23 +40,57 @@ function SimpleSearch({searchedQuery}) {
     )
 }
 
+function StructuredStringSearch ({searchedQuery}) {
+    const [searchResult,    setSearchResults] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${URL_api}titles?title=${searchedQuery.title}&plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}`);
+                if(!res.ok) throw new Error('Error: ' + res.status);
+
+                const data = await res.json();
+                setSearchResults(data.items);
+            } catch (error) {
+                console.error('ERROR: ' + error.message)
+                return [];
+            }
+        } load();
+
+    }, [searchedQuery]);
+
+    return (
+        <div className='cast'>
+            {searchResult.map((r) => <Title key={r.url} title={r}/>)}
+        </div>
+    )
+}
+
 
 function Search() {
     const [searchType, setSearchType] = useState('');
     const [searchedQuery, setSearchedQuery] = useState('');
     const [searchInput,     setSearchInput] = useState('');
 
+    const [strcturedSearch, setStructuredSearch] = useState({title:'', person:'', character:'', plot:''});
+    const [structuredQuery, setStructuredQuery]  = useState(null);   
+
     const handleChange = (event) => {
         setSearchType(event.target.value);
     }
 
     const handleInputChange = (event) => {
+        console.log(event)
         setSearchInput(event.target.value);
     }
 
     function search(formData) {
         const query = formData.get('query');
         setSearchedQuery(query);
+    }
+
+    function searchStructured() {
+        setStructuredQuery(strcturedSearch);
     }
 
     return(
@@ -79,13 +114,30 @@ function Search() {
                 </Select>
             </FormControl>
 
-            <Box component='form' action={search} sx={{m:1, minWidth: 500}}>
-                <TextField name='query' label='Search' onChange={handleInputChange} value={searchInput} fullWidth/>
-                <button type='submit' variant='contained'>Search</button>
-            </Box>
+            {searchType === 20 ? 
+
+                <Box component='form' action={searchStructured} className='cast'>
+                    <TextField name='query' label='Title' onChange={(e) => setStructuredSearch({...strcturedSearch, title: e.target.value})} value={strcturedSearch.title} />
+                    <TextField name='query' label='Plot' onChange={(e) => setStructuredSearch({...strcturedSearch, plot: e.target.value})} value={strcturedSearch.plot} />
+                    <TextField name='query' label='Character' onChange={(e) => setStructuredSearch({...strcturedSearch, character: e.target.value})} value={strcturedSearch.character} />
+                    <TextField name='query' label='Person' onChange={(e) => setStructuredSearch({...strcturedSearch, person: e.target.value})} value={strcturedSearch.person} />
+                    <button type='submit' variant='contained'>Search</button>
+                </Box> 
+                
+                :   
+                
+                <Box component='form' action={search} sx={{m:1, minWidth: 500}}>
+                    <TextField name='query' label='Search' onChange={handleInputChange} value={searchInput} fullWidth/>
+                    <button type='submit' variant='contained'>Search</button>
+                </Box>
+            }            
 
 
-            {searchType === 10 && searchedQuery && <SimpleSearch searchedQuery={searchedQuery} />}
+            {searchType === 10 && searchedQuery   && <SimpleSearch searchedQuery={searchedQuery} />}
+
+            {searchType === 20 && structuredQuery && <StructuredStringSearch searchedQuery={structuredQuery} />}
+
+            
         </div>
     );
 }
