@@ -4,6 +4,7 @@ import PasswordIcon from '@mui/icons-material/Password';
 import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
+import ReplayIcon from '@mui/icons-material/Replay';
 
 import { useState } from "react";
 
@@ -17,23 +18,22 @@ function Login () {
     const [hasErrors,       setHasErrors]       = useState(false);
     
     async function handleClick () {
-        setHasErrors(false);
-
-        if(userLogin.password.trim() === '') {
-            setErrors({...errors, passwordError: 'Password cannot be empty'})
-            setHasErrors(true);
-        } else setErrors({...errors, passwordError: ''})
+        const newErrors = {usernameError: '', passwordError: ''};
 
         if(userLogin.username.trim() === '') {
-            setErrors({...errors, usernameError: 'Password cannot be empty'})
-            setHasErrors(true);
-        } else setErrors({...errors, usernameError: ''})
+           newErrors.usernameError = 'Username cannot be empty';
+        } 
 
-        if (hasErrors) alert('ERROR');
+        if(userLogin.password.trim() === '') {
+           newErrors.passwordError = 'Password cannot be empty';
+        } 
 
+        setErrors(newErrors);
+        setHasErrors(newErrors.usernameError !== '' || newErrors.passwordError !== '')
     }
     return (
         <div className="login-page">
+            <div style={{height: 500}}/>
             <Stack spacing={2} className="form-align">
                 <Stack direction="row" spacing={1} className="form-align">
                     <AccountCircle fontSize="large"/>
@@ -76,6 +76,7 @@ function Login () {
                 
                 <Stack direction='row' spacing={3} className="form-align">
                     <Button className='login-button-size' startIcon={<LoginIcon />} onClick={handleClick}> Log In</Button>
+                    <Button className='login-button-size' color="warning" startIcon={<ReplayIcon />} onClick={() => setUserLogin({username:'', password:''})}> Reset</Button>
                     <Link to={'/'}>
                         <Button className='login-button-size' color='error' startIcon={<CloseIcon />}>Cancel</Button>
                     </Link>
