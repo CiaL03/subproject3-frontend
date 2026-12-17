@@ -9,6 +9,8 @@ import '../css/Titles.css'
 
 import { Title } from './Titles';
 
+import { Person } from './Persons';
+
 const URL_api = 'http://localhost:3000/api/'
 
 
@@ -92,6 +94,60 @@ function KeyWordSearch ({searchedQuery, match}) {
     )
 }
 
+function ActorSearch ({searchedQuery, match}) {
+    const [searchResult,    setSearchResults] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${URL_api}persons?name=${searchedQuery}${match ? '&actorsOnly=true' : ''}`);
+                if(!res.ok) throw new Error('Error: ' + res.status);
+
+                const data = await res.json();
+                setSearchResults(data.items);
+            } catch (error) {
+                console.error('ERROR: ' + error.message)
+                return [];
+            }
+        } load();
+
+    }, [searchedQuery, match]);
+
+    return (
+        <div className='cast'>
+            {searchResult.map((r) => <Person key={r.url} person={r}/>)}
+        </div>
+    )
+}
+
+
+function WordToWordSearch ({searchedQuery, match}) {
+    const [searchResult,    setSearchResults] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${URL_api}related-words?words=${searchedQuery}`);
+                if(!res.ok) throw new Error('Error: ' + res.status);
+
+                const data = await res.json();
+                setSearchResults(data.items);
+            } catch (error) {
+                console.error('ERROR: ' + error.message)
+                return [];
+            }
+        } load();
+
+    }, [searchedQuery, match]);
+
+    return (
+        <div className='cast'>
+            {searchResult.map((r) => <Title key={r.url} title={r}/>)}
+        </div>
+    )
+}
+
+
 
 function Search() {
     const [searchType, setSearchType] = useState('');
@@ -165,8 +221,16 @@ function Search() {
 
             {searchType === 20 && structuredQuery && <StructuredStringSearch searchedQuery={structuredQuery} />}
 
+            {searchType === 30 && searchedQuery   && <ActorSearch searchedQuery={searchedQuery.split(' ').join(',')} match={''} />}
+
+            {searchType === 40 && searchedQuery   && <ActorSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'true'} />}
+
             {searchType === 50 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'all'} />}
+
             {searchType === 60 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'any'}/>}
+
+            {searchType === 60 && searchedQuery   && <WordToWordSearch searchedQuery={searchedQuery.split(' ').join(',')}/>}
+
             {searchType === 80 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'weighted'}/>}
 
             
