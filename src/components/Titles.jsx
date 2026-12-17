@@ -130,7 +130,7 @@ function Cast({credit}) {
     console.log(combinedPeople);
     return(
         <div className='cast'>
-            {combinedPeople.map((c) => <CastMember member={c}/>)}
+            {combinedPeople.map((c) => <CastMember key={c.url} member={c}/>)}
         </div>
     );
 
@@ -176,7 +176,7 @@ export function EpisodeOverview() {
 
     return (
         <div>
-            {episodes.map((e) => <Episode episode={e}/>)}
+            {episodes.map((e) => <Episode key={e.url} episode={e}/>)}
         </div>
     )
 }
@@ -228,7 +228,7 @@ function Seasons({title}) {
             {title.titleType === 'tvSeries' ?
                 <div>
                     <div>SEASONS</div>
-                    <div className='cast'>{titleSeasons.map((t) => <Season season={t}/>)}</div>
+                    <div className='cast'>{titleSeasons.map((t) => <Season key={t.url} season={t}/>)}</div>
                 </div> : null}
         </div>
     );
@@ -292,7 +292,7 @@ function SimilarTitles({title}) {
                         SIMILAR
                     </div>
                     <div className='cast'>
-                        {similarTitles.map((s) => <SimilarTitle title={s}/>)}
+                        {similarTitles.map((s) => <SimilarTitle key={s.url} title={s}/>)}
                     </div> 
                 </div>
                 : null }
