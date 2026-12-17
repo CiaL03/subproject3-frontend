@@ -100,9 +100,11 @@ function CastMember({member}) {
     const urlSplit = member.url.split('/');
     const nconst = urlSplit.pop();
     return (
-        <div>
-            <Card header={member.name} extra={member.role} id={nconst}/>
-        </div>
+        <Link to={`/persons/${nconst}`}>
+            <div>
+                <Card header={member.name} extra={member.role} id={nconst}/>
+            </div>
+        </Link>
     )
 }
 
