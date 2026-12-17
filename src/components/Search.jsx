@@ -9,7 +9,7 @@ import '../css/Titles.css'
 
 import { Title } from './Titles';
 
-import { Person } from './Persons';
+import { Person, PersonWord } from './Persons';
 
 const URL_api = 'http://localhost:3000/api/'
 
@@ -21,7 +21,7 @@ function SimpleSearch({searchedQuery}) {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL_api}titles?text=${searchedQuery}`);
+                const res = await fetch(`${URL_api}titles?text=${searchedQuery}`, { credentials: 'include'});
                 if(!res.ok) throw new Error('Error: ' + res.status);
 
                 const data = await res.json();
@@ -47,7 +47,9 @@ function StructuredStringSearch ({searchedQuery}) {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL_api}titles?title=${searchedQuery.title}&plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}`);
+                const res = await fetch(`${URL_api}titles?title=${searchedQuery.title}&plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}`,
+                            { credentials: 'include'}
+                );
                 if(!res.ok) throw new Error('Error: ' + res.status);
 
                 const data = await res.json();
@@ -74,7 +76,7 @@ function KeyWordSearch ({searchedQuery, match}) {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL_api}titles?keywords=${searchedQuery}&match=${match}`);
+                const res = await fetch(`${URL_api}titles?keywords=${searchedQuery}&match=${match}`, { credentials: 'include'});
                 if(!res.ok) throw new Error('Error: ' + res.status);
 
                 const data = await res.json();
@@ -100,7 +102,7 @@ function ActorSearch ({searchedQuery, match}) {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL_api}persons?name=${searchedQuery}${match ? '&actorsOnly=true' : ''}`);
+                const res = await fetch(`${URL_api}persons?name=${searchedQuery}${match ? '&actorsOnly=true' : ''}`, { credentials: 'include'});
                 if(!res.ok) throw new Error('Error: ' + res.status);
 
                 const data = await res.json();
@@ -127,7 +129,7 @@ function WordToWordSearch ({searchedQuery, match}) {
     useEffect(() => {
         async function load() {
             try {
-                const res = await fetch(`${URL_api}related-words?words=${searchedQuery}`);
+                const res = await fetch(`${URL_api}related-words?words=${searchedQuery}`, { credentials: 'include'});
                 if(!res.ok) throw new Error('Error: ' + res.status);
 
                 const data = await res.json();
@@ -142,7 +144,7 @@ function WordToWordSearch ({searchedQuery, match}) {
 
     return (
         <div className='cast'>
-            {searchResult.map((r) => <Title key={r.url} title={r}/>)}
+            {searchResult.map((r) => <PersonWord key={r.word} freqWord={r}/>)}
         </div>
     )
 }
@@ -221,15 +223,15 @@ function Search() {
 
             {searchType === 20 && structuredQuery && <StructuredStringSearch searchedQuery={structuredQuery} />}
 
-            {searchType === 30 && searchedQuery   && <ActorSearch searchedQuery={searchedQuery.split(' ').join(',')} match={''} />}
+            {searchType === 30 && searchedQuery   && <ActorSearch searchedQuery={searchedQuery} match={''} />}
 
-            {searchType === 40 && searchedQuery   && <ActorSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'true'} />}
+            {searchType === 40 && searchedQuery   && <ActorSearch searchedQuery={searchedQuery} match={'true'} />}
 
             {searchType === 50 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'all'} />}
 
             {searchType === 60 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'any'}/>}
 
-            {searchType === 60 && searchedQuery   && <WordToWordSearch searchedQuery={searchedQuery.split(' ').join(',')}/>}
+            {searchType === 70 && searchedQuery   && <WordToWordSearch searchedQuery={searchedQuery.split(' ').join(',')}/>}
 
             {searchType === 80 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'weighted'}/>}
 
