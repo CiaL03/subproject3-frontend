@@ -9,13 +9,14 @@ import ReplayIcon from '@mui/icons-material/Replay';
 import { useState } from "react";
 
 import '../css/Login.css'
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 function Login ({ onLogin }) {
     const [userLogin,       setUserLogin]       = useState({password: '', username: ''});
     const [errors,          setErrors]          = useState({usernameError: '', passwordError: ''});
     const [showPassword,    setShowPassword]    = useState(false);
     const [hasErrors,       setHasErrors]       = useState(false);
+    const navigate                              = useNavigate();
     
     async function handleClick () {
         const newErrors = {usernameError: '', passwordError: ''};
@@ -54,6 +55,7 @@ function Login ({ onLogin }) {
             console.log(data)
             onLogin(data.user);
             setUserLogin({username:'', password:''});
+            navigate('/');
         } catch (error) {
             console.error("Error :" + error.message);
         }
@@ -104,10 +106,7 @@ function Login ({ onLogin }) {
                 <Stack direction='row' spacing={3} className="form-align">
                     <Button className='login-button-size' startIcon={<LoginIcon />} onClick={handleClick}> Log In</Button>
                     <Button className='login-button-size' color="warning" startIcon={<ReplayIcon />} onClick={() => setUserLogin({username:'', password:''})}> Reset</Button>
-                    <Link to={'/'}>
-                        <Button className='login-button-size' color='error' startIcon={<CloseIcon />}>Cancel</Button>
-                    </Link>
-
+                    <Button className='login-button-size' color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
                 </Stack>
             </Stack>
             
