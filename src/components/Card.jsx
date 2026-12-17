@@ -1,24 +1,32 @@
 // Imports
-import { getImg } from '../api/tmdb';
+import { getPersonPoster, getTitlePoster } from '../api/tmdb';
 import '../css/Card.css'
 import { useEffect, useState } from 'react'
 
 const placeholder = '/img_not_found.png'
 
 
-function Card({img_src, header, extra, footnote, id}) {
+function Card({img_src, header, extra, footnote, id, type}) {
     const [src, setSrc] = useState(img_src);
+    let getImg = null;
+
+    if(type === 'person') getImg = getPersonPoster;
+    else getImg = getTitlePoster;
 
     async function handleError() {
+        if (src === placeholder) return;
+
         const img_url = await getImg(id);
-        setSrc(img_url || placeholder);
+
+        if (img_url !== null && img_url !== src) setSrc(img_url);
+        else setSrc(placeholder);
     }
 
     useEffect(() => {
         if(!img_src){
             getImg(id).then(img_url => setSrc(img_url || placeholder));
         }
-    }, [img_src, id]);
+    }, [img_src, id, getImg]);
 
     return(
         <div className="card">
