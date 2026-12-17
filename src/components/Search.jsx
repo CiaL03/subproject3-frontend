@@ -10,6 +10,7 @@ import '../css/Titles.css'
 
 function Search() {
     const [searchType, setSearchType] = useState('');
+    const [searchedQuery, setSearchedQuery] = useState('');
 
     const handleChange = (event) => {
         setSearchType(event.target.value);
@@ -17,7 +18,7 @@ function Search() {
 
     function search(formData) {
         const query = formData.get('query');
-        alert(`You searched for '${query}'`);
+        setSearchedQuery(query);
     }
     return(
         <div className='cast'>
