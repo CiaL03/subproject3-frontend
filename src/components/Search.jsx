@@ -66,6 +66,33 @@ function StructuredStringSearch ({searchedQuery}) {
 }
 
 
+function KeyWordSearch ({searchedQuery, match}) {
+    const [searchResult,    setSearchResults] = useState([]);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${URL_api}titles?keywords=${searchedQuery}&match=${match}`);
+                if(!res.ok) throw new Error('Error: ' + res.status);
+
+                const data = await res.json();
+                setSearchResults(data.items);
+            } catch (error) {
+                console.error('ERROR: ' + error.message)
+                return [];
+            }
+        } load();
+
+    }, [searchedQuery, match]);
+
+    return (
+        <div className='cast'>
+            {searchResult.map((r) => <Title key={r.url} title={r}/>)}
+        </div>
+    )
+}
+
+
 function Search() {
     const [searchType, setSearchType] = useState('');
     const [searchedQuery, setSearchedQuery] = useState('');
@@ -137,6 +164,10 @@ function Search() {
             {searchType === 10 && searchedQuery   && <SimpleSearch searchedQuery={searchedQuery} />}
 
             {searchType === 20 && structuredQuery && <StructuredStringSearch searchedQuery={structuredQuery} />}
+
+            {searchType === 50 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'all'} />}
+            {searchType === 60 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'any'}/>}
+            {searchType === 80 && searchedQuery   && <KeyWordSearch searchedQuery={searchedQuery.split(' ').join(',')} match={'weighted'}/>}
 
             
         </div>
