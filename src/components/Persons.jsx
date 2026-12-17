@@ -7,6 +7,7 @@ import Tooltip from '@mui/joy/Tooltip';
 
 import Card from './Card.jsx';
 import '../css/Persons.css'
+import Pagination from './Pagination.jsx';
 
 
 const API = `http://localhost:3000/api/persons`;
@@ -140,7 +141,7 @@ function PersonWord({freqWord}) {
     );
 }
 
-function PersonWords({nconst}) {
+export function PersonWords({nconst}) {
     const [ personWords, setPersonWords ] = useState([]);
 
     useEffect(() => {
@@ -360,28 +361,10 @@ export function Persons() {
         <div>
             {persons.length > 0 ?
                 <div className='cast'>{persons.map((p) => <Person key={p.url} person={p}/>)}</div> : <p>Loading</p>}
-
-            <p>Page {counter + 1}/{Math.ceil(total/20)}</p>
-            <button onClick={() => setCounter(prev(counter, Math.ceil(total/20)))}>Previous Page</button>
-            <button onClick={() => setCounter(next(counter, Math.ceil(total/20)))}>Next Page</button>
+                {total > 20 && <Pagination counter={counter} setCounter={setCounter} total={total}/>}
+                
         </div>
     );
-}
-
-function next(counter, persons_len) {
-  if (counter === persons_len - 1) {
-    return 0;
-  } else {
-    return counter + 1;
-  }
-}
-
-function prev(counter, persons_len) {
-  if (counter === 0) {
-    return persons_len - 1;
-  } else {
-    return counter - 1;
-  }
 }
 
 // export default Persons
