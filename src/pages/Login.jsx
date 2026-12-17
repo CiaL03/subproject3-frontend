@@ -30,6 +30,33 @@ function Login () {
 
         setErrors(newErrors);
         setHasErrors(newErrors.usernameError !== '' || newErrors.passwordError !== '')
+
+        if(hasErrors) return;
+
+        try {
+            const res = await fetch(`http://localhost:3000/api/auth/token`, {
+                    method:         'POST',
+                    headers:        {'Content-Type': 'application/json'},
+                    credentials:    'include',
+                    body:           JSON.stringify({ username: userLogin.username, password: userLogin.password})
+                });
+            if (!res.ok) {
+                if (res.status === 401) {
+                    setErrors('Wrong username or password');
+                } else {
+                    const data = await res.json();
+                    alert(data.message);
+                }
+                return;
+            }
+
+            const data = await res.json();
+            console.log(data)
+            onLogin(data.user);
+            setUserLogin({username:'', password:''});
+        } catch (error) {
+            console.error("Error :" + error.message);
+        }
     }
     return (
         <div className="login-page">
