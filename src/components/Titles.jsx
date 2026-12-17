@@ -303,12 +303,12 @@ function SimilarTitles({title}) {
 /*              Browsing             */
 
 // Specific title card
-function Title({title}) {
+export function Title({title}) {
     const titleUrlSplit = title.url.split('/');
     const tconst = titleUrlSplit.pop();
     let years = `${title.startYear}`;
 
-    if (title.endYear !== null) {
+    if (title.endYear) {
         years = `${title.startYear} - ${title.endYear}`;
     }
     return (
