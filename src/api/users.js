@@ -15,3 +15,11 @@ export async function getUser(user_path) {
     }
     
 }
+
+export async function logOut() {
+
+    await fetch(`http://localhost:3000/api/auth/token`, {
+        method:         'DELETE',
+        credentials:    'include'});
+
+}
