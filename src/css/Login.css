@@ -2,10 +2,8 @@
     align-items: center;
 }
 
-.login-box {
-    width: 500px;
-    height: 500px;
-    border-radius: 4px;
-    background-color: blue;
+.login-page {
+    display: flex;
+    justify-content: center;
     align-items: center;
 }
