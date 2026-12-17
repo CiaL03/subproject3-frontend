@@ -101,6 +101,8 @@ function App() {
           {/* <Route path="persons/:nconst/titles" element={<Credits/>} /> */}
           {/* <Route path="persons/:nconst/co-players" element={<CoPlayers/>} /> */}
 
+          <Route path='search' element={<Search />}/>
+
         </Route>
 
       </Routes>
@@ -141,14 +143,11 @@ function Page() {
 
                         </NavDropdown>
 
+                        <Nav.Link as={NavLink} to="/search">Search</Nav.Link>
+
                     </Nav>
 
-                    <Form inline>
-                      <Form.Control
-                        type="text"
-                        placeholder="Search"
-                      />
-                    </Form>
+                   
 
                     {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
                     <Nav>
