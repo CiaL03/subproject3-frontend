@@ -17,7 +17,7 @@ function UserPage({ user }) {
                 <h2>Hello, {user.firstName.charAt(0).toUpperCase() + user.firstName.slice(1)}!</h2>
 
                 <Tabs defaultActiveKey={"user-info"} >
-                    <Tab eventKey={"user-info"} title="User Information">
+                    <Tab eventKey={"user-info"} title={<><i class="bi bi-person-fill" style={{ fontsize: 24}}></i> User Info</>}>
                         <Stack gap={5}>
                             <div style={{width: 300}}></div>
 
@@ -35,11 +35,18 @@ function UserPage({ user }) {
                                         
                         </Stack>
                     </Tab>
-                    <Tab variant="contained" icon={<i className="bi bi-person-fill"   style={{ fontsize: 24}}/>} label='Your information'/>
-                    <Tab variant="contained" icon={<i className="bi bi-star-fill"     style={{ fontsize: 24}}/>} label='Ratings'/>
-                    <Tab variant="contained" icon={<i className="bi bi-bookmark-fill" style={{ fontsize: 24}}/>} label='Bookmarks'/>
-                    <Tab variant="contained" icon={<i className="bi bi-clock-history" style={{ fontsize: 24}}/>} label='History'/>
-                    <Tab variant="contained" icon={<i className="bi bi-gear-fill"     style={{ fontsize: 24}}/>} label='Settings'/>
+                    <Tab eventKey={"ratings"}   title={<><i class="bi bi-star-fill"     style={{ fontsize: 24}}></i> Ratings</>}>
+                        <p>RATINGS</p>
+                    </Tab>
+                    <Tab eventKey={"bookmarks"}   title={<><i class="bi bi-bookmark-fill" style={{ fontsize: 24}}></i> Bookmarks</>}>
+                        <p>RATINGS</p>
+                    </Tab>
+                    <Tab eventKey={"history"}   title={<><i class="bi bi-clock-history" style={{ fontsize: 24}}></i> History</>}>
+                        <p>RATINGS</p>
+                    </Tab>
+                    <Tab eventKey={"settings"}   title={<><i class="bi bi-gear-fill"     style={{ fontsize: 24}}></i> Settings</>}>
+                        <p>RATINGS</p>
+                    </Tab>
                 </Tabs> 
                 
 
