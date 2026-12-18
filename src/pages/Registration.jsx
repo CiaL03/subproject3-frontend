@@ -4,6 +4,7 @@ import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
 import ReplayIcon from '@mui/icons-material/Replay';
+import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline';
 
 import { useState } from "react";
 
@@ -160,10 +161,12 @@ function Registration () {
                 </Stack>
 
                 <Stack direction='row' spacing={3} className="register-form-align" >
-                    <Button startIcon={<LoginIcon />} onClick={handleClick}>Register</Button>
-                    <Button color="warning" startIcon={<ReplayIcon />} onClick={handleReset}> Reset</Button>
-                    <Button color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
+                    <Button variant="contained" startIcon={<LoginIcon />} onClick={handleClick}>Register</Button>
+                    <Button variant="contained" color="warning" startIcon={<ReplayIcon />} onClick={handleReset}> Reset</Button>
+                    <Button variant="contained" color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
                 </Stack>
+
+                <Button variant="contained" startIcon={<DriveFileRenameOutlineIcon />} onClick={() => {navigate('/login')}}>Already a User ? Log In...</Button>
             </Stack>
             
             <Snackbar 
