@@ -23,13 +23,13 @@ function Registration () {
 
         if(newUser.firstName.trim() === '') newErrors.firstNameError = 'First Name cannot be empty';
 
-        if(newUser.lastName.trim() === '') newErrors.lastNameError = 'Last Name cannot be empty';
+        if(newUser.lastName.trim() === '')  newErrors.lastNameError = 'Last Name cannot be empty';
 
-        if(newUser.username.trim() === '') newErrors.usernameError = 'Last Name cannot be empty';
+        if(newUser.username.trim() === '')  newErrors.usernameError = 'Last Name cannot be empty';
 
-        if(newUser.email.trim() === '') newErrors.emailError = 'Last Name cannot be empty';
+        if(newUser.email.trim() === '')     newErrors.emailError = 'Last Name cannot be empty';
 
-        if(newUser.password.trim() === '') newErrors.passwordError = 'Last Name cannot be empty';
+        if(newUser.password.trim() === '')  newErrors.passwordError = 'Last Name cannot be empty';
 
 
         setErrors(newErrors);
@@ -66,10 +66,46 @@ function Registration () {
     }
     return (
         <div>
-            <div style={{height: 500}}/>
+            <h1>REGISTER</h1>
+            <div />
             <Stack spacing={2} >
+                <Stack spacing={2}>
+                    <Stack direction="row" spacing={1}>
+                        <OutlinedInput 
+                            required
+                            id='register-firsName'
+                            type="text"
+                            placeholder="First Name..."
+                            value={newUser.firstName}
+                            onChange={(c) => setNewUser({...newUser, firstName: c.target.value})}
+                            error={errors.firstNameError !== ''}
+                        />
+
+                        <OutlinedInput 
+                            required
+                            id='register-lastName'
+                            type="text"
+                            placeholder="Last Name..."
+                            value={newUser.lastName}
+                            onChange={(c) => setNewUser({...newUser, lastName: c.target.value})}
+                            error={errors.lastNameError !== ''}
+                        />
+                    </Stack>
+
+                    
+                </Stack>
+
+                <OutlinedInput 
+                    required
+                    id='register-email'
+                    type="text"
+                    placeholder="Email..."
+                    value={newUser.email}
+                    onChange={(c) => setNewUser({...newUser, email: c.target.value})}
+                    error={errors.emailError !== ''}
+                />
+
                 <Stack direction="row" spacing={1}>
-                    <AccountCircle fontSize="large"/>
                     <OutlinedInput 
                         required
                         id='register-username'
@@ -79,10 +115,7 @@ function Registration () {
                         onChange={(c) => setNewUser({...newUser, username: c.target.value})}
                         error={errors.usernameError !== ''}
                     />
-                </Stack>
 
-                <Stack direction="row" spacing={1} >
-                    <PasswordIcon fontSize="large"/>
                     <OutlinedInput 
                         required
                         id="login-password"
@@ -102,14 +135,18 @@ function Registration () {
                                 >
                                 {showPassword ? <VisibilityOff /> : <Visibility />}
                                 </IconButton>
-                            </InputAdornment>
-                        }/> 
+                            </InputAdornment>}
+                    /> 
+                </Stack>
+
+                <Stack direction="row" spacing={1} >
+                    
                 </Stack>
 
                 
                 <Stack direction='row' spacing={3} >
                     <Button startIcon={<LoginIcon />} onClick={handleClick}>Register</Button>
-                    <Button color="warning" startIcon={<ReplayIcon />} onClick={() => setNewUser({username:'', password:''})}> Reset</Button>
+                    <Button color="warning" startIcon={<ReplayIcon />} onClick={() => setNewUser({firstName:'', lastName:'', username:'', email:'', password:""})}> Reset</Button>
                     <Button color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
                 </Stack>
             </Stack>
