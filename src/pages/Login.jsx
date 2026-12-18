@@ -5,6 +5,7 @@ import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
 import ReplayIcon from '@mui/icons-material/Replay';
+import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline';
 
 import { useState } from "react";
 
@@ -62,8 +63,8 @@ function Login ({ onLogin }) {
     }
     return (
         <div className="login-page">
-            <div style={{height: 500}}/>
             <Stack spacing={2} className="form-align">
+                <h1 className="login-title">LOG IN</h1>
                 <Stack direction="row" spacing={1} className="form-align">
                     <AccountCircle fontSize="large"/>
                     <OutlinedInput className="login-input"
@@ -103,11 +104,13 @@ function Login ({ onLogin }) {
                 </Stack>
 
                 
-                <Stack direction='row' spacing={3} className="form-align">
-                    <Button className='login-button-size' startIcon={<LoginIcon />} onClick={handleClick}> Log In</Button>
-                    <Button className='login-button-size' color="warning" startIcon={<ReplayIcon />} onClick={() => setUserLogin({username:'', password:''})}> Reset</Button>
-                    <Button className='login-button-size' color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
+                <Stack direction='row' spacing={2} className="form-align">
+                    <Button variant="contained" className='login-button-size' startIcon={<LoginIcon />} onClick={handleClick}> Log In</Button>
+                    <Button variant="contained" className='login-button-size' color="warning" startIcon={<ReplayIcon />} onClick={() => setUserLogin({username:'', password:''})}> Reset</Button>
+                    <Button variant="contained" className='login-button-size' color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
                 </Stack>
+
+                <Button variant="contained" startIcon={<DriveFileRenameOutlineIcon />} onClick={() => {navigate('/register')}}>Not a User yet ? Register now...</Button>
             </Stack>
             
             <Snackbar 
