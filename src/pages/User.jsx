@@ -1,5 +1,5 @@
 
-import { Stack, Tabs, Tab } from "@mui/material";
+import { Stack, Tabs, Tab } from 'react-bootstrap'
 import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from "react";
 
