@@ -1,11 +1,8 @@
 
 import { Stack, Tabs, Tab } from "@mui/material";
-import PersonIcon from '@mui/icons-material/Person';
-import StarIcon from '@mui/icons-material/Star';
-import BookmarkIcon from '@mui/icons-material/Bookmark';
-import HistoryIcon from '@mui/icons-material/History';
-import SettingsIcon from '@mui/icons-material/Settings';
+import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from "react";
+
 function UserPage({ user }) {
     
     const [value,   setValue]   = useState(0);
@@ -22,13 +19,13 @@ function UserPage({ user }) {
                         alignItems: "center",
             }}>
                 <h2>Hello, {user.firstName.charAt(0).toUpperCase() + user.firstName.slice(1)}!</h2>
-                <Tabs  value={value} onChange={(event, newValue) => {setValue(newValue)}} fullwidth>
-                    <Tab variant="contained" icon={<PersonIcon />} label='Your information'/>
-                    <Tab variant="contained" icon={<StarIcon />} label='Ratings'/>
-                    <Tab variant="contained" icon={<BookmarkIcon />} label='Bookmarks'/>
-                    <Tab variant="contained" icon={<HistoryIcon />} label='History'/>
-                    <Tab variant="contained"icon={<SettingsIcon />} label='Settings'/>
-                </Tabs>
+                <Tabs  value={value} onChange={(event, newValue) => {setValue(newValue)}} >
+                    <Tab variant="contained" icon={<i className="bi bi-person-fill"   style={{ fontsize: 24}}/>} label='Your information'/>
+                    <Tab variant="contained" icon={<i className="bi bi-star-fill"     style={{ fontsize: 24}}/>} label='Ratings'/>
+                    <Tab variant="contained" icon={<i className="bi bi-bookmark-fill" style={{ fontsize: 24}}/>} label='Bookmarks'/>
+                    <Tab variant="contained" icon={<i className="bi bi-clock-history" style={{ fontsize: 24}}/>} label='History'/>
+                    <Tab variant="contained" icon={<i className="bi bi-gear-fill"     style={{ fontsize: 24}}/>} label='Settings'/>
+                </Tabs> 
                 
                 {value === 0 &&
                     <Stack spacing={5}>
