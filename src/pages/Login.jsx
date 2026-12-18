@@ -1,8 +1,7 @@
-import { InputAdornment, OutlinedInput, Stack, IconButton, Button } from "@mui/material";
+import { InputAdornment, OutlinedInput, Stack, IconButton, Button, Snackbar } from "@mui/material";
 import { AccountCircle, Visibility, VisibilityOff } from '@mui/icons-material';
 import PasswordIcon from '@mui/icons-material/Password';
 import LoginIcon from '@mui/icons-material/Login';
-import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
 import ReplayIcon from '@mui/icons-material/Replay';
 import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline';
@@ -10,7 +9,7 @@ import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutli
 import { useState } from "react";
 
 import '../css/Login.css'
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function Login ({ onLogin }) {
     const [userLogin,       setUserLogin]       = useState({password: '', username: ''});
@@ -64,7 +63,7 @@ function Login ({ onLogin }) {
     return (
         <div className="login-page">
             <Stack spacing={2} className="form-align">
-                <h1 className="login-title">LOG IN</h1>
+                <h1 >LOG IN</h1>
                 <Stack direction="row" spacing={1} className="form-align">
                     <AccountCircle fontSize="large"/>
                     <OutlinedInput className="login-input"
