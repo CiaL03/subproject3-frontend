@@ -1,4 +1,4 @@
-import { InputAdornment, OutlinedInput, Stack, IconButton, Button, FormControl, InputLabel, FormHelperText } from "@mui/material";
+import { InputAdornment, OutlinedInput, Stack, IconButton, Button, FormControl, FormLabel, FormHelperText } from "@mui/material";
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
@@ -17,9 +17,13 @@ function Registration () {
     const [hasErrors,       setHasErrors]       = useState(false);
     const navigate                              = useNavigate();
     
+    function handleReset () {
+        setNewUser({firstName:'', lastName:'', username:'', email:'', password:""});
+        setErrors({firstNameError: '', lastNameError: '', usernameError: '', emailError: '', passwordError: ''});
+    }
     async function handleClick () {
-        const newErrors = {firstNameError: '', lastNameError: '', usernameError: '', emailError: '', passwordError: ''};
-
+        const newErrors     = {firstNameError: '', lastNameError: '', usernameError: '', emailError: '', passwordError: ''};
+        
         if(newUser.firstName.trim() === '') newErrors.firstNameError    = 'First Name cannot be empty';
 
         if(newUser.lastName.trim() === '')  newErrors.lastNameError     = 'Last Name cannot be empty';
@@ -32,11 +36,13 @@ function Registration () {
 
 
         setErrors(newErrors);
-        setHasErrors(newErrors.firstNameError !== '' ||  newErrors.lastNameError !== '' || 
-                    newErrors.usernameError   !== '' ||  newErrors.passwordError !== '' ||
-                    newErrors.emailError      !== '')
+        const checkErrors   =   newErrors.firstNameError  !== '' ||  newErrors.lastNameError !== '' || 
+                                newErrors.usernameError   !== '' ||  newErrors.passwordError !== '' ||
+                                newErrors.emailError      !== ''
 
-        if(hasErrors) return;
+        setHasErrors(checkErrors)
+
+        if(checkErrors) return;
 
         try {
             const res = await fetch(`http://localhost:3000/api/users`, {
@@ -71,8 +77,8 @@ function Registration () {
                
                 <Stack direction="row" spacing={2} >
 
-                    <FormControl  error={errors.firstNameError !== ''} className="register-form-size-small">
-                        <InputLabel required htmlFor='register-firsName'>First Name</InputLabel>
+                    <FormControl required  error={errors.firstNameError !== ''} className="register-form-size-small">
+                        <FormLabel  htmlFor='register-firsName'>First Name</FormLabel>
                         <OutlinedInput 
                             id='register-firsName'
                             type="text"
@@ -84,7 +90,7 @@ function Registration () {
                     </FormControl>
 
                     <FormControl  error={errors.lastNameError !== ''} className="register-form-size-small">
-                        <InputLabel required htmlFor='register-lastName'>Last Name</InputLabel>
+                        <FormLabel required htmlFor='register-lastName'>Last Name</FormLabel>
                         <OutlinedInput 
                             id='register-lastName'
                             type="text"
@@ -100,7 +106,7 @@ function Registration () {
 
                     
                 <FormControl  error={errors.emailError !== ''}>
-                        <InputLabel required htmlFor='register-email'>Email</InputLabel>
+                        <FormLabel required htmlFor='register-email'>Email</FormLabel>
                         <OutlinedInput fullWidth
                             id='register-email'
                             type="text"
@@ -115,7 +121,7 @@ function Registration () {
 
                 <Stack direction="row" spacing={1}>
                     <FormControl  error={errors.usernameError !== ''} className="register-form-size-small">
-                        <InputLabel required htmlFor='register-username'>Username</InputLabel>
+                        <FormLabel required htmlFor='register-username'>Username</FormLabel>
                         <OutlinedInput 
                             id='register-username'
                             type="text"
@@ -127,7 +133,7 @@ function Registration () {
                     </FormControl>
 
                     <FormControl  error={errors.passwordError !== ''} className="register-form-size-small">
-                        <InputLabel required htmlFor='register-password'>Password</InputLabel>
+                        <FormLabel required htmlFor='register-password'>Password</FormLabel>
                         <OutlinedInput
                             id="register-password"
                             placeholder="Enter Password..."
@@ -155,7 +161,7 @@ function Registration () {
 
                 <Stack direction='row' spacing={3} className="register-form-align" >
                     <Button startIcon={<LoginIcon />} onClick={handleClick}>Register</Button>
-                    <Button color="warning" startIcon={<ReplayIcon />} onClick={() => setNewUser({firstName:'', lastName:'', username:'', email:'', password:""})}> Reset</Button>
+                    <Button color="warning" startIcon={<ReplayIcon />} onClick={handleReset}> Reset</Button>
                     <Button color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
                 </Stack>
             </Stack>
