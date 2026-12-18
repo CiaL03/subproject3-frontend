@@ -1,4 +1,4 @@
-import { InputAdornment, OutlinedInput, Stack, IconButton, Button, FormLabel, InputLabel, FormHelperText } from "@mui/material";
+import { InputAdornment, OutlinedInput, Stack, IconButton, Button, FormControl, InputLabel, FormHelperText } from "@mui/material";
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
@@ -48,7 +48,7 @@ function Registration () {
             if (!res.ok){
 
                 if (res.status === 409) {
-                    setErrors({...newErrors, usernameError: 'Username or email already taken', passwordError: 'Username or email already taken'});
+                    setErrors({...newErrors, usernameError: 'Username or email already taken', emailError: 'Username or email already taken'});
                 } else {
                     const data = await res.json();
                     alert(data.message)
@@ -70,76 +70,87 @@ function Registration () {
                 <h1 className="register-title">REGISTER</h1>
                
                 <Stack direction="row" spacing={2} >
-                    <FormLabel htmlFor="register-firsName">
-                        <InputLabel htmlFor='registration-firstName'>First Name</InputLabel>
-                        <OutlinedInput className="register-form-size-small"
-                            required
+
+                    <FormControl  error={errors.firstNameError !== ''} className="register-form-size-small">
+                        <InputLabel required htmlFor='register-firsName'>First Name</InputLabel>
+                        <OutlinedInput 
                             id='register-firsName'
                             type="text"
                             placeholder="First Name..."
                             value={newUser.firstName}
                             onChange={(c) => setNewUser({...newUser, firstName: c.target.value})}
-                            error={errors.firstNameError !== ''}
                         />
-                        {errors.firstNameError && <FormHelperText>{errors.emailError}</FormHelperText>}
-                    </FormLabel>
+                        {errors.firstNameError && <FormHelperText>{errors.firstNameError}</FormHelperText>}
+                    </FormControl>
 
-                    <OutlinedInput className="register-form-size-small"
-                        required
-                        id='register-lastName'
-                        type="text"
-                        placeholder="Last Name..."
-                        value={newUser.lastName}
-                        onChange={(c) => setNewUser({...newUser, lastName: c.target.value})}
-                        error={errors.lastNameError !== ''}
-                    />
+                    <FormControl  error={errors.lastNameError !== ''} className="register-form-size-small">
+                        <InputLabel required htmlFor='register-lastName'>Last Name</InputLabel>
+                        <OutlinedInput 
+                            id='register-lastName'
+                            type="text"
+                            placeholder="Last Name..."
+                            value={newUser.lastName}
+                            onChange={(c) => setNewUser({...newUser, lastName: c.target.value})}
+                        />
+                        {errors.lastNameError && <FormHelperText>{errors.lastNameError}</FormHelperText>}
+                    </FormControl>
+
+                    
                 </Stack>
 
                     
-          
+                <FormControl  error={errors.emailError !== ''}>
+                        <InputLabel required htmlFor='register-email'>Email</InputLabel>
+                        <OutlinedInput fullWidth
+                            id='register-email'
+                            type="text"
+                            placeholder="Email..."
+                            value={newUser.email}
+                            onChange={(c) => setNewUser({...newUser, email: c.target.value})}
+                        />
+                        {errors.emailError && <FormHelperText>{errors.emailError}</FormHelperText>}
+                    </FormControl>
 
-                <OutlinedInput 
-                    required
-                    id='register-email'
-                    type="text"
-                    placeholder="Email..."
-                    value={newUser.email}
-                    onChange={(c) => setNewUser({...newUser, email: c.target.value})}
-                    error={errors.emailError !== ''}
-                />
+                
 
                 <Stack direction="row" spacing={1}>
-                    <OutlinedInput className="register-form-size-small"
-                        required
-                        id='register-username'
-                        type="text"
-                        placeholder="Enter Username..."
-                        value={newUser.username}
-                        onChange={(c) => setNewUser({...newUser, username: c.target.value})}
-                        error={errors.usernameError !== ''}
-                    />
+                    <FormControl  error={errors.usernameError !== ''} className="register-form-size-small">
+                        <InputLabel required htmlFor='register-username'>Username</InputLabel>
+                        <OutlinedInput 
+                            id='register-username'
+                            type="text"
+                            placeholder="Username..."
+                            value={newUser.username}
+                            onChange={(c) => setNewUser({...newUser, username: c.target.value})}
+                        />
+                        {errors.usernameError && <FormHelperText>{errors.usernameError}</FormHelperText>}
+                    </FormControl>
 
-                    <OutlinedInput className="register-form-size-small"
-                        required
-                        id="login-password"
-                        placeholder="Enter Password..."
-                        type={showPassword ? 'text' : 'password'}
-                        value={newUser.password}
-                        onChange={(c) => setNewUser({...newUser, password: c.target.value})}
-                        error={errors.passwordError !== ''}
-                        endAdornment= {
-                            <InputAdornment position="end">
-                                <IconButton
-                                aria-label={
-                                    showPassword ? 'hide the password' : 'display the password'
-                                }
-                                onClick={() => setShowPassword(!showPassword)}
-                                edge="end"
-                                >
-                                {showPassword ? <VisibilityOff /> : <Visibility />}
-                                </IconButton>
-                            </InputAdornment>}
-                    /> 
+                    <FormControl  error={errors.passwordError !== ''} className="register-form-size-small">
+                        <InputLabel required htmlFor='register-password'>Password</InputLabel>
+                        <OutlinedInput
+                            id="register-password"
+                            placeholder="Enter Password..."
+                            type={showPassword ? 'text' : 'password'}
+                            value={newUser.password}
+                            onChange={(c) => setNewUser({...newUser, password: c.target.value})}
+                            endAdornment= {
+                                <InputAdornment position="end">
+                                    <IconButton
+                                    aria-label={
+                                        showPassword ? 'hide the password' : 'display the password'
+                                    }
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    edge="end"
+                                    >
+                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                    </IconButton>
+                                </InputAdornment>}
+                        /> 
+                        {errors.passwordError && <FormHelperText>{errors.passwordError}</FormHelperText>}
+                    </FormControl>
+                    
+                    
                 </Stack>
 
                 <Stack direction='row' spacing={3} className="register-form-align" >
