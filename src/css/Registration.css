@@ -1,0 +1,13 @@
+.register-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-form-align {
+    justify-content: center;
+}
+
+.register-form-size-small {
+    width: 225px;
+}
