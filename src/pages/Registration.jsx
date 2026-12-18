@@ -1,4 +1,4 @@
-import { InputAdornment, OutlinedInput, Stack, IconButton, Button } from "@mui/material";
+import { InputAdornment, OutlinedInput, Stack, IconButton, Button, FormLabel, InputLabel, FormHelperText } from "@mui/material";
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
@@ -65,12 +65,13 @@ function Registration () {
     }
     return (
         <div className="register-page ">
-            
-            <div />
-            <Stack spacing={2} >
-                <h1>REGISTER</h1>
-                <Stack spacing={2}>
-                    <Stack direction="row" spacing={2} className="register-form-align">
+    
+            <Stack spacing={2} className="register-form-align">
+                <h1 className="register-title">REGISTER</h1>
+               
+                <Stack direction="row" spacing={2} >
+                    <FormLabel htmlFor="register-firsName">
+                        <InputLabel htmlFor='registration-firstName'>First Name</InputLabel>
                         <OutlinedInput className="register-form-size-small"
                             required
                             id='register-firsName'
@@ -80,20 +81,22 @@ function Registration () {
                             onChange={(c) => setNewUser({...newUser, firstName: c.target.value})}
                             error={errors.firstNameError !== ''}
                         />
+                        {errors.firstNameError && <FormHelperText>{errors.emailError}</FormHelperText>}
+                    </FormLabel>
 
-                        <OutlinedInput className="register-form-size-small"
-                            required
-                            id='register-lastName'
-                            type="text"
-                            placeholder="Last Name..."
-                            value={newUser.lastName}
-                            onChange={(c) => setNewUser({...newUser, lastName: c.target.value})}
-                            error={errors.lastNameError !== ''}
-                        />
-                    </Stack>
+                    <OutlinedInput className="register-form-size-small"
+                        required
+                        id='register-lastName'
+                        type="text"
+                        placeholder="Last Name..."
+                        value={newUser.lastName}
+                        onChange={(c) => setNewUser({...newUser, lastName: c.target.value})}
+                        error={errors.lastNameError !== ''}
+                    />
+                </Stack>
 
                     
-                </Stack>
+          
 
                 <OutlinedInput 
                     required
@@ -106,7 +109,7 @@ function Registration () {
                 />
 
                 <Stack direction="row" spacing={1}>
-                    <OutlinedInput 
+                    <OutlinedInput className="register-form-size-small"
                         required
                         id='register-username'
                         type="text"
@@ -116,7 +119,7 @@ function Registration () {
                         error={errors.usernameError !== ''}
                     />
 
-                    <OutlinedInput 
+                    <OutlinedInput className="register-form-size-small"
                         required
                         id="login-password"
                         placeholder="Enter Password..."
@@ -139,12 +142,7 @@ function Registration () {
                     /> 
                 </Stack>
 
-                <Stack direction="row" spacing={1} >
-                    
-                </Stack>
-
-                
-                <Stack direction='row' spacing={3} >
+                <Stack direction='row' spacing={3} className="register-form-align" >
                     <Button startIcon={<LoginIcon />} onClick={handleClick}>Register</Button>
                     <Button color="warning" startIcon={<ReplayIcon />} onClick={() => setNewUser({firstName:'', lastName:'', username:'', email:'', password:""})}> Reset</Button>
                     <Button color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
