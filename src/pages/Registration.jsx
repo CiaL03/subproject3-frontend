@@ -64,7 +64,7 @@ function Registration () {
             }
             
             setNewUser({firstName:'', lastName:'', username:'', email:'', password:''});
-            navigate('/');
+            navigate('/login');
         } catch (error) {
             console.error("Error :" + error.message);
         }
@@ -89,8 +89,8 @@ function Registration () {
                         {errors.firstNameError && <FormHelperText>{errors.firstNameError}</FormHelperText>}
                     </FormControl>
 
-                    <FormControl  error={errors.lastNameError !== ''} className="register-form-size-small">
-                        <FormLabel required htmlFor='register-lastName'>Last Name</FormLabel>
+                    <FormControl required error={errors.lastNameError !== ''} className="register-form-size-small">
+                        <FormLabel  htmlFor='register-lastName'>Last Name</FormLabel>
                         <OutlinedInput 
                             id='register-lastName'
                             type="text"
@@ -105,8 +105,8 @@ function Registration () {
                 </Stack>
 
                     
-                <FormControl  error={errors.emailError !== ''}>
-                        <FormLabel required htmlFor='register-email'>Email</FormLabel>
+                <FormControl required error={errors.emailError !== ''}>
+                        <FormLabel  htmlFor='register-email'>Email</FormLabel>
                         <OutlinedInput fullWidth
                             id='register-email'
                             type="text"
@@ -120,8 +120,8 @@ function Registration () {
                 
 
                 <Stack direction="row" spacing={1}>
-                    <FormControl  error={errors.usernameError !== ''} className="register-form-size-small">
-                        <FormLabel required htmlFor='register-username'>Username</FormLabel>
+                    <FormControl required  error={errors.usernameError !== ''} className="register-form-size-small">
+                        <FormLabel  htmlFor='register-username'>Username</FormLabel>
                         <OutlinedInput 
                             id='register-username'
                             type="text"
@@ -132,8 +132,8 @@ function Registration () {
                         {errors.usernameError && <FormHelperText>{errors.usernameError}</FormHelperText>}
                     </FormControl>
 
-                    <FormControl  error={errors.passwordError !== ''} className="register-form-size-small">
-                        <FormLabel required htmlFor='register-password'>Password</FormLabel>
+                    <FormControl required error={errors.passwordError !== ''} className="register-form-size-small">
+                        <FormLabel  htmlFor='register-password'>Password</FormLabel>
                         <OutlinedInput
                             id="register-password"
                             placeholder="Enter Password..."
