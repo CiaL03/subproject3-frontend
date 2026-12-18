@@ -1,4 +1,4 @@
-import { InputAdornment, OutlinedInput, Stack, IconButton, Button, Snackbar } from "@mui/material";
+import { InputAdornment, FormControl, FormLabel, OutlinedInput, Stack, IconButton, Button, Snackbar, FormHelperText } from "@mui/material";
 import { AccountCircle, Visibility, VisibilityOff } from '@mui/icons-material';
 import PasswordIcon from '@mui/icons-material/Password';
 import LoginIcon from '@mui/icons-material/Login';
@@ -18,6 +18,10 @@ function Login ({ onLogin }) {
     const [hasErrors,       setHasErrors]       = useState(false);
     const navigate                              = useNavigate();
     
+    function handleReset () {
+        setUserLogin({password: '', username: ''});
+        setErrors({usernameError: '', passwordError: ''});
+    }
     async function handleClick () {
         const newErrors = {usernameError: '', passwordError: ''};
 
@@ -30,9 +34,10 @@ function Login ({ onLogin }) {
         } 
 
         setErrors(newErrors);
-        setHasErrors(newErrors.usernameError !== '' || newErrors.passwordError !== '')
+        const checkErrors = newErrors.usernameError !== '' || newErrors.passwordError !== ''
+        setHasErrors(checkErrors)
 
-        if(hasErrors) return;
+        if(checkErrors) return;
 
         try {
             const res = await fetch(`http://localhost:3000/api/auth/token`, {
@@ -43,7 +48,7 @@ function Login ({ onLogin }) {
                 });
             if (!res.ok) {
                 if (res.status === 401) {
-                    setErrors('Wrong username or password');
+                    setErrors({usernameError: 'Wrong username or password', passwordError: 'Wrong username or password'});
                 } else {
                     const data = await res.json();
                     alert(data.message);
@@ -52,7 +57,7 @@ function Login ({ onLogin }) {
             }
 
             const data = await res.json();
-            console.log(data)
+       
             onLogin(data.user);
             setUserLogin({username:'', password:''});
             navigate('/');
@@ -64,48 +69,57 @@ function Login ({ onLogin }) {
         <div className="login-page">
             <Stack spacing={2} className="form-align">
                 <h1 >LOG IN</h1>
-                <Stack direction="row" spacing={1} className="form-align">
-                    <AccountCircle fontSize="large"/>
-                    <OutlinedInput className="login-input"
-                        required
-                        id='login-username'
-                        type="text"
-                        placeholder="Enter Username..."
-                        value={userLogin.username}
-                        onChange={(c) => setUserLogin({...userLogin, username: c.target.value})}
-                        error={errors.usernameError !== ''}
-                    />
-                </Stack>
 
-                <Stack direction="row" spacing={1} className="form-align">
-                    <PasswordIcon fontSize="large"/>
-                    <OutlinedInput className="login-input"
-                        required
-                        id="login-password"
-                        placeholder="Enter Password..."
-                        type={showPassword ? 'text' : 'password'}
-                        value={userLogin.password}
-                        onChange={(c) => setUserLogin({...userLogin, password: c.target.value})}
-                        error={errors.passwordError !== ''}
-                        endAdornment= {
-                            <InputAdornment position="end">
-                                <IconButton
-                                aria-label={
-                                    showPassword ? 'hide the password' : 'display the password'
+                <FormControl required  error={errors.usernameError !== ''} className="login-input">
+                        <FormLabel  htmlFor='login-username'>Username</FormLabel>
+                            <OutlinedInput 
+                                id='login-username'
+                                type="text"
+                                placeholder="Enter Username..."
+                                value={userLogin.username}
+                                onChange={(c) => setUserLogin({...userLogin, username: c.target.value})}
+                                startAdornment={
+                                    <InputAdornment position="start">
+                                        <AccountCircle/>
+                                    </InputAdornment>
                                 }
-                                onClick={() => setShowPassword(!showPassword)}
-                                edge="end"
-                                >
-                                {showPassword ? <VisibilityOff /> : <Visibility />}
-                                </IconButton>
-                            </InputAdornment>
-                        }/> 
-                </Stack>
+                            />
+                        {errors.usernameError && <FormHelperText>{errors.usernameError}</FormHelperText>}
+                </FormControl>
+
+                <FormControl required  error={errors.passwordError !== ''} className="login-input">
+                    <FormLabel  htmlFor='login-password'>Password</FormLabel>
+                        <OutlinedInput 
+                            id="login-password"
+                            placeholder="Enter Password..."
+                            type={showPassword ? 'text' : 'password'}
+                            value={userLogin.password}
+                            onChange={(c) => setUserLogin({...userLogin, password: c.target.value})}
+                            startAdornment={
+                                        <InputAdornment position="start">
+                                            <PasswordIcon/>
+                                        </InputAdornment>
+                                    }
+                            endAdornment= {
+                                <InputAdornment position="end">
+                                    <IconButton
+                                    aria-label={
+                                        showPassword ? 'hide the password' : 'display the password'
+                                    }
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    edge="end"
+                                    >
+                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                    </IconButton>
+                                </InputAdornment>
+                        }/>
+                    {errors.passwordError && <FormHelperText>{errors.passwordError}</FormHelperText>}
+                </FormControl>
 
                 
                 <Stack direction='row' spacing={2} className="form-align">
                     <Button variant="contained" className='login-button-size' startIcon={<LoginIcon />} onClick={handleClick}> Log In</Button>
-                    <Button variant="contained" className='login-button-size' color="warning" startIcon={<ReplayIcon />} onClick={() => setUserLogin({username:'', password:''})}> Reset</Button>
+                    <Button variant="contained" className='login-button-size' color="warning" startIcon={<ReplayIcon />} onClick={handleReset}> Reset</Button>
                     <Button variant="contained" className='login-button-size' color='error' startIcon={<CloseIcon />} onClick={() => {navigate('/')}}>Cancel</Button>
                 </Stack>
 
