@@ -1,6 +1,5 @@
 import { InputAdornment, OutlinedInput, Stack, IconButton, Button } from "@mui/material";
-import { AccountCircle, Visibility, VisibilityOff } from '@mui/icons-material';
-import PasswordIcon from '@mui/icons-material/Password';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import LoginIcon from '@mui/icons-material/Login';
 import Snackbar from '@mui/material/Snackbar';
 import CloseIcon from '@mui/icons-material/Close';
@@ -8,28 +7,28 @@ import ReplayIcon from '@mui/icons-material/Replay';
 
 import { useState } from "react";
 
-import '../css/Login.css'
+import '../css/Registration.css'
 import { useNavigate } from "react-router";
 
 function Registration () {
-    const [newUser, setNewUser] = useState({firstName:'', lastName:'', username:'', email:'', password:""});
-    const [errors, setErrors] = useState({});
-    const [showPassword, setShowPassword] = useState(false);
+    const [newUser,         setNewUser]         = useState({firstName:'', lastName:'', username:'', email:'', password:""});
+    const [errors,          setErrors]          = useState({firstNameError: '', lastNameError: '', usernameError: '', emailError: '', passwordError: ''});
+    const [showPassword,    setShowPassword]    = useState(false);
     const [hasErrors,       setHasErrors]       = useState(false);
     const navigate                              = useNavigate();
     
     async function handleClick () {
         const newErrors = {firstNameError: '', lastNameError: '', usernameError: '', emailError: '', passwordError: ''};
 
-        if(newUser.firstName.trim() === '') newErrors.firstNameError = 'First Name cannot be empty';
+        if(newUser.firstName.trim() === '') newErrors.firstNameError    = 'First Name cannot be empty';
 
-        if(newUser.lastName.trim() === '')  newErrors.lastNameError = 'Last Name cannot be empty';
+        if(newUser.lastName.trim() === '')  newErrors.lastNameError     = 'Last Name cannot be empty';
 
-        if(newUser.username.trim() === '')  newErrors.usernameError = 'Last Name cannot be empty';
+        if(newUser.username.trim() === '')  newErrors.usernameError     = 'Username cannot be empty';
 
-        if(newUser.email.trim() === '')     newErrors.emailError = 'Last Name cannot be empty';
+        if(newUser.email.trim() === '')     newErrors.emailError        = 'Email cannot be empty';
 
-        if(newUser.password.trim() === '')  newErrors.passwordError = 'Last Name cannot be empty';
+        if(newUser.password.trim() === '')  newErrors.passwordError     = 'Password cannot be empty';
 
 
         setErrors(newErrors);
@@ -40,7 +39,7 @@ function Registration () {
         if(hasErrors) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/api/auth/users`, {
+            const res = await fetch(`http://localhost:3000/api/users`, {
                     method:         'POST',
                     headers:        {'Content-Type': 'application/json'},
                     body:           JSON.stringify(newUser)
@@ -49,7 +48,7 @@ function Registration () {
             if (!res.ok){
 
                 if (res.status === 409) {
-                    setErrors({username: 'Username or email already taken'});
+                    setErrors({...newErrors, usernameError: 'Username or email already taken', passwordError: 'Username or email already taken'});
                 } else {
                     const data = await res.json();
                     alert(data.message)
@@ -65,13 +64,14 @@ function Registration () {
         }
     }
     return (
-        <div>
-            <h1>REGISTER</h1>
+        <div className="register-page ">
+            
             <div />
             <Stack spacing={2} >
+                <h1>REGISTER</h1>
                 <Stack spacing={2}>
-                    <Stack direction="row" spacing={1}>
-                        <OutlinedInput 
+                    <Stack direction="row" spacing={2} className="register-form-align">
+                        <OutlinedInput className="register-form-size-small"
                             required
                             id='register-firsName'
                             type="text"
@@ -81,7 +81,7 @@ function Registration () {
                             error={errors.firstNameError !== ''}
                         />
 
-                        <OutlinedInput 
+                        <OutlinedInput className="register-form-size-small"
                             required
                             id='register-lastName'
                             type="text"
