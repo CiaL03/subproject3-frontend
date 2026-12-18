@@ -3,7 +3,7 @@
 }
 
 .login-input {
-    width: 300px;
+    width: 350px;
 }
 
 .login-button-size {
@@ -13,8 +13,4 @@
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-.login-title {
-    text-align: center;
 }
