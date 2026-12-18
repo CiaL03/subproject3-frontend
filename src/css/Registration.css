@@ -6,8 +6,13 @@
 
 .register-form-align {
     justify-content: center;
+  
 }
 
 .register-form-size-small {
-    width: 225px;
+    flex: 1;
+}
+
+.register-title {
+    text-align: center;
 }
