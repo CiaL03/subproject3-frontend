@@ -60,11 +60,15 @@ function ChangePassword({ user }) {
             setNewPasswordError('New password must include: 1-128 characters, lowercase/uppercase characters, number, special characters');
         } else {
             setNewPasswordError('Something Went Wrong. Please Try Again!');
-        }
-
-
+        }    
 
     }
+
+    function handleToast() {
+            setShow(false);
+            navitate(-1);
+    }
+    
     return (
         <div>
             <Stack gap={4}>
@@ -78,7 +82,7 @@ function ChangePassword({ user }) {
                 </Stack>
             </Stack>
 
-            <ToasterInfo show={show} setShow={setShow} header={'SUCCESS'} body={"Password changed successfully!"}/>
+            <ToasterInfo show={show} setShow={handleToast} header={'SUCCESS'} body={"Password changed successfully!"}/>
 
         </div>
     )
