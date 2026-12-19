@@ -21,6 +21,7 @@ import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 import Login from './pages/Login.jsx'
 import Registration from './pages/Registration.jsx';
+import UserPage from './pages/User.jsx';
 import { AccountCircle } from '@mui/icons-material';
 
 // Imported CSS style sheets
@@ -81,7 +82,7 @@ function App() {
           <Route path="register" element={<Registration/>}/>
         
           {/* User routes */}
-          <Route path="users/:uconst" element={<UserOverview/>}/>
+          <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : <p>Loading...</p>}/>
 
           <Route path="users/:uconst/edit-user" element={<EditUser/>}/>
           <Route path="users/:uconst/change-password" element={<ChangePassword/>}/>
