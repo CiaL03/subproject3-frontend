@@ -116,7 +116,7 @@ function UserPage({ user }) {
                             <p>No history yet...</p> : 
                             <>
                                 <Button onClick={checkAll}>{toDelete.length === searcHistory.length ? 'Deselect All' : 'Select All'}</Button>
-                                {toDelete.length !== searcHistory.length && <Button  variant='danger' onClick={deleteHistory} disabled={toDelete.length === 0}>Delete Selected</Button>} 
+                                {(toDelete.length > 0 && toDelete.length !== searcHistory.length) && <Button  variant='danger' onClick={deleteHistory} disabled={toDelete.length === 0}>Delete Selected</Button>} 
                                 {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button  variant='danger' onClick={deleteAllHistory}>Delete ALL</Button>}
                                 
                                 {searcHistory.map((h) => (
