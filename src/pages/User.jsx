@@ -12,7 +12,8 @@ function UserPage({ user }) {
     const [bookmarkedPersons,   setBookmarkedPersons]   =  useState([]);
     const [searcHistory,        setSearchHistory]       =  useState([]);
     const [toDelete,            setToDelete]            =  useState([]);
-    const [show,                setShow]                =  useState(false);
+    const [showAll,             setShowAll]          =  useState(false);
+    const [show,                setShow]          =  useState(false);
 
     async function  loadRatedTitles() {
         const ratings = await loadMultiple(user.url + '/ratings', { credentials: 'include'});
@@ -60,14 +61,16 @@ function UserPage({ user }) {
     }
 
     async function deleteHistory () {
-       for(const url of toDelete) {
+        setShow(false);
+        for(const url of toDelete) {
             await deleteSomething(url);
-       }
-       setToDelete([]);
-       loadHistory();
+        }
+        setToDelete([]);
+        loadHistory();
     }
 
     async function deleteAllHistory() {
+        setShowAll(false);
         await deleteSomething(user.url + '/search-history');
         setToDelete([]);
         loadHistory();
@@ -117,17 +120,17 @@ function UserPage({ user }) {
                             <p>No history yet...</p> : 
                             <>
                                 <Button onClick={checkAll}>{toDelete.length === searcHistory.length ? 'Deselect All' : 'Select All'}</Button>
-                                {(toDelete.length > 0 && toDelete.length !== searcHistory.length) && <Button  variant='danger' onClick={deleteHistory} disabled={toDelete.length === 0}>Delete Selected</Button>} 
-                                {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button onClick={() => setShow(true)} variant='danger'>Delete ALL</Button>}
+                                {(toDelete.length > 0 && toDelete.length !== searcHistory.length) && <Button  variant='danger' onClick={() => setShow(true)}>Delete Selected</Button>} 
+                                {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button onClick={() => setShowAll(true)} variant='danger'>Delete ALL</Button>}
                                 
                                  {/* modal */}
-                                <Modal show={show} onHide={() => setShow(false)}>
+                                <Modal show={showAll} onHide={() => setShowAll(false)}>
                                     <Modal.Header closeButton>
                                         <Modal.Title>Delete ENTIRE Search History ?</Modal.Title>
                                     </Modal.Header>
                                     <Modal.Body>Are you sure you want to delete your search history ? This cannot be undone.</Modal.Body>
                                     <Modal.Footer>
-                                        <Button variant="secondary" onClick={() => setShow(false)}>
+                                        <Button variant="secondary" onClick={() => setShowAll(false)}>
                                             Cancel
                                         </Button>
                                         <Button variant="danger" onClick={deleteAllHistory}>
@@ -135,7 +138,22 @@ function UserPage({ user }) {
                                         </Button>
                                     </Modal.Footer>
                                 </Modal>
-                                
+
+                                <Modal show={show} onHide={() => setShow(false)}>
+                                    <Modal.Header closeButton>
+                                        <Modal.Title>Delete items from Search History ?</Modal.Title>
+                                    </Modal.Header>
+                                    <Modal.Body>Are you sure you want to {toDelete.length} item(s) from your search history ? This cannot be undone.</Modal.Body>
+                                    <Modal.Footer>
+                                        <Button variant="secondary" onClick={() => setShow(false)}>
+                                            Cancel
+                                        </Button>
+                                        <Button variant="danger" onClick={deleteHistory}>
+                                            Yes, delete
+                                        </Button>
+                                    </Modal.Footer>
+                                </Modal>
+
                                 {searcHistory.map((h) => (
                                    <Form.Check key={h.url} type='checkbox' id={h.url} onClick={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
                                 ))}
