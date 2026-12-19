@@ -29,3 +29,15 @@ export async function loadMultiple(url, options) {
         return [];
     }
 }
+
+export async function deleteSomething(url) {
+    try {
+        const res = await fetch('http://localhost:3000' + url, { method: 'DELETE', credentials: 'include'});
+        if(!res.ok) throw new Error("Error: " + res.status);
+
+        
+    } catch (error) {
+        console.error(error);
+    }
+    
+}
