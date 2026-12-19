@@ -3,18 +3,21 @@ import { Stack, Tabs, Tab, Form, Button, Modal } from 'react-bootstrap'
 import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from 'react';
 import ScrollableRow from '../components/ScrollableRow';
+import { useNavigate } from 'react-router';
 
 import { loadOne, loadMultiple, deleteSomething } from '../api/fetch';
 
-function UserPage({ user }) {
+function UserPage({ user }, handleLogOut ) {
     const [ratedTitles,         setRatedTitles]         =  useState([]);
     const [bookmarkedTitles,    setBookmarkedTitles]    =  useState([]);
     const [bookmarkedPersons,   setBookmarkedPersons]   =  useState([]);
     const [searcHistory,        setSearchHistory]       =  useState([]);
     const [toDelete,            setToDelete]            =  useState([]);
-    const [showAll,             setShowAll]          =  useState(false);
-    const [show,                setShow]          =  useState(false);
+    const [showAll,             setShowAll]             =  useState(false);
+    const [show,                setShow]                =  useState(false);
+    const [showDeleteUser,      setShowDeleteUser]      =  useState(false);
 
+    const navigate                                      = useNavigate();
     async function  loadRatedTitles() {
         const ratings = await loadMultiple(user.url + '/ratings', { credentials: 'include'});
         const combined = []
@@ -37,6 +40,15 @@ function UserPage({ user }) {
 
         setSearchHistory(searchHistory);
 
+    }
+
+    async function deleteUser() {
+        setShowDeleteUser(false);
+        const deleted = await deleteSomething(user.url);
+        if (deleted) {
+            handleLogOut();
+            navigate('/');
+        }
     }
 
     function loadTab (key) { 
@@ -143,7 +155,7 @@ function UserPage({ user }) {
                                     <Modal.Header closeButton>
                                         <Modal.Title>Delete items from Search History ?</Modal.Title>
                                     </Modal.Header>
-                                    <Modal.Body>Are you sure you want to {toDelete.length} item(s) from your search history ? This cannot be undone.</Modal.Body>
+                                    <Modal.Body>Are you sure you want to delete {toDelete.length} item(s) from your search history ? This cannot be undone.</Modal.Body>
                                     <Modal.Footer>
                                         <Button variant="secondary" onClick={() => setShow(false)}>
                                             Cancel
@@ -155,17 +167,37 @@ function UserPage({ user }) {
                                 </Modal>
 
                                 {searcHistory.map((h) => (
-                                   <Form.Check key={h.url} type='checkbox' id={h.url} onClick={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
+                                   <Form.Check key={h.url} type='checkbox' id={h.url} onChange={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
                                 ))}
                             </>
                         
                         }
                     </Tab>
                     <Tab eventKey={"settings"}   title={<><i className="bi bi-gear-fill"     style={{ fontSize: 24}}></i> Settings</>}>
-                        <Stack  gap={5}>
-                            <Button size='lg'>Change User Details</Button>
-                            <Button size='lg'>Change Password</Button> 
+                        <Stack gap={5}>
+                            <Stack direction='horizontal' gap={5}>
+                                <Button size='lg'>Change User Details</Button>
+                                <Button size='lg'>Change Password</Button>
+                            </Stack>
+                            <Button variant='danger' onClick={() => setShowDeleteUser(true)}>DELETE ACCOUNT</Button>
                         </Stack>
+
+                        <Modal show={showDeleteUser} onHide={() => setShowDeleteUser(false)}>
+                            <Modal.Header closeButton>
+                                <Modal.Title>Delete user account ?</Modal.Title>
+                            </Modal.Header>
+                            <Modal.Body>Are you sure you want to delete your account ? This cannot be undone.</Modal.Body>
+                            <Modal.Footer>
+                                <Button variant="secondary" onClick={() => setShowDeleteUser(false)}>
+                                    Cancel
+                                </Button>
+                                <Button variant="danger" onClick={deleteUser}>
+                                    Yes, delete
+                                </Button>
+                            </Modal.Footer>
+                        </Modal>
+
+                        
 
                     </Tab>
                 </Tabs> 
