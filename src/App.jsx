@@ -11,7 +11,7 @@ import Card from './components/Card.jsx'
 import Pagination from './components/Pagination.jsx'
 import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
 import Search from './components/Search.jsx'
-import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser, ChangePassword } from './components/User.jsx'
+import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser } from './pages/User.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 import { Register } from './components/Authenticator.jsx'
@@ -22,6 +22,7 @@ import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 import Login from './pages/Login.jsx'
 import Registration from './pages/Registration.jsx';
 import UserPage from './pages/User.jsx';
+import ChangePassword from './pages/ChangePassword.jsx';
 import { AccountCircle } from '@mui/icons-material';
 
 // Imported CSS style sheets
