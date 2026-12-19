@@ -1,7 +1,11 @@
+import { Stack } from "react-bootstrap";
+
 function ChangePassword() {
     return (
         <div>
-            CHANGE PASSWORD
+            <Stack>
+                <h3>CHANGE PASSWORD</h3>
+            </Stack>
         </div>
     )
 }
