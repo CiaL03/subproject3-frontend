@@ -69,15 +69,15 @@ function UserPage({ user }) {
                         </Stack>
                     </Tab>
                     <Tab eventKey={"ratings"} title={<><i className="bi bi-star-fill"     style={{ fontSize: 24}}></i> Ratings</>}>
-                        {ratedTitles.length === 0 ? <p>No ratings yet...</p> : <ScrollableRow items={ratedTitles} cardType={"title"}/> }
+                        {ratedTitles.length === 0 ? <p>No ratings yet...</p> : <ScrollableRow items={ratedTitles} cardType={"titles"}/> }
                     </Tab>
                     <Tab eventKey={"bookmarks"}   title={<><i className="bi bi-bookmark-fill" style={{ fontSize: 24}}></i> Bookmarks</>}>
                         {bookmarkedPersons.length === 0 ?   <p>No bookmarks yet...</p> : 
                                                             <>  
                                                                 <p>Bookmarked Persons</p>
-                                                                <ScrollableRow items={bookmarkedPersons} cardType={"person"}/>
+                                                                <ScrollableRow items={bookmarkedPersons} cardType={"persons"}/>
                                                                 <p>Bookmarked Titles</p>
-                                                                <ScrollableRow items={bookmarkedTitles} cardType={"title"}/>
+                                                                <ScrollableRow items={bookmarkedTitles} cardType={"titles"}/>
                                                             </> }
                     </Tab>
                     <Tab eventKey={"history"}   title={<><i className="bi bi-clock-history" style={{ fontSize: 24}}></i> History</>}>
