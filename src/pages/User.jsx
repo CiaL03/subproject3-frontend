@@ -176,7 +176,9 @@ function UserPage({ user }, handleLogOut ) {
                     <Tab eventKey={"settings"}   title={<><i className="bi bi-gear-fill"     style={{ fontSize: 24}}></i> Settings</>}>
                         <Stack gap={5}>
                             <Stack direction='horizontal' gap={5}>
+                                {/* TODO: implement this  */}
                                 <Button size='lg'>Change User Details</Button>
+                                {/* TODO: implement this  */}
                                 <Button size='lg'>Change Password</Button>
                             </Stack>
                             <Button variant='danger' onClick={() => setShowDeleteUser(true)}>DELETE ACCOUNT</Button>
