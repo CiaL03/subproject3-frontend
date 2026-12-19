@@ -10,7 +10,7 @@ function Card({img_src, header, extra, footnote, id, type}) {
     const [src, setSrc] = useState(img_src);
     let getImg = null;
 
-    if(type === 'person') getImg = getPersonPoster;
+    if(type === 'persons') getImg = getPersonPoster;
     else getImg = getTitlePoster;
 
     async function handleError() {
