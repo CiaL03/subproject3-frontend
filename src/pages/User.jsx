@@ -1,5 +1,5 @@
 
-import { Stack, Tabs, Tab, Form, Button } from 'react-bootstrap'
+import { Stack, Tabs, Tab, Form, Button, Modal } from 'react-bootstrap'
 import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from 'react';
 import ScrollableRow from '../components/ScrollableRow';
@@ -12,6 +12,7 @@ function UserPage({ user }) {
     const [bookmarkedPersons,   setBookmarkedPersons]   =  useState([]);
     const [searcHistory,        setSearchHistory]       =  useState([]);
     const [toDelete,            setToDelete]            =  useState([]);
+    const [show,                setShow]                =  useState(false);
 
     async function  loadRatedTitles() {
         const ratings = await loadMultiple(user.url + '/ratings', { credentials: 'include'});
@@ -117,7 +118,23 @@ function UserPage({ user }) {
                             <>
                                 <Button onClick={checkAll}>{toDelete.length === searcHistory.length ? 'Deselect All' : 'Select All'}</Button>
                                 {(toDelete.length > 0 && toDelete.length !== searcHistory.length) && <Button  variant='danger' onClick={deleteHistory} disabled={toDelete.length === 0}>Delete Selected</Button>} 
-                                {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button  variant='danger' onClick={deleteAllHistory}>Delete ALL</Button>}
+                                {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button onClick={() => setShow(true)} variant='danger'>Delete ALL</Button>}
+                                
+                                 {/* modal */}
+                                <Modal show={show} onHide={() => setShow(false)}>
+                                    <Modal.Header closeButton>
+                                        <Modal.Title>Delete ENTIRE Search History ?</Modal.Title>
+                                    </Modal.Header>
+                                    <Modal.Body>Are you sure you want to delete your search history ? This cannot be undone.</Modal.Body>
+                                    <Modal.Footer>
+                                        <Button variant="secondary" onClick={() => setShow(false)}>
+                                            Cancel
+                                        </Button>
+                                        <Button variant="danger" onClick={deleteAllHistory}>
+                                            Yes, delete all
+                                        </Button>
+                                    </Modal.Footer>
+                                </Modal>
                                 
                                 {searcHistory.map((h) => (
                                    <Form.Check key={h.url} type='checkbox' id={h.url} onClick={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
@@ -125,10 +142,13 @@ function UserPage({ user }) {
                             </>
                         
                         }
-
                     </Tab>
                     <Tab eventKey={"settings"}   title={<><i className="bi bi-gear-fill"     style={{ fontSize: 24}}></i> Settings</>}>
-                        <p>RATINGS</p>
+                        <Stack  gap={5}>
+                            <Button size='lg'>Change User Details</Button>
+                            <Button size='lg'>Change Password</Button> 
+                        </Stack>
+
                     </Tab>
                 </Tabs> 
                 
