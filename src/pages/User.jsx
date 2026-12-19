@@ -1,14 +1,9 @@
 
 import { Stack, Tabs, Tab } from 'react-bootstrap'
 import "bootstrap-icons/font/bootstrap-icons.min.css"
-import { useState } from "react";
 
 function UserPage({ user }) {
     
-    const [value,   setValue]   = useState(0);
-    console.log(user);
-    console.log(user.firstName)
-    console.log(value);
     return (
         <div>
 
