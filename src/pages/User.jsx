@@ -179,7 +179,7 @@ function UserPage({ user }, handleLogOut ) {
                                 {/* TODO: implement this  */}
                                 <Button size='lg'>Change User Details</Button>
                                 {/* TODO: implement this  */}
-                                <Button size='lg'>Change Password</Button>
+                                <Button size='lg' onClick={() => navigate('change-password')}>Change Password</Button>
                             </Stack>
                             <Button variant='danger' onClick={() => setShowDeleteUser(true)}>DELETE ACCOUNT</Button>
                         </Stack>
