@@ -6,8 +6,9 @@ import ScrollableRow from '../components/ScrollableRow';
 import { useNavigate } from 'react-router';
 
 import { loadOne, loadMultiple, deleteSomething } from '../api/fetch';
+import AreYouSureModal from '../components/AreYouSureModal';
 
-function UserPage({ user }, handleLogOut ) {
+function UserPage({ user , handleLogOut } ) {
     const [ratedTitles,         setRatedTitles]         =  useState([]);
     const [bookmarkedTitles,    setBookmarkedTitles]    =  useState([]);
     const [bookmarkedPersons,   setBookmarkedPersons]   =  useState([]);
@@ -136,20 +137,10 @@ function UserPage({ user }, handleLogOut ) {
                                 {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button onClick={() => setShowAll(true)} variant='danger'>Delete ALL</Button>}
                                 
                                  {/* modal */}
-                                <Modal show={showAll} onHide={() => setShowAll(false)}>
-                                    <Modal.Header closeButton>
-                                        <Modal.Title>Delete ENTIRE Search History ?</Modal.Title>
-                                    </Modal.Header>
-                                    <Modal.Body>Are you sure you want to delete your search history ? This cannot be undone.</Modal.Body>
-                                    <Modal.Footer>
-                                        <Button variant="secondary" onClick={() => setShowAll(false)}>
-                                            Cancel
-                                        </Button>
-                                        <Button variant="danger" onClick={deleteAllHistory}>
-                                            Yes, delete all
-                                        </Button>
-                                    </Modal.Footer>
-                                </Modal>
+                                <AreYouSureModal showBool={showAll} showFunction={setShowAll} onClickFunction={deleteAllHistory} whatToDelete={'your ENTIRE search history'}/>
+
+                                <AreYouSureModal showBool={show} showFunction={setShow} onClickFunction={deleteHistory} whatToDelete={toDelete.length + 'item(s) from your search history'}/>
+
 
                                 <Modal show={show} onHide={() => setShow(false)}>
                                     <Modal.Header closeButton>
@@ -184,22 +175,7 @@ function UserPage({ user }, handleLogOut ) {
                             <Button variant='danger' onClick={() => setShowDeleteUser(true)}>DELETE ACCOUNT</Button>
                         </Stack>
 
-                        <Modal show={showDeleteUser} onHide={() => setShowDeleteUser(false)}>
-                            <Modal.Header closeButton>
-                                <Modal.Title>Delete user account ?</Modal.Title>
-                            </Modal.Header>
-                            <Modal.Body>Are you sure you want to delete your account ? This cannot be undone.</Modal.Body>
-                            <Modal.Footer>
-                                <Button variant="secondary" onClick={() => setShowDeleteUser(false)}>
-                                    Cancel
-                                </Button>
-                                <Button variant="danger" onClick={deleteUser}>
-                                    Yes, delete
-                                </Button>
-                            </Modal.Footer>
-                        </Modal>
-
-                        
+                        <AreYouSureModal showBool={showDeleteUser} showFunction={setShowDeleteUser} onClickFunction={setShowDeleteUser} whatToDelete={'your ACCOUNT'}/>
 
                     </Tab>
                 </Tabs> 
