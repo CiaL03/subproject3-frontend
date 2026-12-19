@@ -1,16 +1,17 @@
 
-import { Stack, Tabs, Tab } from 'react-bootstrap'
+import { Stack, Tabs, Tab, Form, Button } from 'react-bootstrap'
 import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from 'react';
 import ScrollableRow from '../components/ScrollableRow';
 
-import { loadOne, loadMultiple } from '../api/fetch';
+import { loadOne, loadMultiple, deleteSomething } from '../api/fetch';
 
 function UserPage({ user }) {
     const [ratedTitles,         setRatedTitles]         =  useState([]);
     const [bookmarkedTitles,    setBookmarkedTitles]    =  useState([]);
     const [bookmarkedPersons,   setBookmarkedPersons]   =  useState([]);
     const [searcHistory,        setSearchHistory]       =  useState([]);
+    const [toDelete,            setToDelete]            =  useState([]);
 
     async function  loadRatedTitles() {
         const ratings = await loadMultiple(user.url + '/ratings', { credentials: 'include'});
@@ -40,6 +41,35 @@ function UserPage({ user }) {
         if (key === "ratings"   && ratedTitles.length === 0)                                        loadRatedTitles(); 
         if (key === "bookmarks" && bookmarkedPersons.length === 0 && bookmarkedTitles.length === 0) loadBookmarks();
         if (key === "history"   && searcHistory.length === 0)                                       loadHistory();
+    }
+
+    function checkBoxHandler(e) {
+        let isSelected = e.target.checked;
+        let url = e.target.id;
+        if (isSelected) {
+            setToDelete([...toDelete, url])
+        } else {
+            setToDelete(toDelete.filter((u) => u !== url));
+        }
+    }
+
+    function checkAll() {
+        if(toDelete.length === searcHistory.length) setToDelete([]);
+        else setToDelete(searcHistory.map((h) => h.url));
+    }
+
+    async function deleteHistory () {
+       for(const url of toDelete) {
+            await deleteSomething(url);
+       }
+       setToDelete([]);
+       loadHistory();
+    }
+
+    async function deleteAllHistory() {
+        await deleteSomething(user.url + '/search-history');
+        setToDelete([]);
+        loadHistory();
     }
     return (
         <div>
@@ -72,16 +102,29 @@ function UserPage({ user }) {
                         {ratedTitles.length === 0 ? <p>No ratings yet...</p> : <ScrollableRow items={ratedTitles} cardType={"titles"}/> }
                     </Tab>
                     <Tab eventKey={"bookmarks"}   title={<><i className="bi bi-bookmark-fill" style={{ fontSize: 24}}></i> Bookmarks</>}>
-                        {bookmarkedPersons.length === 0 ?   <p>No bookmarks yet...</p> : 
-                                                            <>  
-                                                                <p>Bookmarked Persons</p>
-                                                                <ScrollableRow items={bookmarkedPersons} cardType={"persons"}/>
-                                                                <p>Bookmarked Titles</p>
-                                                                <ScrollableRow items={bookmarkedTitles} cardType={"titles"}/>
-                                                            </> }
+                        {bookmarkedPersons.length === 0 && bookmarkedTitles.length === 0 ?   
+                            <p>No bookmarks yet...</p> : 
+                            <>  
+                                <p>Bookmarked Persons</p>
+                                <ScrollableRow items={bookmarkedPersons} cardType={"persons"}/>
+                                <p>Bookmarked Titles</p>
+                                <ScrollableRow items={bookmarkedTitles} cardType={"titles"}/>
+                            </> }
                     </Tab>
                     <Tab eventKey={"history"}   title={<><i className="bi bi-clock-history" style={{ fontSize: 24}}></i> History</>}>
-                        {searcHistory.length === 0 ? <p>No history yet...</p> : searcHistory.map((h) => <p key={h.url}>{h.searchString}</p>) }
+                        {searcHistory.length === 0 ? 
+                            <p>No history yet...</p> : 
+                            <>
+                                <Button onClick={checkAll}>{toDelete.length === searcHistory.length ? 'Deselect All' : 'Select All'}</Button>
+                                {toDelete.length !== searcHistory.length && <Button  variant='danger' onClick={deleteHistory} disabled={toDelete.length === 0}>Delete Selected</Button>} 
+                                {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button  variant='danger' onClick={deleteAllHistory}>Delete ALL</Button>}
+                                
+                                {searcHistory.map((h) => (
+                                   <Form.Check key={h.url} type='checkbox' id={h.url} onClick={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
+                                ))}
+                            </>
+                        
+                        }
 
                     </Tab>
                     <Tab eventKey={"settings"}   title={<><i className="bi bi-gear-fill"     style={{ fontSize: 24}}></i> Settings</>}>
