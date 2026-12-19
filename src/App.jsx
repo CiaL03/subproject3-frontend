@@ -11,7 +11,7 @@ import Card from './components/Card.jsx'
 import Pagination from './components/Pagination.jsx'
 import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
 import Search from './components/Search.jsx'
-import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview, EditUser } from './components/User.jsx'
+import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview } from './components/User.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
 import { Register } from './components/Authenticator.jsx'
@@ -23,6 +23,7 @@ import Login from './pages/Login.jsx'
 import Registration from './pages/Registration.jsx';
 import UserPage from './pages/User.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
+import EditUser from './pages/EditUser.jsx';
 import { AccountCircle } from '@mui/icons-material';
 
 // Imported CSS style sheets
@@ -85,8 +86,8 @@ function App() {
           {/* User routes */}
           <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : <p>Loading...</p>}/>
 
-          <Route path="users/:uconst/edit-user" element={<EditUser/>}/>
-          <Route path="users/:uconst/change-password" element={user ? <ChangePassword/> : <p>Loading...</p>}/>
+          <Route path="users/:uconst/edit-user" element={user ? <EditUser user={user} handleUpdate={handleUpdate}/> : <p>Loading...</p>}/>
+          <Route path="users/:uconst/change-password" element={user ? <ChangePassword user={user}/> : <p>Loading...</p>}/>
 
           {/* <Route path="users/:uconst/bookmarks" element={<Bookmarks/>} /> */}
           <Route path="users/:uconst/bookmarks/titles" element={<BookmarkedTitles/>} />
