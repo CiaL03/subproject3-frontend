@@ -139,23 +139,8 @@ function UserPage({ user , handleLogOut } ) {
                                  {/* modal */}
                                 <AreYouSureModal showBool={showAll} showFunction={setShowAll} onClickFunction={deleteAllHistory} whatToDelete={'your ENTIRE search history'}/>
 
-                                <AreYouSureModal showBool={show} showFunction={setShow} onClickFunction={deleteHistory} whatToDelete={toDelete.length + 'item(s) from your search history'}/>
+                                <AreYouSureModal showBool={show} showFunction={setShow} onClickFunction={deleteHistory} whatToDelete={toDelete.length + ' item(s) from your search history'}/>
 
-
-                                <Modal show={show} onHide={() => setShow(false)}>
-                                    <Modal.Header closeButton>
-                                        <Modal.Title>Delete items from Search History ?</Modal.Title>
-                                    </Modal.Header>
-                                    <Modal.Body>Are you sure you want to delete {toDelete.length} item(s) from your search history ? This cannot be undone.</Modal.Body>
-                                    <Modal.Footer>
-                                        <Button variant="secondary" onClick={() => setShow(false)}>
-                                            Cancel
-                                        </Button>
-                                        <Button variant="danger" onClick={deleteHistory}>
-                                            Yes, delete
-                                        </Button>
-                                    </Modal.Footer>
-                                </Modal>
 
                                 {searcHistory.map((h) => (
                                    <Form.Check key={h.url} type='checkbox' id={h.url} onChange={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
@@ -175,7 +160,7 @@ function UserPage({ user , handleLogOut } ) {
                             <Button variant='danger' onClick={() => setShowDeleteUser(true)}>DELETE ACCOUNT</Button>
                         </Stack>
 
-                        <AreYouSureModal showBool={showDeleteUser} showFunction={setShowDeleteUser} onClickFunction={setShowDeleteUser} whatToDelete={'your ACCOUNT'}/>
+                        <AreYouSureModal showBool={showDeleteUser} showFunction={setShowDeleteUser} onClickFunction={deleteUser}  whatToDelete={'your ACCOUNT'}/>
 
                     </Tab>
                 </Tabs> 
