@@ -86,7 +86,7 @@ function App() {
           <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : <p>Loading...</p>}/>
 
           <Route path="users/:uconst/edit-user" element={<EditUser/>}/>
-          <Route path="users/:uconst/change-password" element={<ChangePassword/>}/>
+          <Route path="users/:uconst/change-password" element={user ? <ChangePassword/> : <p>Loading...</p>}/>
 
           {/* <Route path="users/:uconst/bookmarks" element={<Bookmarks/>} /> */}
           <Route path="users/:uconst/bookmarks/titles" element={<BookmarkedTitles/>} />
