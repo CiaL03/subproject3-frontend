@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { data, useParams } from "react-router";
+import {useParams } from "react-router";
 import { Stack } from "react-bootstrap";
 
 import { load, deleteSomething } from '../api/fetch'
@@ -52,10 +52,11 @@ function Seasons({title}) {
     return (
         <div>
             {title.titleType === 'tvSeries' ?
-                <div>
-                    <div>SEASONS</div>
+                <Stack>
+                    <div style={{ height: "25px"}}></div>
+                    <h3 className='d-flex justify-content-center'>SEASONS</h3>
                     <ScrollableRow items={titleSeasons} cardType={'titles/' + tconst} card={(s) => <Season season={s}/>}/>
-                </div> : null}
+                </Stack> : null}
         </div>
     );
 }
@@ -103,12 +104,10 @@ function SimilarTitles({title}) {
     return (
         <div>
             {similarTitles.length > 0 ?
-                <div>
-                    <div>
-                        SIMILAR
-                    </div>
+                <Stack>
+                    <h3 className='d-flex justify-content-center'>SIMILAR</h3>
                     <ScrollableRow items={similarTitles} cardType={'titles'} card={(s) => <SimilarTitle title={s}/>}/>
-                </div>
+                </Stack>
                 : null }
         </div>
     );
@@ -139,7 +138,11 @@ function Cast({credit}) {
     
     console.log(combinedPeople);
     return(
-        <ScrollableRow items={combinedPeople} cardType={'persons'}/>
+        <Stack>
+            <h3 className='d-flex justify-content-center'>CAST</h3>
+        
+            <ScrollableRow items={combinedPeople} cardType={'persons'}/>
+        </Stack>
     );
 
 }

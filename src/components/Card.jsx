@@ -2,7 +2,6 @@
 import { getPersonPoster, getTitlePoster } from '../api/tmdb';
 import '../css/Card.css'
 import { useEffect, useState } from 'react'
-import { Stack } from 'react-bootstrap';
 
 const placeholder = '/img_not_found.png'
 
