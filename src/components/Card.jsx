@@ -2,6 +2,7 @@
 import { getPersonPoster, getTitlePoster } from '../api/tmdb';
 import '../css/Card.css'
 import { useEffect, useState } from 'react'
+import { Stack } from 'react-bootstrap';
 
 const placeholder = '/img_not_found.png'
 
@@ -10,7 +11,7 @@ function Card({img_src, header, extra, footnote, id, type}) {
     const [src, setSrc] = useState(img_src);
     let getImg = null;
 
-    if(type === 'person') getImg = getPersonPoster;
+    if(type === 'persons') getImg = getPersonPoster;
     else getImg = getTitlePoster;
 
     async function handleError() {
@@ -29,7 +30,7 @@ function Card({img_src, header, extra, footnote, id, type}) {
     }, [img_src, id, getImg]);
 
     return(
-        <div className="card">
+        <div className="card text-start" title={header}>
             {src ? <div className='card-top'>
                 <img
                     className="card-img"
@@ -40,7 +41,7 @@ function Card({img_src, header, extra, footnote, id, type}) {
             </div> : null}
 
             <div className='card-bottom'>
-                <h3>{header}</h3>
+                <h3 className='fs-5 text-truncate'>{header}</h3>
                 <p>{extra}</p>
             </div>
 
