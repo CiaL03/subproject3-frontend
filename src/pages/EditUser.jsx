@@ -86,9 +86,9 @@ function EditUser({user, handleUpdate}){
         <div>
             <Stack gap={3}>
                 <h3 className="d-flex justify-content-center">EDIT USER</h3>
-                <InputForm id="editFirstName" label={"First Name"} placeholder={"Enter First Name..."} value={editUser.firstName} onChange={(value) => setEditUser({...editUser, firstName: value})} error={errors.firstName}/>
-                <InputForm id="editLastName"  label={"Last Name"}  placeholder={"Enter Last Name..."}  value={editUser.lastName}  onChange={(value) => setEditUser({...editUser, lastName: value})}  error={errors.lastName}/>
-                <InputForm id="editEmail"     label={"Email"}      placeholder={"Enter Email..."}      value={editUser.email}     onChange={(value) => setEditUser({...editUser, email: value})}     error={errors.email}/>
+                <InputForm id="editFirstName" label={"First Name"} placeholder={"Enter First Name..."} value={editUser.firstName} onChange={(value) => setEditUser({...editUser, firstName: value})} error={errors.firstName} req={true}/>
+                <InputForm id="editLastName"  label={"Last Name"}  placeholder={"Enter Last Name..."}  value={editUser.lastName}  onChange={(value) => setEditUser({...editUser, lastName: value})}  error={errors.lastName}  req={true}/>
+                <InputForm id="editEmail"     label={"Email"}      placeholder={"Enter Email..."}      value={editUser.email}     onChange={(value) => setEditUser({...editUser, email: value})}     error={errors.email}     req={true}/>
 
                 <Stack direction="horizontal" gap={5} className="d-flex justify-content-center">
                     <Button className="button" onClick={handleClick}>Edit User</Button>
