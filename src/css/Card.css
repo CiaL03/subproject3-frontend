@@ -2,6 +2,7 @@
     position: relative;
     color: black;
     width: 150px;
+    height: 350px;
     border: 1px solid #ccc;
     overflow: hidden;
 }
@@ -11,21 +12,24 @@
 }
 
 .card-top {
-    height: 200px;
+    height: 225px;
 }
 
 .card-img {
-    height: 100%;
-    width:  100%;;
-    object-fit: contain;
+    width:  100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
     display: block;
 }
 
 .card-bottom {
     padding: 8px;
+    
 }
 
 .card-footnote {
     color: grey;
     font-size: 0.8em;
+    margin-top: auto;
+    padding: 0 8px;
 }
