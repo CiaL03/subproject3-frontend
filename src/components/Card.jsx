@@ -1,11 +1,11 @@
-// Imports
-import { getPersonPoster, getTitlePoster } from '../api/tmdb';
-import { load } from '../api/fetch';
-import '../css/Card.css'
 import { useEffect, useState } from 'react'
 
-const placeholder = '/img_not_found.png'
+import { getPersonPoster, getTitlePoster } from '../api/tmdb';
+import { load } from '../api/fetch';
 
+import '../css/Card.css'
+
+const placeholder = '/img_not_found.png'
 
 export function Poster({img_src, id, type, alt, className}) {
     const [src, setSrc] = useState(img_src);

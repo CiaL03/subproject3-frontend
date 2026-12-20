@@ -1,6 +1,6 @@
 import { Stack, Button } from "react-bootstrap";
 import '../css/Buttons.css'
-// TODO: Add functions next() and previous() from assignment 5
+
 export function Pagination({counter, setCounter, total, limit}) {
     const pages = Math.ceil(total / limit);
     return(
@@ -29,6 +29,5 @@ function prev(counter, len) {
     return counter - 1;
   }
 }
-
 
 export default Pagination

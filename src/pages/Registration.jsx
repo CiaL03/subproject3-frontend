@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+
 import { InputAdornment, OutlinedInput, Stack, IconButton, Button, FormControl, FormLabel, FormHelperText } from "@mui/material";
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import LoginIcon from '@mui/icons-material/Login';
@@ -6,10 +9,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import ReplayIcon from '@mui/icons-material/Replay';
 import DriveFileRenameOutlineIcon from '@mui/icons-material/DriveFileRenameOutline';
 
-import { useState } from "react";
-
 import '../css/Registration.css'
-import { useNavigate } from "react-router";
 
 function Registration () {
     const [newUser,         setNewUser]         = useState({firstName:'', lastName:'', username:'', email:'', password:""});

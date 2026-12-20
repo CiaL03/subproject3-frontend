@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Stack, Button } from "react-bootstrap";
-import InputForm from "../components/InputForm";
 
 import { updateUser } from "../api/patch";
 
+import InputForm from "../components/InputForm";
 import ToasterInfo from "../components/ToasterInfo";
 
 import '../css/Buttons.css'

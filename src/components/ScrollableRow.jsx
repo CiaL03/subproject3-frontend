@@ -1,6 +1,8 @@
-import { Tabs, Tab } from '@mui/material';
-import Card from './Card';
 import { Link } from 'react-router';
+
+import { Tabs, Tab } from '@mui/material';
+
+import Card from './Card';
 
 function ScrollableRow({ items, cardType, card }) {
    

@@ -1,22 +1,19 @@
-
 import { useEffect, useState } from 'react';
-import { Badge, Button, Stack } from 'react-bootstrap';
+import { Badge, Button, Stack, Form } from 'react-bootstrap';
 
-import '../css/Titles.css'
-
-import { Title } from './BrowseTItles';
-import Pagination from '../components/Pagination';
 import { load } from '../api/fetch';
+
+import Pagination from '../components/Pagination';
 import BackButton from '../components/BackButton';
-import { Form } from 'react-bootstrap';
 import InputForm from '../components/InputForm';
 
-import '../css/Buttons.css'
+import { Title } from './BrowseTitles';
 import { Person } from './BrowsePersons';
 
+import '../css/Titles.css'
+import '../css/Buttons.css'
+
 const limit = 20;
-
-
 
 function SimpleSearch({searchedQuery, counter, setCounter}) {
     const [searchResult,    setSearchResults] = useState([]);

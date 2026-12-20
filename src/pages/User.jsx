@@ -1,11 +1,11 @@
-
-import { Stack, Tabs, Tab, Form, Button } from 'react-bootstrap'
-import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from 'react';
-import ScrollableRow from '../components/ScrollableRow';
+import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useNavigate } from 'react-router';
+import { Stack, Tabs, Tab, Form, Button } from 'react-bootstrap'
 
 import { load, deleteSomething } from '../api/fetch';
+
+import ScrollableRow from '../components/ScrollableRow';
 import AreYouSureModal from '../components/AreYouSureModal';
 
 import '../css/Buttons.css'

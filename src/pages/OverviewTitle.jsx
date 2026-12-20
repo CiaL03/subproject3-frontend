@@ -3,16 +3,14 @@ import {useParams } from "react-router";
 import { Stack } from "react-bootstrap";
 
 import { load, deleteSomething } from '../api/fetch'
+import {createRating, createBookmark} from '../api/put.js'
 
 import BackButton from "../components/BackButton";
 import OverallRating from "../components/OverallRating";
 import UserRating from "../components/userRating";
 import { BookmarkButton } from '../components/Buttons.jsx';
-
 import ScrollableRow from "../components/ScrollableRow.jsx";
 import Card, {Poster} from "../components/Card.jsx";
-
-import {createRating, createBookmark} from '../api/put.js'
 
 
 

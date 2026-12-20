@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { load, deleteSomething } from "../api/fetch";
-import Card, { Poster } from "../components/Card";
-import { Stack, Image, Badge } from "react-bootstrap";
 import { useParams } from "react-router";
+import { Stack, Image, Badge } from "react-bootstrap";
 
-import BackButton from "../components/BackButton";
-
+import { load, deleteSomething } from "../api/fetch";
 import { getKnownFor, getPersonImg } from "../api/tmdb";
-import OverallRating from "../components/OverallRating";
 
+import Card, { Poster } from "../components/Card";
+import BackButton from "../components/BackButton";
+import OverallRating from "../components/OverallRating";
 import ScrollableRow from "../components/ScrollableRow";
 import { BookmarkButton } from '../components/Buttons.jsx';
 

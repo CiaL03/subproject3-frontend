@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import Card from '../components/Card';
-
 import { Link, useParams, useSearchParams } from 'react-router';
-import { load } from '../api/fetch';
 import { Stack } from 'react-bootstrap';
-import BackButton from '../components/BackButton';
 
+import { load } from '../api/fetch';
+
+import Card from '../components/Card';
+import BackButton from '../components/BackButton';
 
 function Episode({episode}) {
     const urlSplit = episode.url.split('/');

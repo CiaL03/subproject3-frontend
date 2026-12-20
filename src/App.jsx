@@ -5,27 +5,25 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { Routes, Route, Outlet, NavLink, Link } from "react-router";
 import { Nav, Navbar, NavDropdown, Container } from "react-bootstrap";
 
-// Imported components
+// Imported from mui
+import { AccountCircle } from '@mui/icons-material';
 
+// Imported components
 import {getUser, logOut} from './api/users.js';
 
-
+// Imported pages
 import Login from './pages/Login.jsx'
 import Registration from './pages/Registration.jsx';
 import UserPage from './pages/User.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
 import EditUser from './pages/EditUser.jsx';
-import BrowseTitles from './pages/BrowseTItles.jsx';
+import BrowseTitles from './pages/BrowseTitles.jsx';
 import BrowsePersons from './pages/BrowsePersons.jsx';
 import OverviewTitle from './pages/OverviewTitle.jsx';
-import { AccountCircle } from '@mui/icons-material';
 import EpisodeOverview from './pages/EpisodesOverview.jsx';
 import OverviewPerson from './pages/OverviewPerson.jsx';
 import Search from './pages/Search.jsx';
 import Home from './pages/Home.jsx'
-
-// Imported CSS style sheets
-//import './css/App.css'
 
 function App() {
   // Variables
@@ -66,6 +64,7 @@ function App() {
   }, [userLink])
   
   const noUser = userLink ? <p>Loading</p> : <Login onLogin={handleLogin}/>
+
   // What is returned on screen
   return (
       <Routes>
@@ -73,9 +72,6 @@ function App() {
         <Route path="/"   element={<Page user={uconst} onLogOut={handleLogOut}/>} >
 
           <Route index    element={<Home />} />
-
-          <Route path="about" element={<A />} />
-          
 
           {/* Login routes */}
           <Route path="login" element={<Login onLogin={handleLogin}/>} />
@@ -87,19 +83,16 @@ function App() {
           <Route path="users/:uconst/edit-user" element={user ? <EditUser user={user} handleUpdate={handleUpdate}/> : noUser}/>
           <Route path="users/:uconst/change-password" element={user ? <ChangePassword user={user}/> : noUser}/>
 
-          <Route path="users/:uconst/search-history" element={<B />} />
-
           {/* Titles routes */}
           <Route path="titles" element={<BrowseTitles/>} />
           <Route path="titles/:tconst" element={<OverviewTitle user={user}/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
-          
 
           {/* Persons routes */}
           <Route path="persons" element={<BrowsePersons/>} />
           <Route path="persons/:nconst" element={<OverviewPerson user={user}/>} />
-         
 
+          {/* Additional routes */}
           <Route path='search' element={<Search />}/>
 
         </Route>
@@ -107,8 +100,6 @@ function App() {
       </Routes>
   );
 }
-
-// TODO: Implement About page
 
 // What is shown on all pages
 function Page({user, onLogOut}) {
@@ -125,13 +116,9 @@ function Page({user, onLogOut}) {
 
                     <Nav variant="underline" className="me-auto">
 
-                        <Nav.Link as={NavLink} to="/about">About</Nav.Link>
-
                         <NavDropdown title="Browse" id="basic-nav-dropdown">
 
                           <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
-
-                         
 
                           <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
 
@@ -140,8 +127,6 @@ function Page({user, onLogOut}) {
                         <Nav.Link as={NavLink} to="/search">Search</Nav.Link>
 
                     </Nav>
-
-                   
 
                     <Nav variant="underline" >
                       {user ? 
@@ -165,8 +150,5 @@ function Page({user, onLogOut}) {
         <Container className="my-5"> <Outlet/> </Container>
     </>
 }
-
-const A = () => <p> A </p>;
-const B = () => <p> B </p>;
 
 export default App

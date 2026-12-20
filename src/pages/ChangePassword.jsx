@@ -1,9 +1,10 @@
-import { Button, Stack, } from "react-bootstrap";
-import PasswordForm from "../components/PasswordForm";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import { Button, Stack, } from "react-bootstrap";
+
 import { changePassword } from "../api/put";
 
+import PasswordForm from "../components/PasswordForm";
 import ToasterInfo from "../components/ToasterInfo";
 
 import "../css/Buttons.css"

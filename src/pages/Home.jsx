@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { load } from "../api/fetch";
 import { Stack } from "react-bootstrap";
+
+import { load } from "../api/fetch";
+
 import ScrollableRow from "../components/ScrollableRow";
-
-
 
 function Home() {
     const [titles,          setTitles]  = useState([]);
