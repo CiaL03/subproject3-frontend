@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { data, useParams } from "react-router";
 import { Stack } from "react-bootstrap";
 
 import { load, deleteSomething } from '../api/fetch'
@@ -10,9 +10,37 @@ import UserRating from "../components/userRating";
 import { BookmarkButton } from '../components/Buttons.jsx';
 
 import ScrollableRow from "../components/ScrollableRow.jsx";
-
+import Card from "../components/Card.jsx";
 
 import {createRating, createBookmark} from '../api/put.js'
+
+
+
+function SimilarTitle({title}) {
+    const [titleDetails, setTitleDetails] = useState(null);
+    const urlSplit = title.url.split('/');
+    const tconst = urlSplit.pop();
+
+    useEffect(() => {
+        async function load_details() {
+            const data = await load('/api/titles/' + tconst);
+            if (!data) return;
+
+            setTitleDetails({posterUrl: data.posterUrl, startYear: data.startYear});
+        } load_details();
+    }, [tconst]);
+
+    if (!titleDetails) return null;
+    return(
+        <Card 
+            img_src={titleDetails.posterUrl} 
+            header={title.primaryTitle + ' ' + titleDetails.startYear} 
+            extra={`Common Genres ${title.commonGenres.join(', ')}`} 
+            footnote={`Similarity Score ${title.similarityScore}`} 
+            id={tconst}/>
+
+    );
+}
 
 function SimilarTitles({title}) {
     const [similarTitles, setSimilarTitles] = useState([]);
@@ -20,21 +48,12 @@ function SimilarTitles({title}) {
     useEffect(() => {
         async function load_similar() {
             const data = await load(title.url + '/similar');
-            if (!data) return;
 
-            const combined = [];
-            for (const similar of data.items) {
-                const details = await load(similar.url);
-                if(details) combined.push({
-                    url: similar.url,
-                    posterUrl: details.posterUrl,
-                    primaryTitle: similar.primaryTitle + ' ' + (details.startYear ?? ''),
-                    extra: similar.commonGenres.join(', '),
-                    footnote: `Silimarity Score:` + similar.similarityScore  
-                });
-            }
-            setSimilarTitles(combined)
-        } load_similar();
+            if(!data) return;
+
+            setSimilarTitles(data.items);
+        }
+        load_similar();
     }, [title.url]);
 
     return (
@@ -44,12 +63,13 @@ function SimilarTitles({title}) {
                     <div>
                         SIMILAR
                     </div>
-                    <ScrollableRow items={similarTitles} cardType={'titles'}/>
+                    <ScrollableRow items={similarTitles} cardType={'titles'} card={(s) => <SimilarTitle title={s}/>}/>
                 </div>
                 : null }
         </div>
     );
 }
+
 
 function getRole(role) {
     return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);

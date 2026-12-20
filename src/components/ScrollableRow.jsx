@@ -2,23 +2,23 @@ import { Tabs, Tab } from '@mui/material';
 import Card from './Card';
 import { Link } from 'react-router';
 
-function ScrollableRow({ items, cardType }) {
+function ScrollableRow({ items, cardType, card }) {
    
     return(
         <div>
             <Tabs variant='scrollable' scrollButtons value={false} sx={{ maxWidth: "90vw"}}> 
                 {items.map((i) => {
-                    const id = i.url.split('/').pop();
+                    const id = i.id || i.url.split('/').pop();
                     return <Tab sx={{ justifyContent: 'flex-start'}}
                             key={i.url} component={Link} 
-                            to={'/' + cardType + '/' + id} 
-                            label={
+                            to={i.link || '/' + cardType + '/' + id} 
+                            label={ card ? card(i) :
                                 <Card 
                                     img_src={i.posterUrl} 
                                     header={i.primaryTitle || i.primaryName || i.name} 
                                     extra={(i.userRating ? "Rating: " + i.userRating: i.role || i.extra)} 
                                     footnote={i.footnote}
-                                    id={i.url.split('/').pop()} 
+                                    id={id} 
                                     type={cardType}
                                 />
                             }
