@@ -22,9 +22,10 @@ export async function deleteSomething(url) {
         const res = await fetch('http://localhost:3000' + url, { method: 'DELETE', credentials: 'include'});
         if(!res.ok) throw new Error("Error: " + res.status);
 
-        
+        return true;
     } catch (error) {
         console.error(error);
+        return false;
     }
     
 }
