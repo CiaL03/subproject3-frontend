@@ -19,7 +19,7 @@ function Home() {
 
         async function loadPersons( ) {
             const offset = Math.floor(Math.random( ) * 1000)
-            const data = await load('/api/persons?offset=' + offset);
+            const data = await load('/api/persons?sort=rating&order=desc&offset=' + offset);
 
             setPersons(data.items);
         } loadPersons();
