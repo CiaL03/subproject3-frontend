@@ -147,12 +147,7 @@ function Page({user, onLogOut}) {
 
                           <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
 
-                          {/* <NavDropdown title="Titles" as={NavLink} to="/titles" id="basic-nav-dropdown">
-                            <NavDropdown.Item>
-                              <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
-                              <NavDropdown.Item as={NavLink} to="/ratings">Ratings</NavDropdown.Item>
-                            </NavDropdown.Item>
-                          </NavDropdown> */}
+                         
 
                           <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
 
@@ -164,7 +159,6 @@ function Page({user, onLogOut}) {
 
                    
 
-                    {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
                     <Nav variant="underline" >
                       {user ? 
                         <NavDropdown id='user-nav-dropdown' title={<AccountCircle fontSize='large' />}>
