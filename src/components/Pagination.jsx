@@ -1,14 +1,16 @@
-
+import { Stack, Button } from "react-bootstrap";
+import '../css/Buttons.css'
 // TODO: Add functions next() and previous() from assignment 5
-export function Pagination({counter, setCounter, total}) {
-    const pages = Math.ceil(total / 20);
+export function Pagination({counter, setCounter, total, limit}) {
+    const pages = Math.ceil(total / limit);
     return(
-        <div>
-            <p>Page {counter + 1}/{pages}</p>
-            <button onClick={() => setCounter(prev(counter, pages))}>Previous Page</button>
-            <button onClick={() => setCounter(next(counter, pages))}>Next Page</button>            
+        <Stack direction="horizontal" className="d-flex justify-content-center" gap={3}>
+            
+            <Button className="button" variant="secondary" onClick={() => setCounter(prev(counter, pages))}>Previous Page</Button>
+            {counter + 1}/{pages}
+            <Button className='button' variant="secondary" onClick={() => setCounter(next(counter, pages))}>Next Page</Button>            
 
-        </div>
+        </Stack>
     );
 }
 
