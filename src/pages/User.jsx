@@ -1,5 +1,5 @@
 
-import { Stack, Tabs, Tab, Form, Button, Modal } from 'react-bootstrap'
+import { Stack, Tabs, Tab, Form, Button } from 'react-bootstrap'
 import "bootstrap-icons/font/bootstrap-icons.min.css"
 import { useState } from 'react';
 import ScrollableRow from '../components/ScrollableRow';
@@ -152,9 +152,7 @@ function UserPage({ user , handleLogOut } ) {
                     <Tab eventKey={"settings"}   title={<><i className="bi bi-gear-fill"     style={{ fontSize: 24}}></i> Settings</>}>
                         <Stack gap={5}>
                             <Stack direction='horizontal' gap={5}>
-                                {/* TODO: implement this  */}
-                                <Button size='lg'>Change User Details</Button>
-                                {/* TODO: implement this  */}
+                                <Button size='lg' onClick={() => navigate('edit-user')}>Change User Details</Button>
                                 <Button size='lg' onClick={() => navigate('change-password')}>Change Password</Button>
                             </Stack>
                             <Button variant='danger' onClick={() => setShowDeleteUser(true)}>DELETE ACCOUNT</Button>
