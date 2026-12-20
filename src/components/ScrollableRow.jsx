@@ -9,7 +9,7 @@ function ScrollableRow({ items, cardType }) {
             <Tabs variant='scrollable' scrollButtons value={false} sx={{ maxWidth: "90vw"}}> 
                 {items.map((i) => {
                     const id = i.url.split('/').pop();
-                    return <Tab key={i.url} component={Link} to={'/' + cardType + '/' + id} label={<Card img_src={i.posterUrl} header={i.primaryTitle || i.primaryName} id={i.url.split('/').pop()} type={cardType}/>}/>
+                    return <Tab sx={{ justifyContent: 'flex-start'}}key={i.url} component={Link} to={'/' + cardType + '/' + id} label={<Card img_src={i.posterUrl} header={i.primaryTitle || i.primaryName} extra={"Rating: " + i.userRating} id={i.url.split('/').pop()} type={cardType}/>}/>
                 })}
             </Tabs>
         </div>
