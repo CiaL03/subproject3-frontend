@@ -2,19 +2,12 @@
 import { useState, useEffect } from 'react'
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import { BrowserRouter, Routes, Route, Outlet, NavLink, Link, useNavigate, useLocation, useParams } from "react-router";
-import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
+import { Routes, Route, Outlet, NavLink, Link } from "react-router";
+import { Nav, Navbar, NavDropdown, Container } from "react-bootstrap";
 
 // Imported components
-import Buttons from './components/Buttons.jsx'
-import Card from './components/Card.jsx'
-import Pagination from './components/Pagination.jsx'
-import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
-import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview } from './components/User.jsx'
-// import NavBar from './components/NavBar.jsx'
-import Footer from './components/Footer.jsx'
-import { Register } from './components/Authenticator.jsx'
-import {getUser, logOut} from './api/users.js'
+
+import {getUser, logOut} from './api/users.js';
 
 
 import Login from './pages/Login.jsx'
@@ -72,6 +65,7 @@ function App() {
     load();
   }, [userLink])
   
+  const noUser = userLink ? <p>Loading</p> : <Login onLogin={handleLogin}/>
   // What is returned on screen
   return (
       <Routes>
@@ -89,16 +83,10 @@ function App() {
           <Route path="register" element={<Registration/>}/>
         
           {/* User routes */}
-          <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : <p>Loading...</p>}/>
+          <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : noUser}/>
 
-          <Route path="users/:uconst/edit-user" element={user ? <EditUser user={user} handleUpdate={handleUpdate}/> : <p>Loading...</p>}/>
-          <Route path="users/:uconst/change-password" element={user ? <ChangePassword user={user}/> : <p>Loading...</p>}/>
-
-          {/* <Route path="users/:uconst/bookmarks" element={<Bookmarks/>} /> */}
-          <Route path="users/:uconst/bookmarks/titles" element={<BookmarkedTitles/>} />
-          <Route path="users/:uconst/bookmarks/persons" element={<BookmarkedPersons/>} />
-
-          <Route path="users/:uconst/ratings" element={<RatingsPage/>} />
+          <Route path="users/:uconst/edit-user" element={user ? <EditUser user={user} handleUpdate={handleUpdate}/> : noUser}/>
+          <Route path="users/:uconst/change-password" element={user ? <ChangePassword user={user}/> : noUser}/>
 
           <Route path="users/:uconst/search-history" element={<B />} />
 

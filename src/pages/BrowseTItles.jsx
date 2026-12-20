@@ -15,7 +15,7 @@ export function Title( {title} ){
     const navigate          = useNavigate();
     const titleUrlSplit     = title.url.split('/');
     const tconst            = titleUrlSplit.pop();
-    let   years             = `${title.startYear}`;
+    let   years             = `${title.startYear ?? ''}`;
 
     if (title.endYear) {
         years = `${title.startYear} - ${title.endYear}`;
@@ -39,7 +39,7 @@ function BrowseTitles() {
     useEffect(() => {
         async function loadTitles() {
             const data = await load(`/api/titles?limit=${limit}&offset=${counter * limit}&excludeType=tvEpisode&sort=${sort}&order=${order}`);
-
+            if(!data) return;
             setTotal(data.total);
             setTitles(data.items);
         } loadTitles();

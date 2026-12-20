@@ -226,7 +226,9 @@ function OverviewPerson({user}) {
         }
 
     } 
-    if(!personDetails) return <p>Loading...</p>
+    if(personDetails === null) return <p>Loading...</p>
+    if(!personDetails) return <p>Person NOT found</p>
+
     let   years              = ``;
 
     if (personDetails.birthYear || personDetails.deathYear) {

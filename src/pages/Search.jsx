@@ -20,12 +20,12 @@ const limit = 20;
 
 function SimpleSearch({searchedQuery, counter, setCounter}) {
     const [searchResult,    setSearchResults] = useState([]);
-    const [total,           setTotal]         = useState(0);
+    const [total,           setTotal]         = useState(null);
 
     useEffect(() => {
         async function loadSearch() {
             const data = await load('/api/titles?text=' + searchedQuery + '&limit=' + limit + '&offset=' + (counter * limit), { credentials: 'include' });
-
+            if(!data) return;
             setTotal(data.total);
             setSearchResults(data.items);
         } loadSearch();
@@ -36,6 +36,7 @@ function SimpleSearch({searchedQuery, counter, setCounter}) {
     return (
         <Stack gap={3}>
             <div className='cast d-flex flex-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
+            {total === 0 && <p className='d-flex justify-content-center'>No results found</p>}
             {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}  
         </Stack>
     )
@@ -50,9 +51,9 @@ function StructuredStringSearch ({searchedQuery, counter, setCounter}) {
         async function loadTitles() {
             const searchFilter  = `plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}&title=${searchedQuery.title}`;
             const data          = await load(`/api/titles?${searchFilter}&limit=${limit}&offset=${counter * limit}`, {credentials: 'include'});
-                
-                setTotal(data.total);
-                setSearchResults(data.items); 
+            if(!data) return;
+            setTotal(data.total);
+            setSearchResults(data.items); 
         } loadTitles();
 
     }, [searchedQuery, counter]);
@@ -72,7 +73,7 @@ function KeyWordSearch ({searchedQuery, match, counter, setCounter}) {
     useEffect(() => {
         async function loadTitles() {
             const data = await load(`/api/titles?keywords=${searchedQuery}&match=${match}&limit${limit}&offset=${counter * limit}`, { credentials: 'include'});
-                
+            if(!data) return;
             setSearchResults(data.items);
             setTotal(data.total);
 
@@ -95,7 +96,7 @@ function ActorSearch ({searchedQuery, match, counter, setCounter}) {
     useEffect(() => {
         async function loadPersons() {
             const data = await load(`/api/persons?name=${searchedQuery}${match ? '&actorsOnly=true' : ''}&limit=${limit}&offset=${counter * limit}`, { credentials: 'include'});
-
+            if(!data) return;
             setSearchResults(data.items);
             setTotal(data.total);
         } loadPersons() 

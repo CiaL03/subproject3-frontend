@@ -205,7 +205,8 @@ function OverviewTitle({user}) {
         } loadTitleDetails()
     }, [user, tconst]);
     
-    if(!titleDetails) return <p>Loading...</p>
+    if(titleDetails === null) return <p>Loading...</p>
+    if(!titleDetails) return <p>Title NOT found</p>
 
     async function logRating(value) {
         if (value === 0) {

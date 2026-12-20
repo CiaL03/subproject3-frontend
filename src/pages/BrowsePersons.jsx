@@ -22,7 +22,7 @@ export function Person( {person} ){
 
     return (
         <Button onClick={() => navigate('/persons/' + nconst)} style={{ padding: "0", border: "none"}}>
-            <i><Card header={person.primaryName} extra={years} id={nconst} type={'person'}/></i>
+            <i><Card header={person.primaryName} extra={years} id={nconst} type={'persons'}/></i>
         </Button>
     )
 }
@@ -39,7 +39,7 @@ function BrowsePersons() {
     useEffect(() => {
         async function loadPersons() {
             const data = await load(`/api/persons?limit=${limit}&offset=${counter * limit}&sort=${sort}&order=${order}`);
-
+            if(!data) return;
             setTotal(data.total);
             setPersons(data.items);
 
