@@ -12,16 +12,10 @@ function Buttons() {
     );
 }
 
-export function BookmarkButton() {
-    const [isSaved, setIsSaved] = useState(false);
-
-    function handleClick() {
-        setIsSaved(!isSaved);
-    }
-
+export function BookmarkButton({value, handleClick}) {
     return(
-        <IconButton onClick={handleClick} size="lg">
-            {isSaved ? <Bookmark/> : <BookmarkBorder/>}
+        <IconButton onClick={() => { handleClick(!value)}} size="lg">
+            {value ? <Bookmark/> : <BookmarkBorder/>}
         </IconButton>
     );
 }
