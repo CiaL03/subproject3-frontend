@@ -10,7 +10,7 @@ import UserRating from "../components/userRating";
 import { BookmarkButton } from '../components/Buttons.jsx';
 
 import ScrollableRow from "../components/ScrollableRow.jsx";
-import Card from "../components/Card.jsx";
+import Card, {Poster} from "../components/Card.jsx";
 
 import {createRating, createBookmark} from '../api/put.js'
 
@@ -208,7 +208,7 @@ function OverviewTitle({user}) {
             <div><BackButton/></div>
             <Stack direction="horizontal" gap={3}>
 
-                <img src={titleDetails.posterUrl} id={tconst}/>
+                <Poster key={titleDetails.url} img_src={titleDetails.posterUrl} id={tconst}/>
                 <Stack gap={2}>
                     <div style={{ height: '25px'}} />
                     <Stack gap={3} direction="horizontal" className="justify-content-start">
