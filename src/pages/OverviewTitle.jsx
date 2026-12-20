@@ -10,20 +10,29 @@ import UserRating from "../components/userRating";
 import { BookmarkButton } from '../components/Buttons.jsx';
 import { deleteSomething } from "../api/fetch";
 
-import {createRating} from '../api/put.js'
+import {createRating, createBookmark} from '../api/put.js'
 
 function OverviewTitle({user}) {
     const [titleDetails,        setTitleDetails]    = useState(null);
     const [userRating,          setUserRating]      = useState(0);
+    const [isBookmarked,        setIsBookmarked]    = useState(false);
     const {tconst}                                  = useParams();
 
     useEffect(() => {
+        async function loadUserData() {
+            const bookmarks = await load(user.url + '/bookmarks/titles', {credentials: 'include'});
+            if (bookmarks) setIsBookmarked(bookmarks.items.map((b) => b.title).includes('/api/titles/' + tconst));
+
+            const rating = await load(user.url + '/ratings/' + tconst, {credentials: 'include'});
+            setUserRating(rating ? rating.rating: 0);
+        }
+        if (user) loadUserData();
         async function loadTitleDetails () {
             const data = await load('/api/titles/' + tconst, {});
             setTitleDetails(data);
             console.log(data)
         } loadTitleDetails()
-    }, [tconst]);
+    }, [user, tconst]);
     
     if(!titleDetails) return <p>Loading...</p>
 
@@ -41,9 +50,23 @@ function OverviewTitle({user}) {
         });
 
         if(status) setUserRating(value);
-
-
     }
+
+    async function logBookmark(saved) {
+        if(saved) {
+            const status = await createBookmark(user.url + '/bookmarks/titles/' + tconst, {
+            method:      'PUT',
+            credentials: 'include',
+            headers:     { 'Content-Type': 'application/json' }
+            });
+            if(status) setIsBookmarked(true);
+        } else {
+            const deleted = await deleteSomething(user.url + '/bookmarks/titles/' + tconst);
+            if (deleted) setIsBookmarked(false);
+
+        }
+
+    } 
     return (
         <Stack>
             <h3 className="d-flex justify-content-center">{titleDetails.originalTitle && titleDetails.primaryTitle !== titleDetails.originalTitle ? titleDetails.originalTitle + ' (' + titleDetails.primaryTitle + ') ' : titleDetails.primaryTitle}</h3>
@@ -58,7 +81,7 @@ function OverviewTitle({user}) {
                             <OverallRating votes={titleDetails.rating.votes} average={titleDetails.rating.average}/>:
                             <p>NO RATING</p>
                         }
-                        <BookmarkButton />
+                        {user && <BookmarkButton value={isBookmarked} handleClick={logBookmark}/>}
                         {user && <UserRating value={userRating} onChange={logRating}/>}
                     </Stack>
                     <div style={{ height: '25px'}} />
