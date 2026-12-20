@@ -75,8 +75,7 @@ function App() {
           <Route index    element={<Home />} />
 
           <Route path="about" element={<A />} />
-          {/* <Route path="browse" element={<Browse />} /> */}
-          {/* <Route path="search" element={<B />} /> */}
+          
 
           {/* Login routes */}
           <Route path="login" element={<Login onLogin={handleLogin}/>} />
@@ -94,15 +93,12 @@ function App() {
           <Route path="titles" element={<BrowseTitles/>} />
           <Route path="titles/:tconst" element={<OverviewTitle user={user}/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
-          {/* <Route path="titles/:tconst/actors" element={<Cast/>} /> */}
-          {/* <Route path="titles/:tconst/similar" element={<SimilarTitles/>} /> */}
-          {/* <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} /> */}
+          
 
           {/* Persons routes */}
           <Route path="persons" element={<BrowsePersons/>} />
           <Route path="persons/:nconst" element={<OverviewPerson user={user}/>} />
-          {/* <Route path="persons/:nconst/titles" element={<Credits/>} /> */}
-          {/* <Route path="persons/:nconst/co-players" element={<CoPlayers/>} /> */}
+         
 
           <Route path='search' element={<Search />}/>
 

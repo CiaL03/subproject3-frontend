@@ -3,7 +3,7 @@ import { Dropdown, DropdownButton } from "react-bootstrap";
 function Orderer ({order, onChange}) {
     return (
         <DropdownButton
-            id="dropdown-sort"
+            id="dropdown-order"
             variant="secondary"
             title={order === 'asc' ? 'Ascending' : 'Descending'}
             data-bs-theme="dark"
