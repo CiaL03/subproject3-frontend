@@ -2,15 +2,46 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { Stack } from "react-bootstrap";
 
-import { load } from '../api/fetch'
+import { load, deleteSomething } from '../api/fetch'
 
 import BackButton from "../components/BackButton";
 import OverallRating from "../components/OverallRating";
 import UserRating from "../components/userRating";
 import { BookmarkButton } from '../components/Buttons.jsx';
-import { deleteSomething } from "../api/fetch";
+
+import ScrollableRow from "../components/ScrollableRow.jsx";
+
 
 import {createRating, createBookmark} from '../api/put.js'
+
+function getRole(role) {
+    return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);
+}
+
+function Cast({credit}) {
+    let passedUrl = [];
+    let combinedPeople = [];
+
+    for (const c of credit) {
+        if (passedUrl.includes(c.person.url)) {
+            continue;
+        }
+        passedUrl.push(c.person.url);
+
+        const filteredUrl = credit.filter((i) => i.person.url === c.person.url);
+        if (filteredUrl.length > 1) {
+            combinedPeople.push({ url: c.person.url, name: c.person.name, role: filteredUrl.map(getRole).join(', ')});
+        } else {
+            combinedPeople.push({ url: c.person.url, name: c.person.name, role: getRole(c)});
+        }
+    }
+    
+    console.log(combinedPeople);
+    return(
+        <ScrollableRow items={combinedPeople} cardType={'persons'}/>
+    );
+
+}
 
 function OverviewTitle({user}) {
     const [titleDetails,        setTitleDetails]    = useState(null);
@@ -95,6 +126,7 @@ function OverviewTitle({user}) {
                 </Stack>
             </Stack>
             
+            <Cast credit={titleDetails.credits} />
         </Stack>
     );
 }
