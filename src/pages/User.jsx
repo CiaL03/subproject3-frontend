@@ -102,7 +102,8 @@ function UserPage({ user , handleLogOut } ) {
                 >
                     <Tab eventKey={"user-info"} title={<><i className="bi bi-person-fill" style={{ fontSize: 24}}></i> User Info</>}>
                         <Stack gap={5}>
-                            <div style={{width: 300}}></div>
+                            <h3 className="d-flex justify-content-center">USER INFORMATION</h3>
+
 
                             <Stack direction="horizontal" gap={5}>
                                 <p><b>First Name:</b> {user.firstName}</p>
@@ -119,7 +120,11 @@ function UserPage({ user , handleLogOut } ) {
                         </Stack>
                     </Tab>
                     <Tab eventKey={"ratings"} title={<><i className="bi bi-star-fill"     style={{ fontSize: 24}}></i> Ratings</>}>
-                        {ratedTitles.length === 0 ? <p>No ratings yet...</p> : <ScrollableRow items={ratedTitles} cardType={"titles"}/> }
+                        <Stack>
+                            <h3 className="d-flex justify-content-center">USER'S RATINGS</h3>
+
+                            {ratedTitles.length === 0 ? <p>No ratings yet...</p> : <ScrollableRow items={ratedTitles} cardType={"titles"}/>}
+                        </Stack> 
                     </Tab>
                     <Tab eventKey={"bookmarks"}   title={<><i className="bi bi-bookmark-fill" style={{ fontSize: 24}}></i> Bookmarks</>}>
                         {bookmarkedPersons.length === 0 && bookmarkedTitles.length === 0 ?   
