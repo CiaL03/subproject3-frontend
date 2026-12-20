@@ -16,7 +16,8 @@ function ScrollableRow({ items, cardType }) {
                                 <Card 
                                     img_src={i.posterUrl} 
                                     header={i.primaryTitle || i.primaryName || i.name} 
-                                    extra={(i.userRating ? "Rating: " + i.userRating: i.role)} 
+                                    extra={(i.userRating ? "Rating: " + i.userRating: i.role || i.extra)} 
+                                    footnote={i.footnote}
                                     id={i.url.split('/').pop()} 
                                     type={cardType}
                                 />

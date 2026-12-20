@@ -1,5 +1,4 @@
 // Imports
-import { useState } from "react";
 import { IconButton } from "@mui/joy";
 import { Bookmark, BookmarkBorder } from "@mui/icons-material";
 // TODO: Add buttons: Bookmark x, rate title, cancel, go back, login, signup, etc.

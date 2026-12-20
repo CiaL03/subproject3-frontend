@@ -14,6 +14,43 @@ import ScrollableRow from "../components/ScrollableRow.jsx";
 
 import {createRating, createBookmark} from '../api/put.js'
 
+function SimilarTitles({title}) {
+    const [similarTitles, setSimilarTitles] = useState([]);
+
+    useEffect(() => {
+        async function load_similar() {
+            const data = await load(title.url + '/similar');
+            if (!data) return;
+
+            const combined = [];
+            for (const similar of data.items) {
+                const details = await load(similar.url);
+                if(details) combined.push({
+                    url: similar.url,
+                    posterUrl: details.posterUrl,
+                    primaryTitle: similar.primaryTitle + ' ' + (details.startYear ?? ''),
+                    extra: similar.commonGenres.join(', '),
+                    footnote: `Silimarity Score:` + similar.similarityScore  
+                });
+            }
+            setSimilarTitles(combined)
+        } load_similar();
+    }, [title.url]);
+
+    return (
+        <div>
+            {similarTitles.length > 0 ?
+                <div>
+                    <div>
+                        SIMILAR
+                    </div>
+                    <ScrollableRow items={similarTitles} cardType={'titles'}/>
+                </div>
+                : null }
+        </div>
+    );
+}
+
 function getRole(role) {
     return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);
 }
@@ -51,7 +88,7 @@ function OverviewTitle({user}) {
 
     useEffect(() => {
         async function loadUserData() {
-            const bookmarks = await load(user.url + '/bookmarks/titles', {credentials: 'include'});
+            const bookmarks = await load(user.url + '/bookmarks/titles?limit=100', {credentials: 'include'});
             if (bookmarks) setIsBookmarked(bookmarks.items.map((b) => b.title).includes('/api/titles/' + tconst));
 
             const rating = await load(user.url + '/ratings/' + tconst, {credentials: 'include'});
@@ -127,6 +164,7 @@ function OverviewTitle({user}) {
             </Stack>
             
             <Cast credit={titleDetails.credits} />
+            <SimilarTitles title={titleDetails} />
         </Stack>
     );
 }

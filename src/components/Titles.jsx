@@ -38,13 +38,7 @@ export function TitleOverview() {
         load()
     }, [tconst]);
     
-    function handleRate() {
-        setRateButton(true);
-    }
 
-    if(titleDetails === null) {
-        return <p>LOADING</p>
-    }
 
     return (
         <div>
@@ -53,10 +47,7 @@ export function TitleOverview() {
             
             
 
-            <p>{titleDetails.plot}</p>
-            <p>
-                AWARDS or NOMINATIONS: {titleDetails.awards ?? "none"}
-            </p>
+          
 
             <p>CAST</p>
             <Cast credit={titleDetails.credits}/>
@@ -70,48 +61,7 @@ export function TitleOverview() {
     );
 }
 
-function getRole(role) {
-    return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);
-}
 
-function CastMember({member}) {
-    const urlSplit = member.url.split('/');
-    const nconst = urlSplit.pop();
-    return (
-        <Link to={`/persons/${nconst}`}>
-            <div>
-                <Card header={member.name} extra={member.role} id={nconst} type={'person'}/>
-            </div>
-        </Link>
-    )
-}
-
-function Cast({credit}) {
-    let passedUrl = [];
-    let combinedPeople = [];
-
-    for (const c of credit) {
-        if (passedUrl.includes(c.person.url)) {
-            continue;
-        }
-        passedUrl.push(c.person.url);
-
-        const filteredUrl = credit.filter((i) => i.person.url === c.person.url);
-        if (filteredUrl.length > 1) {
-            combinedPeople.push({ url: c.person.url, name: c.person.name, role: filteredUrl.map(getRole).join(', ')});
-        } else {
-            combinedPeople.push({ url: c.person.url, name: c.person.name, role: getRole(c)});
-        }
-    }
-    
-    console.log(combinedPeople);
-    return(
-        <div className='cast'>
-            {combinedPeople.map((c) => <CastMember key={c.url} member={c}/>)}
-        </div>
-    );
-
-}
 
 function Episode({episode}) {
     const urlSplit = episode.url.split('/');
