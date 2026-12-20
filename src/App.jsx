@@ -16,7 +16,6 @@ import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview } from '
 import Footer from './components/Footer.jsx'
 import { Register } from './components/Authenticator.jsx'
 import {getUser, logOut} from './api/users.js'
-import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 
 import Login from './pages/Login.jsx'
@@ -24,7 +23,12 @@ import Registration from './pages/Registration.jsx';
 import UserPage from './pages/User.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
 import EditUser from './pages/EditUser.jsx';
+import BrowseTitles from './pages/BrowseTItles.jsx';
+import BrowsePersons from './pages/BrowsePersons.jsx';
+import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
+import EpisodeOverview from './pages/EpisodesOverview.jsx';
+import OverviewPerson from './pages/OverviewPerson.jsx';
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -98,16 +102,16 @@ function App() {
           <Route path="users/:uconst/search-history" element={<B />} />
 
           {/* Titles routes */}
-          <Route path="titles" element={<Titles/>} />
-          <Route path="titles/:tconst" element={<TitleOverview/>} />
+          <Route path="titles" element={<BrowseTitles/>} />
+          <Route path="titles/:tconst" element={<OverviewTitle user={user}/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
           {/* <Route path="titles/:tconst/actors" element={<Cast/>} /> */}
           {/* <Route path="titles/:tconst/similar" element={<SimilarTitles/>} /> */}
           {/* <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} /> */}
 
           {/* Persons routes */}
-          <Route path="persons" element={<Persons/>} />
-          <Route path="persons/:nconst" element={<PersonOverview/>} />
+          <Route path="persons" element={<BrowsePersons/>} />
+          <Route path="persons/:nconst" element={<OverviewPerson user={user}/>} />
           {/* <Route path="persons/:nconst/titles" element={<Credits/>} /> */}
           {/* <Route path="persons/:nconst/co-players" element={<CoPlayers/>} /> */}
 

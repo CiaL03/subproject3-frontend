@@ -9,6 +9,7 @@
 
 .card p {
     white-space: pre-line;
+    margin-bottom: 3px;
 }
 
 .card-top {
