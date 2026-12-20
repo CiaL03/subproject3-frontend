@@ -7,8 +7,10 @@ import { useNavigate } from "react-router";
 
 import LimitDropdown from "../components/Limitdropdown";
 import BackButton from "../components/BackButton";
+import Sorter from "../components/Sorter";
+import Orderer from "../components/Orderer";
 
-function Person( {person} ){
+export function Person( {person} ){
     const navigate           = useNavigate();
     const personUrlSplit     = person.url.split('/');
     const nconst             = personUrlSplit.pop();
@@ -20,7 +22,7 @@ function Person( {person} ){
 
     return (
         <Button onClick={() => navigate('/persons/' + nconst)} style={{ padding: "0", border: "none"}}>
-            <i><Card header={person.primaryName} extra={years} id={nconst} type={'person'}/></i>
+            <i><Card header={person.primaryName} extra={years} id={nconst} type={'persons'}/></i>
         </Button>
     )
 }
@@ -29,20 +31,34 @@ function BrowsePersons() {
     const [counter,          setCounter] = useState(0);
     const [total,            setTotal]   = useState(0);
     const [limit,            setLimit]   = useState(20);
-    const [persons,          setPersons]  = useState([]);
+    const [persons,          setPersons] = useState([]);
+    const [sort,             setSort]    = useState('name');
+    const [order,            setOrder]   = useState('asc');
+
 
     useEffect(() => {
         async function loadPersons() {
-            const data = await load(`/api/persons?limit=${limit}&offset=${counter * limit}`);
-
+            const data = await load(`/api/persons?limit=${limit}&offset=${counter * limit}&sort=${sort}&order=${order}`);
+            if(!data) return;
             setTotal(data.total);
             setPersons(data.items);
 
         } loadPersons();
-    }, [counter, limit]);
+    }, [counter, limit, sort, order]);
 
     function handleLimit(newLimit) {
         setLimit(newLimit);
+        setCounter(0);
+    }
+
+    function handleSort(newSort){
+        setSort(newSort);
+        setCounter(0);
+
+    }
+
+    function handleOrder(newOrder) {
+        setOrder(newOrder);
         setCounter(0);
     }
 
@@ -52,7 +68,11 @@ function BrowsePersons() {
             <h3 className="d-flex justify-content-center">BROWSE PERSONS</h3>
             <Stack direction="horizontal" className="d-flex justify-content-between">
                 <BackButton />
-                <LimitDropdown limit={limit} onChange={handleLimit}/>
+                <Stack gap={3} direction="horizontal" className="d-flex justify-content-end">
+                    <Sorter sort={sort} onChange={handleSort} type={'persons'}/>
+                    <Orderer order={order} onChange={handleOrder}/>            
+                    <LimitDropdown limit={limit} onChange={handleLimit}/>    
+                </Stack>
             </Stack>
             {persons.length > 0 ? <div className='cast d-flex flex-wrap justify-content-center'>{persons.map((p) => <Person key={p.url} person={p}/>)}</div> : <p>Loading</p>}
             {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}

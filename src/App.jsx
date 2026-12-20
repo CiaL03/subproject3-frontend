@@ -2,20 +2,12 @@
 import { useState, useEffect } from 'react'
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import { BrowserRouter, Routes, Route, Outlet, NavLink, Link, useNavigate, useLocation, useParams } from "react-router";
-import { Button, ButtonGroup, Nav, Navbar, NavDropdown, Form, InputGroup, Container, Row, Col } from "react-bootstrap";
+import { Routes, Route, Outlet, NavLink, Link } from "react-router";
+import { Nav, Navbar, NavDropdown, Container } from "react-bootstrap";
 
 // Imported components
-import Buttons from './components/Buttons.jsx'
-import Card from './components/Card.jsx'
-import Pagination from './components/Pagination.jsx'
-import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
-import Search from './components/Search.jsx'
-import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview } from './components/User.jsx'
-// import NavBar from './components/NavBar.jsx'
-import Footer from './components/Footer.jsx'
-import { Register } from './components/Authenticator.jsx'
-import {getUser, logOut} from './api/users.js'
+
+import {getUser, logOut} from './api/users.js';
 
 
 import Login from './pages/Login.jsx'
@@ -29,6 +21,8 @@ import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
 import EpisodeOverview from './pages/EpisodesOverview.jsx';
 import OverviewPerson from './pages/OverviewPerson.jsx';
+import Search from './pages/Search.jsx';
+import Home from './pages/Home.jsx'
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -71,13 +65,14 @@ function App() {
     load();
   }, [userLink])
   
+  const noUser = userLink ? <p>Loading</p> : <Login onLogin={handleLogin}/>
   // What is returned on screen
   return (
       <Routes>
 
         <Route path="/"   element={<Page user={uconst} onLogOut={handleLogOut}/>} >
 
-          <Route index    element={<p>Home</p>} />
+          <Route index    element={<Home />} />
 
           <Route path="about" element={<A />} />
           {/* <Route path="browse" element={<Browse />} /> */}
@@ -88,16 +83,10 @@ function App() {
           <Route path="register" element={<Registration/>}/>
         
           {/* User routes */}
-          <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : <p>Loading...</p>}/>
+          <Route path="users/:uconst" element={user ? <UserPage user={user} handleLogOut={handleLogOut}/> : noUser}/>
 
-          <Route path="users/:uconst/edit-user" element={user ? <EditUser user={user} handleUpdate={handleUpdate}/> : <p>Loading...</p>}/>
-          <Route path="users/:uconst/change-password" element={user ? <ChangePassword user={user}/> : <p>Loading...</p>}/>
-
-          {/* <Route path="users/:uconst/bookmarks" element={<Bookmarks/>} /> */}
-          <Route path="users/:uconst/bookmarks/titles" element={<BookmarkedTitles/>} />
-          <Route path="users/:uconst/bookmarks/persons" element={<BookmarkedPersons/>} />
-
-          <Route path="users/:uconst/ratings" element={<RatingsPage/>} />
+          <Route path="users/:uconst/edit-user" element={user ? <EditUser user={user} handleUpdate={handleUpdate}/> : noUser}/>
+          <Route path="users/:uconst/change-password" element={user ? <ChangePassword user={user}/> : noUser}/>
 
           <Route path="users/:uconst/search-history" element={<B />} />
 
@@ -146,12 +135,7 @@ function Page({user, onLogOut}) {
 
                           <NavDropdown.Item as={NavLink} to="/titles">Titles</NavDropdown.Item>
 
-                          {/* <NavDropdown title="Titles" as={NavLink} to="/titles" id="basic-nav-dropdown">
-                            <NavDropdown.Item>
-                              <NavDropdown.Item as={NavLink} to="/bookmarks">Bookmarks</NavDropdown.Item>
-                              <NavDropdown.Item as={NavLink} to="/ratings">Ratings</NavDropdown.Item>
-                            </NavDropdown.Item>
-                          </NavDropdown> */}
+                         
 
                           <NavDropdown.Item as={NavLink} to="/persons">Persons</NavDropdown.Item>
 
@@ -163,7 +147,6 @@ function Page({user, onLogOut}) {
 
                    
 
-                    {/* TODO: Add functionality to conditionally render login/logout + user-specific pages depending on whether or not visitor is logged in as user */}
                     <Nav variant="underline" >
                       {user ? 
                         <NavDropdown id='user-nav-dropdown' title={<AccountCircle fontSize='large' />}>

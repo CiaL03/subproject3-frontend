@@ -15,6 +15,42 @@ import Card, {Poster} from "../components/Card.jsx";
 import {createRating, createBookmark} from '../api/put.js'
 
 
+
+function PopularActor({actor}) {
+    const urlSplit = actor.url.split('/');
+    const nconst = urlSplit.pop();
+    return (
+        <Card header={actor.name} extra={'Rating: ' + (actor.nameRating ?? 'none')} id={nconst} type={'persons'}/>
+    );
+}
+
+export function PopularActors({title}) {
+    const [ PopularActors, setPopularActors ] = useState([]);
+
+    useEffect(() => {
+        async function loadCoPlayers() {
+            const data = await load(title.url + '/actors');
+            if (!data) return;
+            setPopularActors(data.items)
+        }
+        loadCoPlayers();
+    },[title.url]);
+
+    return (
+        <div>
+            {PopularActors.length > 0 ?
+                <Stack>
+                    <h3 className='d-flex justify-content-center'>POPULAR ACTORS</h3>
+        
+                    <ScrollableRow items={PopularActors} cardType={'persons'} card={(c) => <PopularActor actor={c} />}/>
+                </Stack>
+                : null }
+        </div>
+    );
+}
+
+
+
 function Season({season}) {
     const urlSplit  = season.url.split('/');
     urlSplit.pop();
@@ -169,7 +205,8 @@ function OverviewTitle({user}) {
         } loadTitleDetails()
     }, [user, tconst]);
     
-    if(!titleDetails) return <p>Loading...</p>
+    if(titleDetails === null) return <p>Loading...</p>
+    if(!titleDetails) return <p>Title NOT found</p>
 
     async function logRating(value) {
         if (value === 0) {
@@ -232,6 +269,7 @@ function OverviewTitle({user}) {
             
             <Seasons title={titleDetails} />
             <Cast credit={titleDetails.credits} />
+            <PopularActors title={titleDetails}/>
             <SimilarTitles title={titleDetails} />
         </Stack>
     );
