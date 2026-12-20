@@ -49,6 +49,73 @@ export function PersonWords({person}) {
     );
 }
 
+function Images({nconst}) {
+    const [images,  setImages] = useState([]);
+
+    
+    useEffect(() => {
+        async function loadImages() {
+            const data = await getPersonImg(nconst);
+            setImages(data);
+        }
+        loadImages();
+    }, [nconst]);
+
+    const items = images.map((i) => ({ url: `https://image.tmdb.org/t/p/w185${i.file_path}`, link: '/persons/' + nconst}))
+
+    return (
+        <div>
+            {images.length > 0 ? 
+                <Stack>
+                    <h3 className="d-flex justify-content-center">IMAGES</h3>
+                    <ScrollableRow items={items} card={(i) => <Image src={i.url}/>}/>
+                </Stack>
+                : null} 
+        </div>
+    );
+
+}
+
+function getRole(role) {
+    return role.characters.length > 0 ? role.characters.join(', ') : (role.job ?? role.category);
+}
+
+export function Credits({person}) {
+    const [ titles, setTitle ] = useState([]);
+    let passedUrl = [];
+    let combinedTitles = [];
+
+    useEffect(() => {
+        async function loadCredits() {
+            const data = await load(person.url + 'titles?limit=100');
+            setTitle(data.items);
+        }
+        loadCredits();
+    },
+    [person.url]);
+
+    for (const t of titles) {
+        if (passedUrl.includes(t.url)) {
+            continue;
+        }
+        passedUrl.push(t.url);
+
+        const filteredUrl = titles.filter((i) => i.url === t.url);
+        combinedTitles.push({url: t.url, primaryTitle: t.primaryTitle, role: filteredUrl.map(getRole).join(', ')});
+    }
+    
+    return (
+        <div>
+            {titles.length > 0 ?
+                <Stack>
+                    <h3 className='d-flex justify-content-center'>CREDITS</h3>
+        
+                    <ScrollableRow items={combinedTitles} cardType={'titles'}/>
+                </Stack>
+                : null }
+        </div>
+    );
+}
 
 
 function OverviewPerson({user}) {
@@ -117,10 +184,10 @@ function OverviewPerson({user}) {
                 </Stack>
             </Stack>
             
-            <KnownFor person={personDetails} />
+            {/* <KnownFor person={personDetails} /> */}
             <Images nconst={nconst} />
-            <Credits person={personDetails} />
-            <CoPlayers person={personDetails} />
+             <Credits person={personDetails} />
+            {/*<CoPlayers person={personDetails} /> */}
         </Stack>
     );
 }
