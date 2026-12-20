@@ -13,7 +13,7 @@ function UserRating ({value, onChange}) {
                         <DeleteIcon/>
                     </IconButton>
                 </div> : 
-                <Rating onClick={() => setRateButton(true)} name='title-rating' max={1} size="large"></Rating>
+                <Rating value={value ? 1 : 0} onClick={() => setRateButton(true)} name='title-rating' max={1} size="large"></Rating>
             }
         </div>
     );

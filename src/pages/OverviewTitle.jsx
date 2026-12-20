@@ -87,7 +87,7 @@ function Seasons({title}) {
 
     return (
         <div>
-            {title.titleType === 'tvSeries' ?
+            {titleSeasons.length > 0 ?
                 <Stack>
                     <div style={{ height: "25px"}}></div>
                     <h3 className='d-flex justify-content-center'>SEASONS</h3>

@@ -72,7 +72,7 @@ function KeyWordSearch ({searchedQuery, match, counter, setCounter}) {
 
     useEffect(() => {
         async function loadTitles() {
-            const data = await load(`/api/titles?keywords=${searchedQuery}&match=${match}&limit${limit}&offset=${counter * limit}`, { credentials: 'include'});
+            const data = await load(`/api/titles?keywords=${searchedQuery}&match=${match}&limit=${limit}&offset=${counter * limit}`, { credentials: 'include'});
             if(!data) return;
             setSearchResults(data.items);
             setTotal(data.total);
