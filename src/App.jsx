@@ -25,6 +25,7 @@ import UserPage from './pages/User.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
 import EditUser from './pages/EditUser.jsx';
 import BrowseTitles from './pages/BrowseTItles.jsx';
+import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
 
 // Imported CSS style sheets
@@ -100,7 +101,7 @@ function App() {
 
           {/* Titles routes */}
           <Route path="titles" element={<BrowseTitles/>} />
-          <Route path="titles/:tconst" element={<TitleOverview/>} />
+          <Route path="titles/:tconst" element={<OverviewTitle user={user}/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
           {/* <Route path="titles/:tconst/actors" element={<Cast/>} /> */}
           {/* <Route path="titles/:tconst/similar" element={<SimilarTitles/>} /> */}
