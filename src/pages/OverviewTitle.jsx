@@ -15,6 +15,50 @@ import Card from "../components/Card.jsx";
 import {createRating, createBookmark} from '../api/put.js'
 
 
+function Season({season}) {
+    const urlSplit  = season.url.split('/');
+    urlSplit.pop();
+    const tconst    = urlSplit.pop();
+
+
+    return(
+        <div>    
+
+            <Card header={`Season ${season.seasonNumber}`} extra={`No. of episodes: ${season.episodeCount}`} id={tconst}/>
+
+        </div>
+    );
+
+}
+
+// For TV-series (Overview)
+function Seasons({title}) {
+    // Episode img (if no img, use title img)
+    const [titleSeasons, setTitleSeasons] = useState([]);
+    const urlSplit                        = title.url.split('/');
+    const tconst                          = urlSplit.pop();
+    
+    useEffect(() => {
+        async function load_seasons () {
+            const data = await load(title.url + '/seasons?limit=100');
+            if (!data) return;
+
+            setTitleSeasons(data.items);
+
+        } load_seasons()
+
+    }, [title.url]);
+
+    return (
+        <div>
+            {title.titleType === 'tvSeries' ?
+                <div>
+                    <div>SEASONS</div>
+                    <ScrollableRow items={titleSeasons} cardType={'titles/' + tconst} card={(s) => <Season season={s}/>}/>
+                </div> : null}
+        </div>
+    );
+}
 
 function SimilarTitle({title}) {
     const [titleDetails, setTitleDetails] = useState(null);
@@ -35,7 +79,7 @@ function SimilarTitle({title}) {
         <Card 
             img_src={titleDetails.posterUrl} 
             header={title.primaryTitle + ' ' + titleDetails.startYear} 
-            extra={`Common Genres ${title.commonGenres.join(', ')}`} 
+            extra={`${title.commonGenres.join(', ')}`} 
             footnote={`Similarity Score ${title.similarityScore}`} 
             id={tconst}/>
 
@@ -183,6 +227,7 @@ function OverviewTitle({user}) {
                 </Stack>
             </Stack>
             
+            <Seasons title={titleDetails} />
             <Cast credit={titleDetails.credits} />
             <SimilarTitles title={titleDetails} />
         </Stack>

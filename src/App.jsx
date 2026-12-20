@@ -16,7 +16,6 @@ import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview } from '
 import Footer from './components/Footer.jsx'
 import { Register } from './components/Authenticator.jsx'
 import {getUser, logOut} from './api/users.js'
-import Titles, {TitleOverview, EpisodeOverview} from './components/Titles.jsx'
 
 
 import Login from './pages/Login.jsx'
@@ -27,6 +26,7 @@ import EditUser from './pages/EditUser.jsx';
 import BrowseTitles from './pages/BrowseTItles.jsx';
 import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
+import EpisodeOverview from './pages/EpisodesOverview.jsx';
 
 // Imported CSS style sheets
 //import './css/App.css'
