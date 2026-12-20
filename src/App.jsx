@@ -24,6 +24,7 @@ import Registration from './pages/Registration.jsx';
 import UserPage from './pages/User.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
 import EditUser from './pages/EditUser.jsx';
+import BrowseTitles from './pages/BrowseTItles.jsx';
 import { AccountCircle } from '@mui/icons-material';
 
 // Imported CSS style sheets
@@ -98,7 +99,7 @@ function App() {
           <Route path="users/:uconst/search-history" element={<B />} />
 
           {/* Titles routes */}
-          <Route path="titles" element={<Titles/>} />
+          <Route path="titles" element={<BrowseTitles/>} />
           <Route path="titles/:tconst" element={<TitleOverview/>} />
           <Route path='/titles/:tconst/:query' element={<EpisodeOverview />}/>
           {/* <Route path="titles/:tconst/actors" element={<Cast/>} /> */}
