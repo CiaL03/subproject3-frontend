@@ -24,6 +24,7 @@ import UserPage from './pages/User.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
 import EditUser from './pages/EditUser.jsx';
 import BrowseTitles from './pages/BrowseTItles.jsx';
+import BrowsePersons from './pages/BrowsePersons.jsx';
 import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
 import EpisodeOverview from './pages/EpisodesOverview.jsx';
@@ -108,7 +109,7 @@ function App() {
           {/* <Route path="titles/:tconst/seasons" element={<SeasonOverview/>} /> */}
 
           {/* Persons routes */}
-          <Route path="persons" element={<Persons/>} />
+          <Route path="persons" element={<BrowsePersons/>} />
           <Route path="persons/:nconst" element={<PersonOverview/>} />
           {/* <Route path="persons/:nconst/titles" element={<Credits/>} /> */}
           {/* <Route path="persons/:nconst/co-players" element={<CoPlayers/>} /> */}

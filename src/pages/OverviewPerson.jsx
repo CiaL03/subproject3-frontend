@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { load, deleteSomething } from "../api/fetch";
 import Pagination from "../components/Pagination";
 import Card, { Poster } from "../components/Card";
-import { Button, Stack, Image } from "react-bootstrap";
+import { Button, Stack, Image, Badge } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router";
 
 import LimitDropdown from "../components/Limitdropdown";
@@ -18,9 +18,40 @@ import { BookmarkButton } from '../components/Buttons.jsx';
 import {createBookmark} from '../api/put.js'
 
 
+function PersonWord({freqWord}) {
+    return(
+        <Badge>{freqWord.word} ({freqWord.frequency})</Badge>
+    );
+}
+
+export function PersonWords({person}) {
+    const [ personWords, setPersonWords] = useState([]);
+
+    useEffect(() => {
+        async function loadWords() {
+            const data = await load(person.url + '/words');
+
+            setPersonWords(data.items);
+        }loadWords();
+    }, [person.url]);
+
+    return(
+        <div>
+            {personWords.length > 0 ?
+                <div>
+                    <h6>PERSON WORDS</h6>
+                    <Stack direction="horizontal" gap={2} className="flex-wrap">
+                        {personWords.map((p) => <PersonWord key={p.word} freqWord={p} />)}
+                    </Stack>
+                </div>
+                : null }
+        </div>
+    );
+}
 
 
-function OverviewTitle({user}) {
+
+function OverviewPerson({user}) {
     const [personDetails,       setPersonDetails]    = useState(null);
     const [isBookmarked,        setIsBookmarked]    = useState(false);
     const {nconst}                                  = useParams();
@@ -94,4 +125,4 @@ function OverviewTitle({user}) {
     );
 }
 
-export default OverviewTitle
+export default OverviewPerson
