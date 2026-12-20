@@ -8,6 +8,9 @@ import { useNavigate } from 'react-router';
 import { loadOne, loadMultiple, deleteSomething } from '../api/fetch';
 import AreYouSureModal from '../components/AreYouSureModal';
 
+import '../css/Buttons.css'
+import '../css/User.css'
+
 function UserPage({ user , handleLogOut } ) {
     const [ratedTitles,         setRatedTitles]         =  useState([]);
     const [bookmarkedTitles,    setBookmarkedTitles]    =  useState([]);
@@ -131,10 +134,13 @@ function UserPage({ user , handleLogOut } ) {
                     <Tab eventKey={"history"}   title={<><i className="bi bi-clock-history" style={{ fontSize: 24}}></i> History</>}>
                         {searcHistory.length === 0 ? 
                             <p>No history yet...</p> : 
-                            <>
-                                <Button onClick={checkAll}>{toDelete.length === searcHistory.length ? 'Deselect All' : 'Select All'}</Button>
-                                {(toDelete.length > 0 && toDelete.length !== searcHistory.length) && <Button  variant='danger' onClick={() => setShow(true)}>Delete Selected</Button>} 
-                                {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button onClick={() => setShowAll(true)} variant='danger'>Delete ALL</Button>}
+                            <Stack gap={2}>
+                                <h3 className="d-flex justify-content-center">SEARCH HISTORY</h3>
+                                <Stack gap={3} direction='horizontal' className="history-row justify-content-center">  
+                                    <Button className='button' onClick={checkAll}>{toDelete.length === searcHistory.length ? 'Deselect All' : 'Select All'}</Button>
+                                    {(toDelete.length > 0 && toDelete.length !== searcHistory.length) && <Button className='button' variant='danger' onClick={() => setShow(true)}>Delete Selected</Button>} 
+                                    {(toDelete.length === 0 || toDelete.length === searcHistory.length) && <Button className='button' onClick={() => setShowAll(true)} variant='danger'>Delete ALL</Button>}
+                                </Stack>
                                 
                                  {/* modal */}
                                 <AreYouSureModal showBool={showAll} showFunction={setShowAll} onClickFunction={deleteAllHistory} whatToDelete={'your ENTIRE search history'}/>
@@ -145,7 +151,7 @@ function UserPage({ user , handleLogOut } ) {
                                 {searcHistory.map((h) => (
                                    <Form.Check key={h.url} type='checkbox' id={h.url} onChange={checkBoxHandler} checked={toDelete.includes(h.url)} label={h.createdAt.split('.')[0].replace('T', ' ') + ' | ' + h.searchString}/>
                                 ))}
-                            </>
+                            </Stack>
                         
                         }
                     </Tab>
