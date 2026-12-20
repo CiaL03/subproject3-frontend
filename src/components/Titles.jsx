@@ -1,9 +1,6 @@
 // Imported from react
 import { useState, useEffect } from 'react'
-import CircularProgress from '@mui/joy/CircularProgress';
-import Tooltip from '@mui/joy/Tooltip';
-import { Rating, IconButton } from '@mui/material';
-import { Close } from '@mui/icons-material';
+
 import { BookmarkButton } from './Buttons.jsx';
 import Card from './Card.jsx';
 import { Link, useParams, useSearchParams} from 'react-router'
@@ -51,31 +48,11 @@ export function TitleOverview() {
 
     return (
         <div>
-            <div>
-                <img src={titleDetails.posterUrl} id={tconst}/>
-                <p>{titleDetails.primaryTitle}</p>
-            </div>
+           
             
             
-            {titleDetails.rating !== null ? 
-                <Tooltip title={`${titleDetails.rating.votes} votes`}>
-                    <CircularProgress size='lg' determinate value={titleDetails.rating.average * 10}>
-                        {titleDetails.rating.average * 10}%
-                    </CircularProgress>
-                </Tooltip> :
-                <p>NO RATING</p>
-            }
+            
 
-            <BookmarkButton/>
-            {rateButton ? 
-            <div> 
-                <Rating name='title-rating' defaultValue={5} max={10} size='large'/> 
-                <IconButton aria-label="close" onClick={() => setRateButton(false)}>
-                    <Close/>
-                </IconButton>
-            </div>  :
-                <Rating onClick={handleRate} name='title-rating' max={1} size='large'/>}
-            
             <p>{titleDetails.plot}</p>
             <p>
                 AWARDS or NOMINATIONS: {titleDetails.awards ?? "none"}
