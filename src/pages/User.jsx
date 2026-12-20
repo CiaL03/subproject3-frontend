@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ScrollableRow from '../components/ScrollableRow';
 import { useNavigate } from 'react-router';
 
-import { loadOne, loadMultiple, deleteSomething } from '../api/fetch';
+import { load, deleteSomething } from '../api/fetch';
 import AreYouSureModal from '../components/AreYouSureModal';
 
 import '../css/Buttons.css'
@@ -23,26 +23,26 @@ function UserPage({ user , handleLogOut } ) {
 
     const navigate                                      = useNavigate();
     async function  loadRatedTitles() {
-        const ratings = await loadMultiple(user.url + '/ratings', { credentials: 'include'});
+        const ratings = await load(user.url + '/ratings', { credentials: 'include'});
         const combined = []
-        for (const rating of ratings) {
-            const titleInfo = await loadOne(rating.title);
+        for (const rating of ratings.items) {
+            const titleInfo = await load(rating.title);
             if(titleInfo) combined.push({...titleInfo, userRating: rating.rating, lastChange: rating.lastChange});
         }
         setRatedTitles(combined);
     }
     async function loadBookmarks() {
-        const bookmarkPerson = await loadMultiple(user.url + '/bookmarks/persons', { credentials: 'include'});
-        const bookmarkTitle = await loadMultiple(user.url + '/bookmarks/titles', { credentials: 'include'});
+        const bookmarkPerson = await load(user.url + '/bookmarks/persons', { credentials: 'include'});
+        const bookmarkTitle = await load(user.url + '/bookmarks/titles', { credentials: 'include'});
 
-        setBookmarkedPersons(bookmarkPerson);
-        setBookmarkedTitles(bookmarkTitle);
+        setBookmarkedPersons(bookmarkPerson.items);
+        setBookmarkedTitles(bookmarkTitle.items);
     }
 
     async function loadHistory() {
-        const searchHistory = await loadMultiple(user.url + '/search-history', { credentials: 'include'});
+        const searchHistory = await load(user.url + '/search-history', { credentials: 'include'});
 
-        setSearchHistory(searchHistory);
+        setSearchHistory(searchHistory.items);
 
     }
 
