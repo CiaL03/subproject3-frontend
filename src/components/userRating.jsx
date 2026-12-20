@@ -1,6 +1,6 @@
 import { Rating, IconButton } from "@mui/material";
 import { useState } from "react";
-import { Close } from "@mui/icons-material";
+import DeleteIcon from '@mui/icons-material/Delete';
 
 function UserRating ({value, onChange}) {
     const [rateButton,   setRateButton] = useState(false);
@@ -8,9 +8,9 @@ function UserRating ({value, onChange}) {
         <div>
             {rateButton ? 
                 <div>
-                    <Rating value={value} onChange={(event, newValue) => onChange(newValue)} name='title-rating' max={10} size="large"></Rating>
-                    <IconButton aria-label="close" onClick={() => setRateButton(false)}>
-                        <Close/>
+                    <Rating value={value} onChange={(event, newValue) => {onChange(newValue ?? value); setRateButton(false)}} name='title-rating' max={10} size="large"></Rating>
+                    <IconButton aria-label="close" onClick={() => {onChange(0); setRateButton(false) }}>
+                        <DeleteIcon/>
                     </IconButton>
                 </div> : 
                 <Rating onClick={() => setRateButton(true)} name='title-rating' max={1} size="large"></Rating>
