@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import { load, deleteSomething } from "../api/fetch";
-import Pagination from "../components/Pagination";
 import Card, { Poster } from "../components/Card";
-import { Button, Stack, Image, Badge } from "react-bootstrap";
-import { useNavigate, useParams } from "react-router";
+import { Stack, Image, Badge } from "react-bootstrap";
+import { useParams } from "react-router";
 
-import LimitDropdown from "../components/Limitdropdown";
 import BackButton from "../components/BackButton";
 
-import { getPersonImg } from "../api/tmdb";
+import { getKnownFor, getPersonImg } from "../api/tmdb";
 import OverallRating from "../components/OverallRating";
 
 import ScrollableRow from "../components/ScrollableRow";
@@ -17,6 +15,46 @@ import { BookmarkButton } from '../components/Buttons.jsx';
 
 import {createBookmark} from '../api/put.js'
 
+function KnownFor({person}) {
+    const [tmdbTitles, setTmdbTitles] = useState([]);
+    const urlSplit = person.url.split('/');
+    const nconst = urlSplit.pop();
+    let passedUrl = [];
+    let combinedTitles = [];
+
+    useEffect(() => {
+        async function loadKnownFor() {
+            const data =  await getKnownFor(nconst);
+            const titles = [];
+
+            for(const item of data){
+                const title = await load(item.url);
+                titles.push(title || {...item, link: '/persons/' + nconst});
+            }
+            setTmdbTitles(titles);
+        }
+        loadKnownFor();
+    }, [nconst]);
+
+    for (const title of [...person.knownFor, ...tmdbTitles]) {
+        if (passedUrl.includes(title.url)) {
+            continue;
+        }
+        passedUrl.push(title.url);
+        combinedTitles.push(title);
+    }
+
+    return (
+        <div>
+            {combinedTitles.length > 0 ? 
+                <Stack>
+                    <h3 className="d-flex justify-content-center">KNOWN FOR</h3>
+                    <ScrollableRow items={combinedTitles} cardType={'titles'}/>
+                </Stack>
+                : null} 
+        </div>
+    );
+}
 
 function PersonWord({freqWord}) {
     return(
@@ -87,7 +125,7 @@ export function Credits({person}) {
 
     useEffect(() => {
         async function loadCredits() {
-            const data = await load(person.url + 'titles?limit=100');
+            const data = await load(person.url + '/titles?limit=100');
             setTitle(data.items);
         }
         loadCredits();
@@ -117,6 +155,38 @@ export function Credits({person}) {
     );
 }
 
+function CoPlayer({coPlayer}) {
+    const urlSplit = coPlayer.url.split('/');
+    const nconst = urlSplit.pop();
+    return (
+        <Card header={coPlayer.primaryName} extra={'Freq: ' + coPlayer.frequency} id={nconst} type={'persons'}/>
+    );
+}
+
+export function CoPlayers({person}) {
+    const [ coPlayers, setCoPlayer ] = useState([]);
+
+    useEffect(() => {
+        async function loadCoPlayers() {
+            const data = await load(person.url + '/co-players?limit=10');
+
+            setCoPlayer(data.items)
+        }
+        loadCoPlayers();
+    },[person.url]);
+
+    return (
+        <div>
+            {coPlayers.length > 0 ?
+                <Stack>
+                    <h3 className='d-flex justify-content-center'>CO-PLAYERS</h3>
+        
+                    <ScrollableRow items={coPlayers} cardType={'persons'} card={(c) => <CoPlayer coPlayer={c} />}/>
+                </Stack>
+                : null }
+        </div>
+    );
+}
 
 function OverviewPerson({user}) {
     const [personDetails,       setPersonDetails]    = useState(null);
@@ -129,12 +199,16 @@ function OverviewPerson({user}) {
             if (bookmarks) setIsBookmarked(bookmarks.items.map((b) => b.person).includes('/api/persons/' + nconst));
         }
         if (user) loadUserData();
+        
+    }, [user, nconst]);
+    
+    useEffect(() =>{
         async function loadPersonDetails () {
+            setPersonDetails(null);
             const data = await load('/api/persons/' + nconst, {});
             setPersonDetails(data);
         } loadPersonDetails()
-    }, [user, nconst]);
-    
+    }, [nconst])
     
 
     async function logBookmark(saved) {
@@ -183,11 +257,14 @@ function OverviewPerson({user}) {
                     <PersonWords person={personDetails} />   
                 </Stack>
             </Stack>
-            
-            {/* <KnownFor person={personDetails} /> */}
+            <div style={{ height: '25px'}} />
+            <KnownFor person={personDetails} />
+            <div style={{ height: '25px'}} />
             <Images nconst={nconst} />
+            <div style={{ height: '25px'}} />
              <Credits person={personDetails} />
-            {/*<CoPlayers person={personDetails} /> */}
+             <div style={{ height: '25px'}} />
+            <CoPlayers person={personDetails} />
         </Stack>
     );
 }

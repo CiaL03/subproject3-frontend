@@ -3,6 +3,7 @@ import { tmdb_token } from "./token";
 const img_url       = 'https://image.tmdb.org/t/p/w185';
 const URL_find      = 'https://api.themoviedb.org/3/find/';
 const URL_person    = 'https://api.themoviedb.org/3/person/';
+const URL_tmdb      = 'https://api.themoviedb.org/3/';
 
 
 async function getId(id) {
@@ -19,6 +20,28 @@ async function getId(id) {
         const data = await res.json();
 
         return data;
+
+    } catch (error) {
+        console.error(error);
+        return null;
+    }
+
+}
+
+
+async function getTconst(title) {
+    try {
+        const res = await fetch(`${URL_tmdb}${title.media_type}/${title.id}/external_ids`, {
+            headers: {
+                Authorization: `Bearer ${tmdb_token}`
+            }});
+
+        if (!res.ok) {
+            throw new Error('Status =' + res.status);
+        }
+
+        const data = await res.json();
+        return data.imdb_id;
 
     } catch (error) {
         console.error(error);
@@ -98,3 +121,27 @@ export async function getPersonImg(nconst) {
     }
 }
 
+
+export async function getKnownFor(nconst) {
+    try {
+        const findPerson = await getId(nconst);
+        if (findPerson === null || findPerson.person_results.length === 0) return [];
+
+        const titles = [];
+        for (const t of findPerson.person_results[0].known_for) {
+            const tconst = await getTconst(t);
+            if( !tconst) continue;
+            titles.push({
+                url: '/api/titles/' + tconst,
+                primaryTitle: t.title || t.name,
+                posterUrl: t.poster_path && img_url + t.poster_path
+            })
+        }
+
+        return titles;
+    } catch (error) {
+        console.error("Error: " + error.message);
+        return [];
+    }
+    
+}

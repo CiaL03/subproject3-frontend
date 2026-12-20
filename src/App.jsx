@@ -28,6 +28,7 @@ import BrowsePersons from './pages/BrowsePersons.jsx';
 import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
 import EpisodeOverview from './pages/EpisodesOverview.jsx';
+import OverviewPerson from './pages/OverviewPerson.jsx';
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -110,7 +111,7 @@ function App() {
 
           {/* Persons routes */}
           <Route path="persons" element={<BrowsePersons/>} />
-          <Route path="persons/:nconst" element={<PersonOverview/>} />
+          <Route path="persons/:nconst" element={<OverviewPerson user={user}/>} />
           {/* <Route path="persons/:nconst/titles" element={<Credits/>} /> */}
           {/* <Route path="persons/:nconst/co-players" element={<CoPlayers/>} /> */}
 
