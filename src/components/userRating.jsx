@@ -9,7 +9,7 @@ function UserRating ({value, onChange}) {
             {rateButton ? 
                 <div>
                     <Rating value={value} onChange={(event, newValue) => {onChange(newValue ?? value); setRateButton(false)}} name='title-rating' max={10} size="large"></Rating>
-                    <IconButton aria-label="close" onClick={() => {onChange(0); setRateButton(false) }}>
+                    <IconButton aria-label="delete rating" onClick={() => {onChange(0); setRateButton(false) }}>
                         <DeleteIcon/>
                     </IconButton>
                 </div> : 
