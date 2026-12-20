@@ -1,17 +1,18 @@
 
 import { useEffect, useState } from 'react';
-import { Button, Stack } from 'react-bootstrap';
+import { Badge, Button, Stack } from 'react-bootstrap';
 
 import '../css/Titles.css'
 
-import { Title } from './Titles';
+import { Title } from './BrowseTItles';
 import Pagination from '../components/Pagination';
 import { load } from '../api/fetch';
 import BackButton from '../components/BackButton';
-import { Form } from 'react-router';
+import { Form } from 'react-bootstrap';
 import InputForm from '../components/InputForm';
 
 import '../css/Buttons.css'
+import { Person } from './BrowsePersons';
 
 const limit = 20;
 
@@ -23,7 +24,7 @@ function SimpleSearch({searchedQuery, counter, setCounter}) {
 
     useEffect(() => {
         async function loadSearch() {
-            const data = await load('/api/titles?text' + searchedQuery + '&limit=' + limit + '&offset=' + (counter * limit), { credentials: 'include' });
+            const data = await load('/api/titles?text=' + searchedQuery + '&limit=' + limit + '&offset=' + (counter * limit), { credentials: 'include' });
 
             setTotal(data.total);
             setSearchResults(data.items);
@@ -34,7 +35,7 @@ function SimpleSearch({searchedQuery, counter, setCounter}) {
  
     return (
         <Stack gap={3}>
-            <div className='cast d-flex flew-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
+            <div className='cast d-flex flex-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
             {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}  
         </Stack>
     )
@@ -47,23 +48,87 @@ function StructuredStringSearch ({searchedQuery, counter, setCounter}) {
 
     useEffect(() => {
         async function loadTitles() {
-            const searchFilter  = `plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}`;
-                const data          = await load(`/api/titles?${searchFilter}&limit=${limit}&offset=${counter * limit}`, {credentials: 'include'});
+            const searchFilter  = `plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}&title=${searchedQuery.title}`;
+            const data          = await load(`/api/titles?${searchFilter}&limit=${limit}&offset=${counter * limit}`, {credentials: 'include'});
                 
                 setTotal(data.total);
-                setSearchResults(data.items); return [];
+                setSearchResults(data.items); 
         } loadTitles();
 
     }, [searchedQuery, counter]);
 
     return (
         <Stack gap={3}>
-            <div className='cast d-flex flew-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
+            <div className='cast d-flex flex-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
             {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}  
         </Stack>
     )
 }
 
+function KeyWordSearch ({searchedQuery, match, counter, setCounter}) {
+    const [searchResult,    setSearchResults]   = useState([]);
+    const [total,           setTotal]           = useState(0);
+
+    useEffect(() => {
+        async function loadTitles() {
+            const data = await load(`/api/titles?keywords=${searchedQuery}&match=${match}&limit${limit}&offset=${counter * limit}`, { credentials: 'include'});
+                
+            setSearchResults(data.items);
+            setTotal(data.total);
+
+        } loadTitles();
+
+    }, [searchedQuery, match, counter]);
+
+    return (
+        <Stack gap={3}>
+            <div className='cast d-flex flex-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
+            {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}  
+        </Stack>
+    )
+}
+
+function ActorSearch ({searchedQuery, match, counter, setCounter}) {
+    const [searchResult,    setSearchResults]   = useState([]);
+    const [total,           setTotal]           = useState(0);
+
+    useEffect(() => {
+        async function loadPersons() {
+            const data = await load(`/api/persons?name=${searchedQuery}${match ? '&actorsOnly=true' : ''}&limit=${limit}&offset=${counter * limit}`, { credentials: 'include'});
+
+            setSearchResults(data.items);
+            setTotal(data.total);
+        } loadPersons() 
+
+    }, [searchedQuery, match, counter]);
+
+    return (
+        <Stack gap={3}>
+            <div className='cast d-flex flex-wrap justify-content-center'>{searchResult.map((r) => <Person key={r.url} person={r}/>)}</div>
+            {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}  
+        </Stack>
+    )
+}
+
+
+
+function WordToWordSearch ({searchedQuery}) {
+    const [searchResult,    setSearchResults] = useState([]);
+
+    useEffect(() => {
+        async function loadWords() {
+            const data = await load(`/api/related-words?words=${searchedQuery}`, { credentials: 'include'});
+            setSearchResults(data.items);
+        } loadWords();
+
+    }, [searchedQuery]);
+
+    return (
+        <Stack gap={2} className='flex-wrap justify-content-center' direction='horizontal'>
+            {searchResult.map((r) => <Badge key={r.url}>{r.word} ({r.count})</Badge> )}
+        </Stack>
+    )
+}
 
 
 function Search() {
@@ -78,7 +143,7 @@ function Search() {
     const noneFilled = !strcturedSearch.title && !strcturedSearch.person && !strcturedSearch.character && !strcturedSearch.plot
 
     function handleChange(event) {
-        setSearchType(event.target.value);
+        setSearchType(Number(event.target.value));
         setCounter(0);
         setError('');
 
@@ -104,6 +169,7 @@ function Search() {
             setError('Fill in at least one search field');
             return;
         }
+        setError('');
         setStructuredQuery(strcturedSearch);
         setCounter(0);
 
@@ -114,7 +180,7 @@ function Search() {
             <h3 className='d-flex justify-content-center'>SEARCH</h3>
             <div><BackButton /></div>
 
-            <Form.Group cotrolId='searchType'>
+            <Form.Group controlId='searchType'>
                 <Form.Label>Search Type</Form.Label>
                 <Form.Select value={searchType} onChange={handleChange}>
 
@@ -132,10 +198,10 @@ function Search() {
                 {searchType === 20 ? 
                     <Form action={searchStructured} noValidate>
                         <Stack gap={3}>
-                            <InputForm id='searchTitle'     label={"Title"}     placeholder={'Enter Search Title...'}     onChange={(e) => setStructuredSearch({...strcturedSearch, title: e.target.value})}        value={strcturedSearch.title}     error={error}/>
-                            <InputForm id='searchPlot'      label={"Plot"}      placeholder={'Enter Search Plot...'}      onChange={(e) => setStructuredSearch({...strcturedSearch, plot: e.target.value})}         value={strcturedSearch.plot}      error={error}/>
-                            <InputForm id='searchCharacter' label={"Character"} placeholder={'Enter Search Character...'} onChange={(e) => setStructuredSearch({...strcturedSearch, character: e.target.value})}    value={strcturedSearch.character} error={error}/>
-                            <InputForm id='searchPerson'    label={"Person"}    placeholder={'Enter Search Title...'}     onChange={(e) => setStructuredSearch({...strcturedSearch, person: e.target.value})}       value={strcturedSearch.person}    error={error}/>
+                            <InputForm id='searchTitle'     label={"Title"}     placeholder={'Enter Search Title...'}     onChange={(value) => setStructuredSearch({...strcturedSearch, title:     value})}    value={strcturedSearch.title}     error={error}/>
+                            <InputForm id='searchPlot'      label={"Plot"}      placeholder={'Enter Search Plot...'}      onChange={(value) => setStructuredSearch({...strcturedSearch, plot:      value})}    value={strcturedSearch.plot}      error={error}/>
+                            <InputForm id='searchCharacter' label={"Character"} placeholder={'Enter Search Character...'} onChange={(value) => setStructuredSearch({...strcturedSearch, character: value})}    value={strcturedSearch.character} error={error}/>
+                            <InputForm id='searchPerson'    label={"Person"}    placeholder={'Enter Search Person...'}     onChange={(value) => setStructuredSearch({...strcturedSearch, person:    value})}    value={strcturedSearch.person}    error={error}/>
                             <div className='d-flex justify-content-center' >
                                 <Button className='button' type='submit'>Search</Button>
                             </div>

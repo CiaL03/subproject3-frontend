@@ -8,7 +8,7 @@ import { useNavigate } from "react-router";
 import LimitDropdown from "../components/Limitdropdown";
 import BackButton from "../components/BackButton";
 
-function Title( {title} ){
+export function Title( {title} ){
     const navigate          = useNavigate();
     const titleUrlSplit     = title.url.split('/');
     const tconst            = titleUrlSplit.pop();

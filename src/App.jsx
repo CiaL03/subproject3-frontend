@@ -10,7 +10,6 @@ import Buttons from './components/Buttons.jsx'
 import Card from './components/Card.jsx'
 import Pagination from './components/Pagination.jsx'
 import { Persons, PersonOverview, Credits, CoPlayers } from './components/Persons.jsx'
-import Search from './components/Search.jsx'
 import { BookmarkedTitles, BookmarkedPersons, RatingsPage, UserOverview } from './components/User.jsx'
 // import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
@@ -29,6 +28,8 @@ import OverviewTitle from './pages/OverviewTitle.jsx';
 import { AccountCircle } from '@mui/icons-material';
 import EpisodeOverview from './pages/EpisodesOverview.jsx';
 import OverviewPerson from './pages/OverviewPerson.jsx';
+import Search from './pages/Search.jsx';
+import Home from './pages/Home.jsx'
 
 // Imported CSS style sheets
 //import './css/App.css'
@@ -77,7 +78,7 @@ function App() {
 
         <Route path="/"   element={<Page user={uconst} onLogOut={handleLogOut}/>} >
 
-          <Route index    element={<p>Home</p>} />
+          <Route index    element={<Home />} />
 
           <Route path="about" element={<A />} />
           {/* <Route path="browse" element={<Browse />} /> */}

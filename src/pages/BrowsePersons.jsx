@@ -8,7 +8,7 @@ import { useNavigate } from "react-router";
 import LimitDropdown from "../components/Limitdropdown";
 import BackButton from "../components/BackButton";
 
-function Person( {person} ){
+export function Person( {person} ){
     const navigate           = useNavigate();
     const personUrlSplit     = person.url.split('/');
     const nconst             = personUrlSplit.pop();
