@@ -41,6 +41,28 @@ function SimpleSearch({searchedQuery, counter, setCounter}) {
 }
 
 
+function StructuredStringSearch ({searchedQuery, counter, setCounter}) {
+    const [searchResult,    setSearchResults]   = useState([]);
+    const [total,           setTotal]           = useState(0);
+
+    useEffect(() => {
+        async function loadTitles() {
+            const searchFilter  = `plot=${searchedQuery.plot}&character=${searchedQuery.character}&person=${searchedQuery.person}`;
+                const data          = await load(`/api/titles?${searchFilter}&limit=${limit}&offset=${counter * limit}`, {credentials: 'include'});
+                
+                setTotal(data.total);
+                setSearchResults(data.items); return [];
+        } loadTitles();
+
+    }, [searchedQuery, counter]);
+
+    return (
+        <Stack gap={3}>
+            <div className='cast d-flex flew-wrap justify-content-center'>{searchResult.map((r) => <Title key={r.url} title={r}/>)}</div>
+            {total > limit && <Pagination counter={counter} setCounter={setCounter} total={total} limit={limit}/>}  
+        </Stack>
+    )
+}
 
 
 
